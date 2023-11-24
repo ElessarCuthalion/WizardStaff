@@ -1,0 +1,34 @@
+﻿Зарядка и CPU на одной плате.
+USB (mini/micro) на той-же панели
+
+MCU F030
+Radio CC...
+EEmem SOT23-5
+Accsel / Giro
+ЗУ MP2611
+sense AT42..
+DC/DC 5V or CAT
+PWM OUT 6x
+WS2812
+
+Порядок блоков:
+Radio Ch Acc Giro MCU DRVled Sens
+
+дополнительные PCB
+USB 
+WS2812В SK6812mini LEDpwm LEDpwr (17mm)
+WS2812В (18-19mm)
+LED3030 3V
+LED3030 6V (LEMWS36X80LZ3AA0)
+
+
+Тесты.
+1. Проверить влияние I2C pull up на потребление в спящем режиме
+
+
+
+
+
+
+
+
