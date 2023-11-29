@@ -34,9 +34,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.9,
-          "height": 1.4,
-          "width": 1.4
+          "drill": 0.0,
+          "height": 4.0,
+          "width": 1.45
         },
         "silk_line_width": 0.09999999999999999,
         "silk_text_italic": false,
@@ -426,7 +426,7 @@
       "idf": "",
       "netlist": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "RGB PWM backlight Rnd-25mm.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
