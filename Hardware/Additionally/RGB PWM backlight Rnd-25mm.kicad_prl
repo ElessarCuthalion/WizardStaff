@@ -1,6 +1,6 @@
 {
   "board": {
-    "active_layer": 40,
+    "active_layer": 0,
     "active_layer_preset": "",
     "auto_track_width": true,
     "hidden_netclasses": [],
@@ -17,7 +17,7 @@
     "selection_filter": {
       "dimensions": true,
       "footprints": true,
-      "graphics": true,
+      "graphics": false,
       "keepouts": true,
       "lockedItems": false,
       "otherItems": true,
@@ -63,11 +63,11 @@
       39,
       40
     ],
-    "visible_layers": "fff1fff_ffffffff",
+    "visible_layers": "ffffeff_ffffffff",
     "zone_display_mode": 0
   },
   "meta": {
-    "filename": "LED-backlight PCB.kicad_prl",
+    "filename": "RGB PWM backlight Rnd-25mm.kicad_prl",
     "version": 3
   },
   "project": {
