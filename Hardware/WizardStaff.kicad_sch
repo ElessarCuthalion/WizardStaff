@@ -10405,6 +10405,10 @@
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid b09b4527-316c-4ab0-8d1b-61cd7f360079)
   )
+  (text "Варианты:\nSSM3J332R\nIRFH3702\n" (at 374.65 353.06 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid b9ce69a6-4364-4ace-8fb6-09eba0708d91)
+  )
   (text "Periphery L433\n\nT2 (32bit): systick\n\nPA0: WKUP1 - Touch\nPA2: WKUP4 - USB_connect\nPC13: WKUP2 - AGS_INT\nPB0: MAGN_INT\nADC3: BattMeas\nADC4: Rand ANT\nT15C2: Vibro\nT16C1: LED PWM\nI2C1: MAGN\nSPI1: ACG\nSPI2: WS2812\nSPI3: Radio\nUART1: Debug UART\n\nDMA\nC1: ADC\nC2: UART1 TX\nC3: SPI1 TX\nC4: SPI2 RX / UART1 TX\nC5: SPI2 TX / UART1 RX\nC6: I2C1 TX / SPI2 RX\nC7: I2C1 RX / SPI2 TX\n"
     (at 400.05 0 0)
     (effects (font (size 1.524 1.524)) (justify left bottom))
