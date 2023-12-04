@@ -1,31 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--**************************************-->
-<!--   File    : _Additionally_PCB.fsproj -->
-<!--   Format  : TopoR Project file       -->
-<!--   Version : 2                        -->
-<!--   Program : TopoR Lite 7.0.18746     -->
-<!--   Date    : Monday, June 26, 2023    -->
-<!--   Time    : 13:02                    -->
-<!--**************************************-->
+<!--***************************************-->
+<!--   File    : _Additionally_PCB.fsproj  -->
+<!--   Format  : TopoR Project file        -->
+<!--   Version : 2                         -->
+<!--   Program : TopoR Lite 7.0.18746      -->
+<!--   Date    : Monday, December 04, 2023 -->
+<!--   Time    : 15:58                     -->
+<!--***************************************-->
 
 <Project>
    <Version current="2"/>
    <GUID>{841173CF-7E5E-4BC1-90DF-FCD4796B7979}</GUID>
    <Documents>
       <Section name="PCB" isExpanded="true">
-         <File path=".\LED-Strip PCB.fsx" isopened="0" dateChange="2023-06-26 02:12:03"/>
-         <File path=".\MagneticSens x3.fsx" isopened="1" dateChange="2023-06-26 12:12:40"/>
-         <File path=".\USB and BTN PCB.fsx" isopened="0" dateChange="2023-06-22 19:36:26"/>
+         <File path=".\LED-Strip x4 PCB.fsx" isopened="1" dateChange="2023-12-04 15:56:30"/>
       </Section>
       <Section name="AutoRouting" isExpanded="false"/>
    </Documents>
    <Import>
       <Specctra>
-         <Path name="D:\Projects\19.06.20_MusicBox3\SailorMoon_HW\SailorMoon.dsn"/>
          <Path name="D:\Projects\19.06.20_MusicBox3\Hardware\MusicBox3.dsn"/>
          <Path name="D:\Projects\19.06.20_MusicBox3\Hardware\USB and BTN PCB.dsn"/>
          <Path name="D:\Projects\19.06.20_MusicBox3\Additionally_PCB\LED-Strip PCB.dsn"/>
          <Path name="D:\Projects\19.06.20_MusicBox3\Additionally_PCB\MagneticSens x3.dsn"/>
+         <Path name="D:\Projects\22.07.12_WizardStaff\Hardware\Additionally\LED-Strip PCB.dsn"/>
       </Specctra>
    </Import>
 </Project>
