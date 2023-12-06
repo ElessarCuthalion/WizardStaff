@@ -7314,7 +7314,7 @@
       (property "Value" "IRFH3702PbF" (at 0 7.62 0)
         (effects (font (size 1.524 1.524)))
       )
-      (property "Footprint" "SOT223" (at 2.54 -8.89 0)
+      (property "Footprint" "MLP8_3.0x3.0" (at 2.54 -8.89 0)
         (effects (font (size 1.524 1.524)) hide)
       )
       (property "Datasheet" "" (at 3.81 -8.89 90)
@@ -7332,7 +7332,7 @@
       (property "ki_description" "P-Channel -30V -16A, 8.7mR @ Vgs -4.5V; Vgs_m 20V Ciss 1510pF Qg 9.6nC" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_fp_filters" "SOT223" (at 0 0 0)
+      (property "ki_fp_filters" "MLP8_3.0x3.0 HMLP8_3.0x3.0" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
       (symbol "IRFH3702PbF_0_1"
@@ -9710,10 +9710,6 @@
     (stroke (width 0) (type default))
     (uuid 93ef1834-539b-4a58-9772-db81d4c9b93c)
   )
-  (wire (pts (xy 374.65 345.44) (xy 378.46 345.44))
-    (stroke (width 0) (type default))
-    (uuid 943c46ae-37f0-4480-9ca4-3274d5175efa)
-  )
   (wire (pts (xy 101.6 40.64) (xy 95.25 40.64))
     (stroke (width 0) (type default))
     (uuid 953ddaec-862e-4410-a5e3-e56195f2b86f)
@@ -10427,7 +10423,7 @@
     (stroke (width 0) (type default))
     (uuid e6a8cd5f-f0dd-4416-8ab1-e16f87e6d1e4)
   )
-  (wire (pts (xy 335.28 345.44) (xy 350.52 345.44))
+  (wire (pts (xy 345.44 345.44) (xy 350.52 345.44))
     (stroke (width 0) (type default))
     (uuid e89c753f-a0de-47c2-887f-993e5771e638)
   )
@@ -11400,10 +11396,6 @@
   (label "WS_DATA" (at 414.02 63.5 180) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify right bottom))
     (uuid f79fe203-4381-4fb6-823e-941ae6766bb7)
-  )
-  (label "+BATTin2" (at 335.28 345.44 0) (fields_autoplaced)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid fa6ef2b1-464c-4496-b157-a1c974d599f0)
   )
   (label "+OUT" (at 519.43 264.16 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -16437,7 +16429,7 @@
     (property "Value" "IRFH3702PbF" (at 368.3 340.36 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Footprint" "SOT223" (at 370.84 356.87 0)
+    (property "Footprint" "MLP8_3.0x3.0" (at 370.84 356.87 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "Datasheet" "" (at 372.11 356.87 90)
@@ -17282,7 +17274,7 @@
   (symbol (lib_id "Power:+5Vin") (at 173.99 332.74 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 4d9fa83e-40be-49da-a33a-63c6205f3393)
-    (property "Reference" "01" (at 176.53 334.01 0)
+    (property "Reference" "#01?" (at 176.53 334.01 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "Value" "+5Vin" (at 185.42 332.74 0) (do_not_autoplace)
@@ -17301,7 +17293,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
-          (reference "01") (unit 1)
+          (reference "#01?") (unit 1)
         )
       )
     )
@@ -18160,6 +18152,36 @@
     )
   )
 
+  (symbol (lib_id "Power:+BATTin") (at 345.44 345.44 180) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 8132c4b7-8f21-48a7-98f3-3592bcf29314)
+    (property "Reference" "#U021" (at 344.17 346.71 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "Value" "+BATTin" (at 332.74 345.44 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "Footprint" "" (at 345.44 345.44 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "Datasheet" "" (at 345.44 345.44 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (pin "~" (uuid fe4107fb-0dd7-4738-9e64-d7cb6569295a))
+    (instances
+      (project "WizardStaff"
+        (path "/29d8ae3f-cee9-40e9-9402-d65248016bff"
+          (reference "#U021") (unit 1)
+        )
+      )
+      (project "WizardStaff"
+        (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
+          (reference "#U096") (unit 1)
+        )
+      )
+    )
+  )
+
   (symbol (lib_id "Protection:PESD5V0U1UB") (at 254 52.07 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 81beedbc-2b7e-4f43-93d9-ad19ee54d06b)
@@ -19012,7 +19034,7 @@
   (symbol (lib_id "Power:GNDL") (at 59.69 360.68 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid add0ba6b-90fa-4915-9037-744f60c840c3)
-    (property "Reference" "#010101?" (at 58.42 363.22 90)
+    (property "Reference" "#0101010101" (at 58.42 363.22 90)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "Value" "GNDL" (at 58.42 365.76 90) (do_not_autoplace)
@@ -19031,7 +19053,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
-          (reference "#010101?") (unit 1)
+          (reference "#0101010101") (unit 1)
         )
       )
     )
@@ -19970,7 +19992,7 @@
   (symbol (lib_id "Power:GNDL") (at 255.27 389.89 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid ecc8ab50-59ae-4960-84b7-b5189a03c904)
-    (property "Reference" "#01010101?" (at 254 392.43 90)
+    (property "Reference" "#010101010101" (at 254 392.43 90)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "Value" "GNDL" (at 254 394.97 90) (do_not_autoplace)
@@ -19989,7 +20011,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
-          (reference "#01010101?") (unit 1)
+          (reference "#010101010101") (unit 1)
         )
       )
     )
@@ -20425,7 +20447,7 @@
   (symbol (lib_id "Power:GNDL") (at 78.74 378.46 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid fdfae1f1-d73d-44ba-ad12-8d627b47e849)
-    (property "Reference" "#0101?" (at 77.47 381 90)
+    (property "Reference" "#01010101" (at 77.47 381 90)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "Value" "GNDL" (at 77.47 383.54 90) (do_not_autoplace)
@@ -20444,7 +20466,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
-          (reference "#0101?") (unit 1)
+          (reference "#01010101") (unit 1)
         )
       )
     )
