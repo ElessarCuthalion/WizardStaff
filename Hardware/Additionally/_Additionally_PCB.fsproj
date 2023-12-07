@@ -1,29 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--***************************************-->
-<!--   File    : _Additionally_PCB.fsproj  -->
-<!--   Format  : TopoR Project file        -->
-<!--   Version : 2                         -->
-<!--   Program : TopoR Lite 7.0.18746      -->
-<!--   Date    : Monday, December 04, 2023 -->
-<!--   Time    : 15:58                     -->
-<!--***************************************-->
+<!--*****************************************-->
+<!--   File    : _Additionally_PCB.fsproj    -->
+<!--   Format  : TopoR Project file          -->
+<!--   Version : 2                           -->
+<!--   Program : TopoR Lite 7.0.18746        -->
+<!--   Date    : Thursday, December 07, 2023 -->
+<!--   Time    : 05:48                       -->
+<!--*****************************************-->
 
 <Project>
    <Version current="2"/>
    <GUID>{841173CF-7E5E-4BC1-90DF-FCD4796B7979}</GUID>
    <Documents>
       <Section name="PCB" isExpanded="true">
-         <File path=".\LED-Strip x4 PCB.fsx" isopened="1" dateChange="2023-12-04 15:56:30"/>
+         <File path=".\LED-Strip x4 PCB.fsx" isopened="1" dateChange="2023-12-04 15:58:04"/>
+         <File path=".\WS2811 and LED driver.fsx" isopened="0" dateChange="2023-12-07 05:48:59"/>
       </Section>
       <Section name="AutoRouting" isExpanded="false"/>
    </Documents>
    <Import>
       <Specctra>
-         <Path name="D:\Projects\19.06.20_MusicBox3\Hardware\MusicBox3.dsn"/>
          <Path name="D:\Projects\19.06.20_MusicBox3\Hardware\USB and BTN PCB.dsn"/>
          <Path name="D:\Projects\19.06.20_MusicBox3\Additionally_PCB\LED-Strip PCB.dsn"/>
          <Path name="D:\Projects\19.06.20_MusicBox3\Additionally_PCB\MagneticSens x3.dsn"/>
          <Path name="D:\Projects\22.07.12_WizardStaff\Hardware\Additionally\LED-Strip PCB.dsn"/>
+         <Path name="D:\Projects\22.07.12_WizardStaff\Hardware\Additionally\WS2811 and LED driver.dsn"/>
       </Specctra>
    </Import>
 </Project>
