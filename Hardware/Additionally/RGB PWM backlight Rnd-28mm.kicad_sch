@@ -122,17 +122,17 @@
         )
       )
     )
-    (symbol "Connectors:Conn-3f" (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
-      (property "Reference" "XS" (at -3.81 8.89 0)
+    (symbol "Connectors:Conn-3m" (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
+      (property "Reference" "XP" (at -3.81 8.89 0)
         (effects (font (size 1.524 1.524)))
       )
-      (property "Value" "Conn-3f" (at 5.08 0 90)
+      (property "Value" "Conn-3m" (at 5.08 0 90)
         (effects (font (size 1.524 1.524)))
       )
-      (property "Footprint" "PBS-3" (at -3.81 -6.35 0)
+      (property "Footprint" "PLS-3" (at -3.81 -6.35 0)
         (effects (font (size 1.524 1.524)) hide)
       )
-      (property "Datasheet" "" (at 0 -5.08 0)
+      (property "Datasheet" "" (at 2.54 0 0)
         (effects (font (size 1.524 1.524)))
       )
       (property "SolderPoints" "0" (at -8.89 8.89 0)
@@ -144,19 +144,19 @@
       (property "Step" "h 2.54mm" (at -1.27 -6.35 0)
         (effects (font (size 1.524 1.524)) (justify right top) hide)
       )
-      (property "ki_keywords" "Conn3x, XS3x" (at 0 0 0)
+      (property "ki_keywords" "Conn3x, XP3x" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_description" "Single row connectors x3, female" (at 0 0 0)
+      (property "ki_description" "Single row connectors x3, male" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_fp_filters" "PBS-3* PBS2-3*" (at 0 0 0)
+      (property "ki_fp_filters" "PLS-3* PLS2-3* PLL1.27-3* FlatConn-3* MX2.54-3* MicroFit-1x3*" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (symbol "Conn-3f_0_1"
+      (symbol "Conn-3m_0_0"
         (polyline
           (pts
-            (xy -3.81 5.08)
+            (xy -3.81 0)
             (xy -3.81 -5.08)
           )
           (stroke (width 0) (type solid))
@@ -164,8 +164,24 @@
         )
         (polyline
           (pts
-            (xy -2.54 5.08)
+            (xy -3.81 5.08)
+            (xy -3.81 0)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy -2.54 0)
             (xy -2.54 -5.08)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy -2.54 5.08)
+            (xy -2.54 0)
           )
           (stroke (width 0) (type solid))
           (fill (type none))
@@ -196,33 +212,59 @@
         )
         (polyline
           (pts
-            (xy 2.032 -3.048)
+            (xy 2.54 -5.08)
             (xy 0 -5.08)
-            (xy 2.032 -7.112)
           )
           (stroke (width 0) (type solid))
           (fill (type none))
         )
         (polyline
           (pts
-            (xy 2.032 2.032)
+            (xy 2.54 0)
             (xy 0 0)
-            (xy 2.032 -2.032)
           )
           (stroke (width 0) (type solid))
           (fill (type none))
         )
         (polyline
           (pts
-            (xy 2.032 7.112)
+            (xy 2.54 5.08)
             (xy 0 5.08)
-            (xy 2.032 3.048)
           )
           (stroke (width 0) (type solid))
           (fill (type none))
         )
       )
-      (symbol "Conn-3f_1_1"
+      (symbol "Conn-3m_0_1"
+        (polyline
+          (pts
+            (xy 0.508 -3.048)
+            (xy 2.54 -5.08)
+            (xy 0.508 -7.112)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 0.508 2.032)
+            (xy 2.54 0)
+            (xy 0.508 -2.032)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 0.508 7.112)
+            (xy 2.54 5.08)
+            (xy 0.508 3.048)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+      )
+      (symbol "Conn-3m_1_1"
         (pin passive line (at -8.89 5.08 0) (length 5.08)
           (name "~" (effects (font (size 1.27 1.27))))
           (number "1" (effects (font (size 1.27 1.27))))
@@ -393,7 +435,7 @@
         )
       )
     )
-    (symbol "Graphics:Eldalim" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (symbol "Graphics:Eldalim" (pin_names (offset 1.016)) (in_bom no) (on_board yes)
       (property "Reference" "Logo" (at 0 13.97 0)
         (effects (font (size 1.524 1.524)) hide)
       )
@@ -401,10 +443,13 @@
         (effects (font (size 1.524 1.524)) hide)
       )
       (property "Footprint" "" (at 0 0 0)
-        (effects (font (size 1.524 1.524)))
+        (effects (font (size 1.524 1.524)) hide)
       )
       (property "Datasheet" "" (at 0 0 0)
-        (effects (font (size 1.524 1.524)))
+        (effects (font (size 1.524 1.524)) hide)
+      )
+      (property "Sim.Enable" "0" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
       )
       (property "ki_keywords" "Logo" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
@@ -1372,10 +1417,10 @@
       )
     )
     (symbol "Inductors:Inductor" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
-      (property "Reference" "L" (at 0 7.62 0)
+      (property "Reference" "L" (at 0 7.62 0) (do_not_autoplace)
         (effects (font (size 1.524 1.524)))
       )
-      (property "Value" "Inductor" (at 0 5.08 0)
+      (property "Value" "Inductor" (at 0 5.08 0) (do_not_autoplace)
         (effects (font (size 1.524 1.524)))
       )
       (property "Footprint" "" (at 0 -1.905 0)
@@ -1390,7 +1435,7 @@
       (property "SolderPoints_DIP" "0" (at -7.62 5.08 0)
         (effects (font (size 1.524 1.524)) hide)
       )
-      (property "Size" "Size" (at 0 -2.54 0)
+      (property "Size" "Size" (at 0 -2.54 0) (do_not_autoplace)
         (effects (font (size 1.524 1.524)))
       )
       (property "ki_keywords" "IND, L" (at 0 0 0)
@@ -1421,11 +1466,11 @@
           (stroke (width 0) (type solid))
           (fill (type none))
         )
-        (pin input line (at -15.24 0 0) (length 5.08)
+        (pin passive line (at -15.24 0 0) (length 5.08)
           (name "1" (effects (font (size 1.27 1.27))))
           (number "1" (effects (font (size 1.27 1.27))))
         )
-        (pin input line (at 15.24 0 180) (length 5.08)
+        (pin passive line (at 15.24 0 180) (length 5.08)
           (name "2" (effects (font (size 1.27 1.27))))
           (number "2" (effects (font (size 1.27 1.27))))
         )
@@ -1785,6 +1830,40 @@
         )
       )
     )
+    (symbol "Power:PWR_FLAG" (power) (pin_numbers hide) (pin_names (offset 0) hide) (in_bom yes) (on_board yes)
+      (property "Reference" "#FLG" (at 0 2.413 0)
+        (effects (font (size 0.762 0.762)) hide)
+      )
+      (property "Value" "PWR_FLAG" (at 0 4.572 0)
+        (effects (font (size 0.762 0.762)))
+      )
+      (property "Footprint" "" (at 0 0 0)
+        (effects (font (size 1.524 1.524)))
+      )
+      (property "Datasheet" "" (at 0 0 0)
+        (effects (font (size 1.524 1.524)))
+      )
+      (symbol "PWR_FLAG_0_0"
+        (pin power_out line (at 0 0 90) (length 0)
+          (name "pwr" (effects (font (size 0.508 0.508))))
+          (number "1" (effects (font (size 0.508 0.508))))
+        )
+      )
+      (symbol "PWR_FLAG_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 1.27)
+            (xy -1.905 2.54)
+            (xy 0 3.81)
+            (xy 1.905 2.54)
+            (xy 0 1.27)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+      )
+    )
     (symbol "Power:VIN" (power) (pin_numbers hide) (pin_names (offset 0)) (in_bom yes) (on_board yes)
       (property "Reference" "" (at 2.54 -1.27 0)
         (effects (font (size 1.524 1.524)) hide)
@@ -2002,7 +2081,7 @@
       (property "ki_keywords" "RES, R0603" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_description" "0,1W 1A 50V" (at 0 0 0)
+      (property "ki_description" "0.1W 1A 50V" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
       (property "ki_fp_filters" "RES0603" (at 0 0 0)
@@ -2095,7 +2174,7 @@
       (property "ki_keywords" "RES, R0805" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_description" "0,125W 2A 150V" (at 0 0 0)
+      (property "ki_description" "0.125W 2A 150V" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
       (property "ki_fp_filters" "RES0805" (at 0 0 0)
@@ -2388,7 +2467,7 @@
     (stroke (width 0) (type default))
     (uuid 7bd2fc71-24bf-495d-988c-ad674f37fe5c)
   )
-  (wire (pts (xy 120.015 76.2) (xy 124.46 76.2))
+  (wire (pts (xy 120.65 76.2) (xy 124.46 76.2))
     (stroke (width 0) (type default))
     (uuid 7cfced74-5789-4e6d-8404-dd9a8d9a61b2)
   )
@@ -2396,7 +2475,7 @@
     (stroke (width 0) (type default))
     (uuid 7d6fdcb8-7101-4f52-85b2-a79ed091ae44)
   )
-  (wire (pts (xy 120.015 116.84) (xy 124.46 116.84))
+  (wire (pts (xy 120.65 116.84) (xy 124.46 116.84))
     (stroke (width 0) (type default))
     (uuid 7e91f2a5-a6f1-433e-84a1-6b50e67103db)
   )
@@ -2432,7 +2511,7 @@
     (stroke (width 0) (type default))
     (uuid 8f11291d-170a-47da-903e-a9009265f1e6)
   )
-  (wire (pts (xy 120.015 34.29) (xy 124.46 34.29))
+  (wire (pts (xy 120.65 34.29) (xy 124.46 34.29))
     (stroke (width 0) (type default))
     (uuid 8fb82167-58e6-4b79-9b8f-e29c81e0ac0c)
   )
@@ -2658,7 +2737,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 1ef45465-340d-42a0-b58b-223eda7a4814)
   )
-  (label "RWM_B" (at 120.015 116.84 0) (fields_autoplaced)
+  (label "RWM_B" (at 120.65 116.84 0) (fields_autoplaced)
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid 237314ec-3bea-413c-ab6b-be57eec684b6)
   )
@@ -2690,7 +2769,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 4b291e05-b0db-4a51-bd17-257f066c2d54)
   )
-  (label "+SW" (at 160.02 71.12 0) (fields_autoplaced)
+  (label "SW2" (at 160.02 71.12 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 4cac9cb5-83eb-4dbf-9034-d5b9ef9c2f75)
   )
@@ -2730,7 +2809,7 @@
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid 843cdbbb-b288-4209-a4a1-5d5bf2e8f330)
   )
-  (label "+SW" (at 160.02 111.76 0) (fields_autoplaced)
+  (label "SW3" (at 160.02 111.76 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 89c51b9d-12e8-457a-9c0a-c676bd912cd7)
   )
@@ -2742,7 +2821,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 9242e466-75da-4455-a8a8-6e8120f6b1b8)
   )
-  (label "+SW" (at 160.02 29.21 0) (fields_autoplaced)
+  (label "SW1" (at 160.02 29.21 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 987f9b97-ac69-4eeb-8943-db75a1f6fd24)
   )
@@ -2750,7 +2829,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 9ac6d9e7-bbd8-46f1-bf38-ef38c9d56c1c)
   )
-  (label "RWM_R" (at 120.015 34.29 0) (fields_autoplaced)
+  (label "RWM_R" (at 120.65 34.29 0) (fields_autoplaced)
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid a1f7672e-2179-4a53-8fcb-b777071e0f61)
   )
@@ -2782,7 +2861,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid e31b9564-d78c-483d-836a-3dfbc2958da0)
   )
-  (label "RWM_G" (at 120.015 76.2 0) (fields_autoplaced)
+  (label "RWM_G" (at 120.65 76.2 0) (fields_autoplaced)
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid e4424fe6-3fbf-4f5a-88a3-2b9cd90edc17)
   )
@@ -2811,6 +2890,31 @@
     (uuid feb1208a-275f-4f1d-a800-5e0907c147a2)
   )
 
+  (symbol (lib_id "Power:PWR_FLAG") (at 46.99 34.29 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (uuid 047cf864-4c17-4648-b8bd-c55e33710880)
+    (property "Reference" "#FLG02" (at 46.99 31.877 0)
+      (effects (font (size 0.762 0.762)) hide)
+    )
+    (property "Value" "PWR_FLAG" (at 46.99 29.21 0)
+      (effects (font (size 0.762 0.762)))
+    )
+    (property "Footprint" "" (at 46.99 34.29 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "Datasheet" "" (at 46.99 34.29 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (pin "1" (uuid 34a7c901-0c47-4e4b-8284-6986addb2a16))
+    (instances
+      (project "RGB PWM backlight Rnd-25mm"
+        (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
+          (reference "#FLG02") (unit 1)
+        )
+      )
+    )
+  )
+
   (symbol (lib_id "Power:VIN") (at 49.53 34.29 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 082b86d1-7892-4437-a632-0a583926b2d5)
@@ -2826,11 +2930,41 @@
     (property "Datasheet" "" (at 49.53 34.29 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "~" (uuid bdfa3090-5ca2-446d-be1e-8d293e1c73b4))
+    (pin "~" (uuid 09715dc3-e19d-4952-9f99-3282e48f92dc))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#02") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Power:GND") (at 19.05 49.53 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 0f1ae260-0d27-499d-b09f-a8adf1ad3453)
+    (property "Reference" "#PWR027" (at 21.336 50.038 0)
+      (effects (font (size 0.762 0.762)) hide)
+    )
+    (property "Value" "GND" (at 19.05 51.562 0)
+      (effects (font (size 0.762 0.762)) hide)
+    )
+    (property "Footprint" "" (at 19.05 49.53 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "Datasheet" "" (at 19.05 49.53 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "~" (uuid 3c67ecea-6bed-483a-b2e7-74e51c213bf3))
+    (instances
+      (project "RGB PWM backlight Rnd-25mm"
+        (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
+          (reference "#PWR027") (unit 1)
+        )
+      )
+      (project "MainControllerBoard"
+        (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
+          (reference "#PWR?") (unit 1)
         )
       )
     )
@@ -2854,8 +2988,11 @@
     (property "SolderPoints" "2" (at 101.6 78.74 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid 139386cf-af0f-4185-aa08-bb3ee29449e1))
-    (pin "2" (uuid 84fcc1e8-6392-4f53-b835-225deb9c35ca))
+    (property "SolderPoints_DIP" "0" (at 99.06 76.2 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid cd061aa9-0887-4aaa-a305-16430ae114c0))
+    (pin "2" (uuid 039f0cbf-8f46-4795-aa98-8c67a6dc1380))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -2885,19 +3022,19 @@
     (property "Datasheet" "" (at 247.65 146.05 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "SolderPoints" "6" (at 232.41 121.92 0)
+    (property "SolderPoints" "7" (at 232.41 121.92 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "SolderPoints_DIP" "0" (at 232.41 124.46 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "PAD" (uuid fb103f24-19d5-4eed-ba0b-a356259c59e7))
-    (pin "BA" (uuid 3f50dfe5-b93b-4453-8f34-a2413d7a0778))
-    (pin "BC" (uuid fbe11937-ea5e-4edb-9ffb-dbd49bc894d4))
-    (pin "GA" (uuid 7eb41eb8-3273-4481-a135-44c9fa347f14))
-    (pin "GC" (uuid cceec5a7-0077-4cef-94ef-456b840dfbe3))
-    (pin "RA" (uuid 67438cbd-5c9d-4ecb-8c0b-f0d5ef7384b8))
-    (pin "RC" (uuid b49f3f3b-c024-4f35-9c0d-5f9188e1c835))
+    (pin "PAD" (uuid 3fa7b482-9c5e-42f9-8c37-06b509189ead))
+    (pin "BA" (uuid 01ff9489-a7db-4fff-b59b-6006098c8c85))
+    (pin "BC" (uuid adb1b461-71a8-4e50-be9d-1e5b3a8d3867))
+    (pin "GA" (uuid bfb19c53-df3b-462f-9840-d807f5f48746))
+    (pin "GC" (uuid 690b42a4-7495-40ce-b6c4-011a020b8cf0))
+    (pin "RA" (uuid ea1b89c9-f8ff-4af2-a77c-ad3c28317e84))
+    (pin "RC" (uuid 238adb16-80de-4825-8323-05d5c3957dfb))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -2930,8 +3067,11 @@
     (property "SolderPoints" "2" (at 110.49 36.83 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid acbe146b-9b01-40b0-8c9b-0c91e502cce8))
-    (pin "2" (uuid 36a83b42-3f34-4cd5-9329-e00dbf4e5641))
+    (property "SolderPoints_DIP" "0" (at 107.95 34.29 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid 48666026-bdf3-4eb8-b143-dcaa03576b3b))
+    (pin "2" (uuid 0f84de35-b8d1-4ee0-9815-6e5eaa96abe2))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -2967,8 +3107,8 @@
     (property "SolderPoints_DIP" "0" (at 166.37 88.9 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "1" (uuid 4b37d4e3-c2fd-4636-b670-8f55b65b2afc))
-    (pin "2" (uuid 87de0f84-749a-4cdc-be98-a24056cdd2fe))
+    (pin "1" (uuid 3127ab19-7cf4-4d91-8d7d-1f398457426b))
+    (pin "2" (uuid af9ef4f3-fdf6-4f36-9760-bf5a3b4dddfa))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -2998,7 +3138,7 @@
     (property "Datasheet" "" (at 110.49 43.18 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 63f366cb-7fb4-404f-ad99-d0a7aa4276fe))
+    (pin "~" (uuid 73b1eef1-0c8a-4b76-b093-7ccaff5e318a))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3031,8 +3171,11 @@
     (property "SolderPoints" "2" (at 204.47 78.74 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid 4a2cdbb4-6695-49ac-b103-3012f960a866))
-    (pin "2" (uuid 94f1c834-46b3-40fc-84fc-a1e5769421cd))
+    (property "SolderPoints_DIP" "0" (at 201.93 76.2 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid fc50571b-870c-44cc-86fe-4029abf0a171))
+    (pin "2" (uuid 281bc863-b3f7-48c1-b848-6e6af47d7ead))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3068,8 +3211,8 @@
     (property "SolderPoints_DIP" "0" (at 27.94 110.49 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "A" (uuid acc2330e-dc6e-4cc6-a6f9-2afa2a7658c5))
-    (pin "C" (uuid 56ba78fd-52f5-450d-b692-bf635fe1e93b))
+    (pin "A" (uuid 69991ec9-904c-45b8-8d75-bafc09c202fc))
+    (pin "C" (uuid 1ff1cd5f-e44e-4ded-86a0-8fb6386035e8))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3094,7 +3237,7 @@
     (property "Datasheet" "" (at 182.88 50.8 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 0ae04989-485e-4592-9cce-5f89c97edcbd))
+    (pin "~" (uuid 4c1ffbe8-d74d-4640-b3cb-a946110aee06))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3133,8 +3276,8 @@
     (property "Case" "0603" (at 130.81 130.81 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "1" (uuid b316cd4b-5028-45d1-b378-d2527243fe39))
-    (pin "2" (uuid 6d3a7a77-32b0-4679-af36-b28587f2a271))
+    (pin "1" (uuid 15acd215-4e1d-44ed-ba6a-3c022b012893))
+    (pin "2" (uuid d28eb503-85dc-48ac-a115-21950638432e))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3171,10 +3314,10 @@
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "Step" "h 2.54mm" (at 30.48 43.18 0)
-      (effects (font (size 1.524 1.524)) hide)
+      (effects (font (size 1.524 1.524)))
     )
-    (pin "1" (uuid 2a2ec80e-d002-45c5-9382-e4b5abc1313f))
-    (pin "2" (uuid 8610f405-7750-4f48-bdc2-a858f4faf33e))
+    (pin "1" (uuid df9c7705-9b36-4075-9d93-5d009cb1099b))
+    (pin "2" (uuid a28a55ae-a107-4e51-9e82-3caee3707b62))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3199,7 +3342,7 @@
     (property "Datasheet" "" (at 99.06 29.21 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "~" (uuid 29246226-f8fc-45e4-a377-df2caa4d918d))
+    (pin "~" (uuid b7691fcf-6b59-4443-a6ae-a05408809092))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3224,7 +3367,7 @@
     (property "Datasheet" "" (at 194.31 43.18 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 86b0b29d-d708-4957-94f3-e0a869d3e591))
+    (pin "~" (uuid 457abd69-8bf0-429a-909a-e9a4d74ebee0))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3254,7 +3397,7 @@
     (property "Datasheet" "" (at 40.64 49.53 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid bab3c025-0af4-4238-970f-ab2321df9a83))
+    (pin "~" (uuid 076a06e6-84dd-4ac5-802b-9ba53f68ec53))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3293,8 +3436,8 @@
     (property "Size" "VLS3015CX_3.0х3.0" (at 175.26 31.75 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "1" (uuid 17e702a3-7f3b-4ab5-8d15-2f2aa33dc61b))
-    (pin "2" (uuid f5ead1b2-1b89-49a8-9f85-fba590b1ff24))
+    (pin "1" (uuid 8152c7e7-7a16-477b-bc6b-f0340f73b1d3))
+    (pin "2" (uuid d79c3da7-00ec-4fc6-afd9-c4494fb30cb9))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3324,7 +3467,7 @@
     (property "Datasheet" "" (at 110.49 125.73 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid d7e5b3bc-5e83-4812-8358-471c879f0b0f))
+    (pin "~" (uuid 22b2dfcb-528d-4e4b-86ac-c1c47c984776))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3354,7 +3497,7 @@
     (property "Datasheet" "" (at 134.62 43.18 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 6f13236d-fbe7-4a73-8dc5-e63ae0854e80))
+    (pin "~" (uuid c2757947-e408-4ff1-8c49-06c997396140))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3390,8 +3533,8 @@
     (property "SolderPoints_DIP" "0" (at 166.37 129.54 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "1" (uuid 21c58086-c2d2-46bf-8ad1-3804be950d83))
-    (pin "2" (uuid f928aac5-73d4-44c0-a087-0a98cb343ec7))
+    (pin "1" (uuid b1b71825-4d09-48de-b567-4ffb88125d05))
+    (pin "2" (uuid 7b9ea16a-8997-4e9d-9a40-6b97731d5c60))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3427,8 +3570,8 @@
     (property "SolderPoints_DIP" "0" (at 45.72 110.49 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "A" (uuid 188b2bb0-062e-49d5-8a7a-dd12b9d46020))
-    (pin "C" (uuid 2701465a-7fdd-47a6-a84c-f4daaf12fbd1))
+    (pin "A" (uuid 08dfa8cc-995a-40b8-a3ca-08e6fdd74f11))
+    (pin "C" (uuid fe00949c-c08e-4307-b279-60607b36e8f8))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3453,7 +3596,7 @@
     (property "Datasheet" "" (at 242.57 152.4 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "~" (uuid e87ef501-90ff-47c7-8ed3-87d9defe385b))
+    (pin "~" (uuid d4952f78-af9c-4567-afae-a6af2135fe7b))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3489,8 +3632,8 @@
     (property "SolderPoints_DIP" "0" (at 166.37 46.99 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "1" (uuid 9fa27bec-b36f-4e18-86e2-a0e6e18c42f2))
-    (pin "2" (uuid 31486813-f9e2-458d-b8cd-c96d0805b7df))
+    (pin "1" (uuid 7fc93d8e-91c4-4282-a33f-851e52a20702))
+    (pin "2" (uuid 905505bf-3a0a-4ef1-a223-82c274648886))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3520,7 +3663,7 @@
     (property "Datasheet" "" (at 73.66 187.96 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "~" (uuid a5e30301-fb21-4d32-ac3b-3dda19ac8337))
+    (pin "~" (uuid c4298c83-6c95-4f97-8f8d-c69153ef90a5))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3550,7 +3693,7 @@
     (property "Datasheet" "" (at 26.67 123.19 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid e9c30596-c5f4-4e23-8632-174993b4270f))
+    (pin "~" (uuid 2a62750b-749c-447f-ae23-d110f3efdfb1))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3580,7 +3723,7 @@
     (property "Datasheet" "" (at 101.6 125.73 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 40898d4d-767c-4c6d-b9dd-74a4b00d0a50))
+    (pin "~" (uuid 346ab0ec-77bb-4c5d-bdd0-234fa418945f))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3619,8 +3762,8 @@
     (property "Case" "0603" (at 130.81 48.26 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "1" (uuid c4e56ff6-4c78-45c5-8b19-7e5e24944954))
-    (pin "2" (uuid a356563e-8e07-4581-a8c3-00c4286cada0))
+    (pin "1" (uuid 9d90ba18-334e-4316-a469-7fa5d253b90c))
+    (pin "2" (uuid fbd94432-06f4-4e6e-bd20-c1c03feae3f4))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3653,8 +3796,11 @@
     (property "SolderPoints" "2" (at 204.47 119.38 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid 71b0cd56-ac50-4426-9000-ad82bf824609))
-    (pin "2" (uuid a7b60637-2de6-4657-81a6-81fe76ae070c))
+    (property "SolderPoints_DIP" "0" (at 201.93 116.84 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid d1525a12-2fec-49f3-83e0-b9f3f9df73b4))
+    (pin "2" (uuid 60b965b4-7d4a-449e-b46a-0a3cf0696772))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3687,8 +3833,11 @@
     (property "SolderPoints" "2" (at 194.31 78.74 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid a0f64fd0-5f9d-4a8f-81da-a9819a43ce27))
-    (pin "2" (uuid acd0960d-441f-436a-adff-6776248f109d))
+    (property "SolderPoints_DIP" "0" (at 191.77 76.2 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid 03a410b1-94c9-4f4c-a533-4b5635bcb160))
+    (pin "2" (uuid 7d1a35e0-f916-44c8-a1d7-0e7a8664a1c9))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3718,7 +3867,7 @@
     (property "Datasheet" "" (at 101.6 85.09 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid cd1cc8d3-4f1e-457b-ac4a-26c5b3dec8a9))
+    (pin "~" (uuid 3264f8b9-86a2-4556-82b9-5910bf9cf4c4))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3748,7 +3897,7 @@
     (property "Datasheet" "" (at 99.06 111.76 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "~" (uuid da42253b-0351-4078-a3b1-620164e279e0))
+    (pin "~" (uuid f37a58dd-91a5-4ea4-a22b-1debf1ff0b0a))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3773,19 +3922,19 @@
     (property "Datasheet" "" (at 160.02 181.61 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "SolderPoints" "6" (at 144.78 157.48 0)
+    (property "SolderPoints" "7" (at 144.78 157.48 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "SolderPoints_DIP" "0" (at 144.78 160.02 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "PAD" (uuid 611191f3-010e-4a69-ac87-fb758fa8905e))
-    (pin "BA" (uuid f3b10773-812a-430b-a9c7-f3401dfd4c6b))
-    (pin "BC" (uuid cea8b33f-6193-4ca6-9cf6-0005b3fb9e9e))
-    (pin "GA" (uuid d6517b72-5725-484e-99ff-74cf0be218fe))
-    (pin "GC" (uuid cf6fa027-1ba6-44f0-9734-915541ac5850))
-    (pin "RA" (uuid 3ca55874-1255-4221-a351-a54f37ca8539))
-    (pin "RC" (uuid 667b9ec4-aa7a-4169-9062-bc987a223a32))
+    (pin "PAD" (uuid 2d3cf61c-3469-4aa3-b218-9f5dbb2fad38))
+    (pin "BA" (uuid ef8e9cae-8900-40a1-bf5c-ac3b04f84c1e))
+    (pin "BC" (uuid e20c9c2d-8c3f-4d3d-b2cb-f5c1e634a446))
+    (pin "GA" (uuid af8b76f2-9966-4e3d-8de1-45e83e313503))
+    (pin "GC" (uuid e4cea50a-f867-4c9d-a9d5-7a9ba7120a19))
+    (pin "RA" (uuid a3aeaa7b-d2a8-41c9-99e4-b1f15dbf40b0))
+    (pin "RC" (uuid d584c154-a6e8-44c3-a2e6-ab10cc86511f))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3824,8 +3973,8 @@
     (property "Size" "VLS3015CX_3.0х3.0" (at 175.26 73.66 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "1" (uuid 2b1884ba-2d63-475f-be3e-d0111aa450b0))
-    (pin "2" (uuid 8350a6b3-2061-4e35-a0f6-05044d5765f3))
+    (pin "1" (uuid 19345888-5c04-42e9-9507-8c49f127e4c2))
+    (pin "2" (uuid 96c66f3d-187b-48df-b4d7-13e34fb6bd92))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3855,7 +4004,7 @@
     (property "Datasheet" "" (at 204.47 125.73 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 41a89135-b7c6-4fce-89f7-02f75f909ca9))
+    (pin "~" (uuid 7e3decd7-6803-4176-a938-3a60d02c414c))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3885,7 +4034,7 @@
     (property "Datasheet" "" (at 99.06 71.12 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "~" (uuid 81abaff1-3bf9-4fef-98af-79155d181a0f))
+    (pin "~" (uuid 027ecf44-3861-4425-aaec-5e2a9b59e3cb))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3913,8 +4062,11 @@
     (property "SolderPoints" "2" (at 194.31 36.83 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid 3c9183f7-95d7-496c-8a5e-5fe5b9ef40a2))
-    (pin "2" (uuid 39fd87e6-c1fa-4a4c-8bbd-4c4a0596c02f))
+    (property "SolderPoints_DIP" "0" (at 191.77 34.29 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid 9f60a1c6-3edf-4733-a1bd-f4644c8fecdc))
+    (pin "2" (uuid eee6444b-cb70-4811-8c08-a71db82be40a))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3944,7 +4096,7 @@
     (property "Datasheet" "" (at 110.49 85.09 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid d5f664a6-455a-4bd0-a4d6-ef0c6d82b196))
+    (pin "~" (uuid 3b51ce30-92dc-47f6-a64e-53ea75d56183))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -3977,8 +4129,11 @@
     (property "SolderPoints" "2" (at 204.47 36.83 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid c50c9d29-b6f8-4409-8a3e-e428def7b443))
-    (pin "2" (uuid b924d7a6-f7a2-4779-8d7b-5a00192a0068))
+    (property "SolderPoints_DIP" "0" (at 201.93 34.29 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid 36b560ae-54e5-4853-b1ce-53bd501120c6))
+    (pin "2" (uuid e2707d77-87c3-4864-827b-08fb12111187))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4014,11 +4169,11 @@
     (property "SolderPoints_DIP" "0" (at 139.7 107.95 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "1" (uuid 4f5d7dc4-3fad-4419-8d9f-293680938042))
-    (pin "2" (uuid 2c8843f1-980d-44b7-89ed-7b6f2e2cc1e3))
-    (pin "3" (uuid 32e3f09d-31d2-41bb-b0dc-e234860213b3))
-    (pin "4" (uuid a128c874-688c-4466-92e0-ad18fa68d208))
-    (pin "5" (uuid 08d9c2f3-f790-44fc-a7d7-28f2d236aab3))
+    (pin "1" (uuid 84ac3b77-70e3-4d69-b6a4-677ee2817b86))
+    (pin "2" (uuid 8b1fae01-9ddc-451b-8532-b331cfcc648c))
+    (pin "3" (uuid 8e8e2b73-e9fb-4f4b-b12e-2bbaa40f3546))
+    (pin "4" (uuid a315afb3-a9fd-45a6-9b57-9c4dabbc4ffd))
+    (pin "5" (uuid e53aa50f-d803-472f-846e-faf9e537c733))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4048,7 +4203,7 @@
     (property "Datasheet" "" (at 44.45 123.19 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid bbf51caf-741b-420f-a7e1-05e65a86cae6))
+    (pin "~" (uuid b8785b23-e1c3-454a-bed0-70dffee05e34))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4084,8 +4239,8 @@
     (property "SolderPoints_DIP" "0" (at 48.26 36.83 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "A" (uuid 1b4e69d7-4c81-4eee-988d-529af76740d6))
-    (pin "C" (uuid 9f6d1902-7f3d-487e-bbe9-56cf942ce5fd))
+    (pin "A" (uuid e5bf438b-604f-41cd-b470-e9aa7d7f9e68))
+    (pin "C" (uuid a9a2d8d0-1ae1-47dd-a3e1-be94ee926b15))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4110,7 +4265,7 @@
     (property "Datasheet" "" (at 124.46 54.61 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid c89cb547-901d-4659-b549-f8e5b541d4ef))
+    (pin "~" (uuid dbbab888-6d5f-4be2-86b9-7239357c0bf0))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4140,7 +4295,7 @@
     (property "Datasheet" "" (at 124.46 137.16 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 3d51df72-0b90-459f-a8f8-dfff1459e817))
+    (pin "~" (uuid 776559b2-d389-429a-bfd2-e97fa09c77df))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4176,11 +4331,11 @@
     (property "SolderPoints_DIP" "0" (at 139.7 25.4 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "1" (uuid 043ece25-9ee8-415c-9a2b-1db13ba9b2ca))
-    (pin "2" (uuid 56ce7909-d298-45bd-9a0c-fb3f7edb2a88))
-    (pin "3" (uuid c5df8761-74b0-4567-ac1c-e15aaee796a5))
-    (pin "4" (uuid 1985fe24-e36b-4e65-8752-94d0d4c78ed5))
-    (pin "5" (uuid a5744f9e-b7bc-4b31-9937-8f82792c3260))
+    (pin "1" (uuid c8104657-4d91-4c12-8ff5-30794bb074b6))
+    (pin "2" (uuid 300f6688-935a-43d8-a1b5-fd85c09d2635))
+    (pin "3" (uuid 447af819-003a-4ae9-a962-35f3434ab96e))
+    (pin "4" (uuid 17401063-5e7d-4c2d-b227-19dce2e49c0a))
+    (pin "5" (uuid 753f5d0e-05f7-4d08-8cc9-713944958ec2))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4219,8 +4374,8 @@
     (property "Case" "0603" (at 130.81 90.17 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "1" (uuid fa7db105-11c7-45ca-8193-bd1142ed6971))
-    (pin "2" (uuid ea717b3e-6ed8-4ed5-84ac-5cb13f7194cf))
+    (pin "1" (uuid bf74a1ed-2c4b-461b-b6c4-b35c7b8e7839))
+    (pin "2" (uuid d138ca6b-2d0a-4004-b02b-f45a83cf2f51))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4235,19 +4390,19 @@
     )
   )
 
-  (symbol (lib_id "Connectors:Conn-3f") (at 31.75 81.28 0) (mirror y) (unit 1)
+  (symbol (lib_id "Connectors:Conn-3m") (at 31.75 81.28 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid a19a8625-4dd8-4843-85e5-da162fad516f)
-    (property "Reference" "XS1" (at 35.56 69.85 0)
+    (property "Reference" "XS1" (at 38.1 69.85 0)
       (effects (font (size 1.524 1.524)) (justify left))
     )
-    (property "Value" "PWM in" (at 36.83 72.39 0)
+    (property "Value" "PWM in" (at 39.37 72.39 0)
       (effects (font (size 1.524 1.524)) (justify left))
     )
     (property "Footprint" "Connectors:PLS2-3" (at 35.56 87.63 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Datasheet" "" (at 31.75 86.36 0)
+    (property "Datasheet" "" (at 29.21 81.28 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "SolderPoints" "0" (at 40.64 72.39 0)
@@ -4256,12 +4411,12 @@
     (property "SolderPoints_DIP" "3" (at 40.64 74.93 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Step" "h 2.54mm" (at 33.02 87.63 0)
-      (effects (font (size 1.524 1.524)) (justify right top) hide)
+    (property "Step" "h 2mm" (at 33.02 87.63 0)
+      (effects (font (size 1.524 1.524)) (justify right top))
     )
-    (pin "1" (uuid 477697dd-e52d-456a-b2dc-4b5e6116a8fc))
-    (pin "2" (uuid 8aa396a5-4328-44b7-a8ad-9d60be43c2ce))
-    (pin "3" (uuid 40be01a8-c128-4fe0-8437-e21a488b82e2))
+    (pin "1" (uuid ccaddaf2-a488-41de-b15b-6f35cd825035))
+    (pin "2" (uuid b4d2f085-2824-4835-b7dd-91e71da3da67))
+    (pin "3" (uuid 868c9e8a-cc76-4ac4-9432-22aa35dede24))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4286,7 +4441,7 @@
     (property "Datasheet" "" (at 134.62 85.09 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid cf804ec7-5341-464d-bb5a-2a3f6a5e9b0f))
+    (pin "~" (uuid 8d609b5b-2581-4923-9916-8fa7e713514f))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4316,7 +4471,7 @@
     (property "Datasheet" "" (at 124.46 96.52 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 4f16d810-739a-46b5-914d-e411b027ac58))
+    (pin "~" (uuid 8ef7da26-c08c-47c8-9533-cd092b7b1045))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4346,19 +4501,19 @@
     (property "Datasheet" "" (at 119.38 181.61 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "SolderPoints" "6" (at 104.14 157.48 0)
+    (property "SolderPoints" "7" (at 104.14 157.48 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "SolderPoints_DIP" "0" (at 104.14 160.02 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "PAD" (uuid 62b09bf3-ee49-4de5-b0e1-6587c22d7502))
-    (pin "BA" (uuid 82a0bdef-f7cd-4cc2-9b54-1c0340348107))
-    (pin "BC" (uuid 74f98507-6240-4cb6-bb91-9dfa03b78614))
-    (pin "GA" (uuid 16fa2766-7c16-4201-b770-ece30c31a065))
-    (pin "GC" (uuid 04fee86e-f221-41c2-a748-0f9b70c93027))
-    (pin "RA" (uuid 302e0550-f219-4d8b-92c3-7efdaaedac77))
-    (pin "RC" (uuid e84d24ae-c08d-4d8a-824c-9b166efb1370))
+    (pin "PAD" (uuid d2eb57b8-284a-4370-b91f-1f9d6a7c0231))
+    (pin "BA" (uuid 78abe372-7ae2-4c5f-8ed2-f7cfa006b520))
+    (pin "BC" (uuid c853ce2f-81ee-4d8a-bb2d-9b217dae8d6b))
+    (pin "GA" (uuid c28d938c-33a4-4f85-b1a6-d067f359dabf))
+    (pin "GC" (uuid 2125b132-aa07-44b4-81ad-fa825ccaf089))
+    (pin "RA" (uuid 65b6e8d7-f585-4a11-8955-eb016bf7af21))
+    (pin "RC" (uuid ab8798d3-65f8-47b2-a151-d96aaa2403b2))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4388,7 +4543,7 @@
     (property "Datasheet" "" (at 134.62 125.73 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 5fcbe5e8-8a98-4b6f-9806-aaa82384c002))
+    (pin "~" (uuid 4af3ceb2-8976-4a06-a75e-63b56eb48bbb))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4421,8 +4576,11 @@
     (property "SolderPoints" "2" (at 110.49 119.38 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid a06a0260-6a75-4d27-882d-0974c3d65046))
-    (pin "2" (uuid 0b99abe2-5e93-4dd0-8e42-46666c8223f6))
+    (property "SolderPoints_DIP" "0" (at 107.95 116.84 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid 2a7a8c8f-9719-477d-b817-2ab3cb594eaa))
+    (pin "2" (uuid 2ce420ca-16f7-45e3-9c16-0ca1897f8db6))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4452,7 +4610,7 @@
     (property "Datasheet" "" (at 194.31 85.09 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 7dfb07c0-6319-46f8-b758-79c9b9ff176f))
+    (pin "~" (uuid b7f8a083-262f-4ef2-bdfa-d7e9b9673eaa))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4488,8 +4646,8 @@
     (property "SolderPoints_DIP" "0" (at 63.5 110.49 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "A" (uuid 2f357ce4-88d7-487a-9938-3247cef12b8b))
-    (pin "C" (uuid 75f24478-5388-419a-844e-f9fc926b3bfb))
+    (pin "A" (uuid 8a3edd01-ea24-40c2-859e-01e17e859a19))
+    (pin "C" (uuid 10750fa5-031f-464d-ade2-2e8ab5eb4f92))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4514,7 +4672,7 @@
     (property "Datasheet" "" (at 182.88 92.71 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 60e15d47-b326-422d-a960-c18738d1e422))
+    (pin "~" (uuid 505bb345-b142-4870-a087-06dce6e2be85))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4544,7 +4702,7 @@
     (property "Datasheet" "" (at 33.02 187.96 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "~" (uuid 00013458-b963-49db-8344-3a72c1eb2156))
+    (pin "~" (uuid 6268a3e3-8ec5-46ed-bd60-a941446c8c7e))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4574,7 +4732,7 @@
     (property "Datasheet" "" (at 154.94 187.96 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "~" (uuid 8afcdabd-d624-4408-800a-41f941c2ee24))
+    (pin "~" (uuid f19b1dca-206a-4f05-a261-bc1d0bbca335))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4607,8 +4765,11 @@
     (property "SolderPoints" "2" (at 194.31 119.38 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid 046bd8f9-36ad-448f-8b82-7bfa5510015d))
-    (pin "2" (uuid c572f514-510c-484e-af3b-1f0debf06fd2))
+    (property "SolderPoints_DIP" "0" (at 191.77 116.84 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid 740ab01f-40f7-4e46-ad80-e449289f58c6))
+    (pin "2" (uuid d11853ba-a2f0-44a0-8ff5-26c85ff00138))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4641,8 +4802,11 @@
     (property "SolderPoints" "2" (at 101.6 36.83 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid 584e3386-9819-4c7a-8164-8c4913752d5a))
-    (pin "2" (uuid 7793648a-9864-4a0e-ac4c-226a17cafe2b))
+    (property "SolderPoints_DIP" "0" (at 99.06 34.29 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid a282d8a4-e253-4edf-b75f-33ff61b35e92))
+    (pin "2" (uuid 8f47151d-cef2-4d2e-9e2d-c7a360b39521))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4672,7 +4836,7 @@
     (property "Datasheet" "" (at 101.6 43.18 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid fe6c1d4f-c0a3-423f-acc7-ef4f0d806dd8))
+    (pin "~" (uuid 794002ec-cc42-46ce-b251-5af3ceb81df4))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4702,7 +4866,7 @@
     (property "Datasheet" "" (at 204.47 43.18 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid e7e37cd9-2dd0-41a9-a2ee-592a6591bbe5))
+    (pin "~" (uuid 43840274-a084-49a1-b5c6-69a3a4857678))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4738,11 +4902,11 @@
     (property "SolderPoints_DIP" "0" (at 139.7 67.31 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "1" (uuid b468ce42-031a-4662-b14f-881b680fb708))
-    (pin "2" (uuid 050badab-3001-40ee-91a9-5750fd00018a))
-    (pin "3" (uuid 8483fc04-abd6-455e-8df0-15fc1929f3cf))
-    (pin "4" (uuid 24b0dde0-3d39-4be5-be38-b7fb4de6a2ba))
-    (pin "5" (uuid 3eb6205e-7a50-45fd-94a7-3fc3fbee39f5))
+    (pin "1" (uuid bf118b05-7ae6-4988-8625-c18ea83d632b))
+    (pin "2" (uuid ef64db4b-1e86-47e3-ab93-9259522c01ca))
+    (pin "3" (uuid 84ff7212-861e-4204-8f07-877a64042d7e))
+    (pin "4" (uuid 717a1f09-b851-440e-a9a2-added6ab1e23))
+    (pin "5" (uuid 341908ca-7cae-4434-8a80-4dfd72c0f647))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4775,8 +4939,11 @@
     (property "SolderPoints" "2" (at 110.49 78.74 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid 62fe8c78-b384-416d-86e4-029b93517663))
-    (pin "2" (uuid 0d121de4-c6f2-49fd-823b-39d0f2bb3535))
+    (property "SolderPoints_DIP" "0" (at 107.95 76.2 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid 52000c19-b6e6-460c-a662-9f2178f257ad))
+    (pin "2" (uuid a092c02a-192d-4ed4-b430-ea639b2d2b15))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4815,8 +4982,8 @@
     (property "Size" "VLS3015CX_3.0х3.0" (at 175.26 114.3 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "1" (uuid 96602bf0-8e6e-4d07-95d0-73a39610c111))
-    (pin "2" (uuid d8e3daa9-ed93-47df-9a7c-8b03cb786cb2))
+    (pin "1" (uuid d526cb5f-01b5-43de-ba41-9f40a2770644))
+    (pin "2" (uuid f4def7be-6f75-47a6-a0ba-3a238465bc6c))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4846,19 +5013,19 @@
     (property "Datasheet" "" (at 38.1 181.61 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "SolderPoints" "6" (at 22.86 157.48 0)
+    (property "SolderPoints" "7" (at 22.86 157.48 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "SolderPoints_DIP" "0" (at 22.86 160.02 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "PAD" (uuid 4ad6579d-3364-428f-bae4-c5848c8f2a7c))
-    (pin "BA" (uuid 10361329-6881-4a07-9748-f21a8e9092ff))
-    (pin "BC" (uuid 9900d106-6745-463d-803b-688db56d763b))
-    (pin "GA" (uuid dea992c7-ccb5-4f72-a633-35d3c3f0cd0c))
-    (pin "GC" (uuid 7d83753a-2952-48d4-ba35-42ed29d6b700))
-    (pin "RA" (uuid d6cc9235-a850-4b41-831f-4f57057b0ddd))
-    (pin "RC" (uuid 2163c2e5-a473-49ed-8e14-e488a51c2847))
+    (pin "PAD" (uuid ac652b62-b87d-48e5-b5e4-5e2aa3078578))
+    (pin "BA" (uuid 4c74efa1-df76-424b-817c-5a1189652296))
+    (pin "BC" (uuid 41e7e6e6-9797-4d86-8e26-a5158633947b))
+    (pin "GA" (uuid e231bcbf-3312-4daa-8812-381767be3b7b))
+    (pin "GC" (uuid fbd4f0b7-6088-429e-a668-8b328ac774ac))
+    (pin "RA" (uuid 81bfc582-ae22-4c35-bf43-5b3fbbe6923e))
+    (pin "RC" (uuid 7268aeb4-bcf0-4252-af33-063c19beddd6))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4888,7 +5055,7 @@
     (property "Datasheet" "" (at 114.3 187.96 0)
       (effects (font (size 1.524 1.524)))
     )
-    (pin "~" (uuid 1f2024f8-2c47-457e-bdee-72f2474fb9c6))
+    (pin "~" (uuid b7b632bf-50e0-486e-bc1f-7a0fefa8ea52))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4918,7 +5085,7 @@
     (property "Datasheet" "" (at 62.23 123.19 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid c1ef2559-d69f-4f3e-b7a9-8631b55a6d16))
+    (pin "~" (uuid bcb1fe9c-a2b5-45c4-90cf-589ffa92ce63))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4928,6 +5095,31 @@
       (project "MainControllerBoard"
         (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
           (reference "#PWR?") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Power:PWR_FLAG") (at 19.05 49.53 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (uuid ec451571-cb68-4181-b93e-3723d4d64b56)
+    (property "Reference" "#FLG01" (at 19.05 47.117 0)
+      (effects (font (size 0.762 0.762)) hide)
+    )
+    (property "Value" "PWR_FLAG" (at 19.05 44.45 0)
+      (effects (font (size 0.762 0.762)))
+    )
+    (property "Footprint" "" (at 19.05 49.53 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "Datasheet" "" (at 19.05 49.53 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (pin "1" (uuid 2b4b4e66-18e9-4fab-8066-daab58a98889))
+    (instances
+      (project "RGB PWM backlight Rnd-25mm"
+        (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
+          (reference "#FLG01") (unit 1)
         )
       )
     )
@@ -4948,7 +5140,7 @@
     (property "Datasheet" "" (at 204.47 85.09 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 8282de82-6eeb-4194-a2e9-a2a6e13c158b))
+    (pin "~" (uuid f5015227-2f4a-4667-80c4-e0232c3d2b55))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -4978,19 +5170,19 @@
     (property "Datasheet" "" (at 78.74 181.61 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "SolderPoints" "6" (at 63.5 157.48 0)
+    (property "SolderPoints" "7" (at 63.5 157.48 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "SolderPoints_DIP" "0" (at 63.5 160.02 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "PAD" (uuid 67de4e0f-d0ab-41ef-8fb9-ea23532c2da4))
-    (pin "BA" (uuid 86aa478b-d7a7-4ac3-aa80-3762d1b59f38))
-    (pin "BC" (uuid c44f9b49-1328-43f2-bdf7-84cb5118e4f2))
-    (pin "GA" (uuid c4f3cc74-a6b0-424c-aaa7-c69c50f5a1a1))
-    (pin "GC" (uuid 4fad5af7-1611-4e85-8f23-53eba8fbc075))
-    (pin "RA" (uuid 32f45ca3-31d7-48d4-8121-b83ee34e4438))
-    (pin "RC" (uuid 414b158c-1695-44ef-b07d-eda0c8f5a12d))
+    (pin "PAD" (uuid 38b09e82-7461-42ef-a226-86960375bdd1))
+    (pin "BA" (uuid 5361863f-941f-43c7-b1ee-63cd563dcb50))
+    (pin "BC" (uuid 9d5776b9-efd4-4163-a684-fc66fb3db7ef))
+    (pin "GA" (uuid d42bf6e5-d7bd-4a5f-aa24-c26134890e27))
+    (pin "GC" (uuid 2cd7e81a-f190-4c20-ab4b-4973cf8dfa61))
+    (pin "RA" (uuid 08f289a4-290e-4c6e-9d90-09876edf85df))
+    (pin "RC" (uuid 122cce3e-87c8-4c06-b8f5-d9aa809468c8))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -5020,7 +5212,7 @@
     (property "Datasheet" "" (at 194.31 125.73 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid 73477292-f4b8-4ea7-adc5-c1a6ff4ec324))
+    (pin "~" (uuid bfbc0e32-2919-4491-b8f5-99140aa53ed4))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -5050,7 +5242,7 @@
     (property "Datasheet" "" (at 182.88 133.35 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid d75a6be7-6ea0-43fd-8e75-4942402fd4b3))
+    (pin "~" (uuid a27e89b8-9a80-42f5-a724-93756be67e4a))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -5080,7 +5272,7 @@
     (property "Datasheet" "" (at 46.99 49.53 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "~" (uuid ce3ff36a-3c93-477f-bf85-c682e7678c39))
+    (pin "~" (uuid e815a11a-3e38-4e36-a4ef-451bd0f3a49a))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
@@ -5157,8 +5349,11 @@
     (property "SolderPoints" "2" (at 101.6 119.38 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid abb51c9a-8e3e-4a70-9a54-29e83350fd2c))
-    (pin "2" (uuid 77ce6a7e-1de1-4fa4-b463-918872464b73))
+    (property "SolderPoints_DIP" "0" (at 99.06 116.84 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "1" (uuid 61f1dec0-ced1-4a26-8d16-72058ce74c43))
+    (pin "2" (uuid df6b08aa-fa68-4381-bb4d-ee1e6df5fe81))
     (instances
       (project "RGB PWM backlight Rnd-25mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
