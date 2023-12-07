@@ -404,7 +404,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "RGB PWM backlight Rnd-25mm.kicad_pro",
+    "filename": "RGB PWM backlight Rnd-28mm.kicad_pro",
     "version": 1
   },
   "net_settings": {
@@ -438,7 +438,7 @@
         "name": "Wide",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
+        "track_width": 0.4,
         "via_diameter": 0.7,
         "via_drill": 0.3,
         "wire_width": 6

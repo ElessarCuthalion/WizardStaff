@@ -2274,23 +2274,14 @@
   (junction (at 101.6 71.12) (diameter 0) (color 0 0 0 0)
     (uuid 64001de0-7038-4076-baa4-7ab4962b5017)
   )
-  (junction (at 204.47 29.21) (diameter 0) (color 0 0 0 0)
-    (uuid 661087d2-5e95-4a6d-b90b-e8a46e5892ad)
-  )
   (junction (at 110.49 29.21) (diameter 0) (color 0 0 0 0)
     (uuid 6694dfe3-9f3b-449d-ab94-c9bca2364759)
   )
   (junction (at 124.46 116.84) (diameter 0) (color 0 0 0 0)
     (uuid 6df1e578-2e8c-4352-95eb-9615d9f0c9b7)
   )
-  (junction (at 204.47 71.12) (diameter 0) (color 0 0 0 0)
-    (uuid 83af9af5-8bdb-4a41-88e3-54151157c2c1)
-  )
   (junction (at 110.49 71.12) (diameter 0) (color 0 0 0 0)
     (uuid 853d52d0-5a44-4643-9695-23ac390ccc62)
-  )
-  (junction (at 204.47 111.76) (diameter 0) (color 0 0 0 0)
-    (uuid 90a3e4f5-66a5-45e4-8457-919bf595fc46)
   )
   (junction (at 101.6 29.21) (diameter 0) (color 0 0 0 0)
     (uuid bf73e85c-280b-4cde-8f74-a72c8828fd52)
@@ -2383,14 +2374,6 @@
     (stroke (width 0) (type default))
     (uuid 29414bb7-bdc9-43f1-9692-3c8bd7f75312)
   )
-  (wire (pts (xy 210.82 71.12) (xy 204.47 71.12))
-    (stroke (width 0) (type default))
-    (uuid 2a713aea-fa1f-4993-9cb6-824561225f4a)
-  )
-  (wire (pts (xy 204.47 72.39) (xy 204.47 71.12))
-    (stroke (width 0) (type default))
-    (uuid 390fe986-627b-44f9-bb5d-8491fa146c84)
-  )
   (wire (pts (xy 40.64 49.53) (xy 40.64 39.37))
     (stroke (width 0) (type default))
     (uuid 3dcc9cd8-1701-4e16-972b-37578de5eeb0)
@@ -2442,10 +2425,6 @@
   (wire (pts (xy 55.88 167.64) (xy 63.5 167.64))
     (stroke (width 0) (type default))
     (uuid 633e0e4e-c60b-4bd7-917b-6af9e0384921)
-  )
-  (wire (pts (xy 204.47 30.48) (xy 204.47 29.21))
-    (stroke (width 0) (type default))
-    (uuid 6700a89c-c985-4674-a501-80f6ff1d6c59)
   )
   (wire (pts (xy 125.73 167.64) (xy 124.46 167.64))
     (stroke (width 0) (type default))
@@ -2519,10 +2498,6 @@
     (stroke (width 0) (type default))
     (uuid 8fbfb196-0be2-4947-b421-112473a81922)
   )
-  (wire (pts (xy 204.47 113.03) (xy 204.47 111.76))
-    (stroke (width 0) (type default))
-    (uuid 9005ba59-63b1-4836-ada6-77921b339e58)
-  )
   (wire (pts (xy 134.62 85.09) (xy 134.62 81.28))
     (stroke (width 0) (type default))
     (uuid 91638c20-927d-44db-81ff-f45f01288530)
@@ -2583,19 +2558,11 @@
     (stroke (width 0) (type default))
     (uuid c2c93f04-c6dd-4528-859c-005cdaead2a5)
   )
-  (wire (pts (xy 194.31 29.21) (xy 204.47 29.21))
-    (stroke (width 0) (type default))
-    (uuid c49a0c1a-70b8-48a8-b0b2-73d08cd462e6)
-  )
-  (wire (pts (xy 210.82 111.76) (xy 204.47 111.76))
-    (stroke (width 0) (type default))
-    (uuid cf361418-31a6-44dd-beb9-5362d5c6eb2e)
-  )
   (wire (pts (xy 96.52 172.72) (xy 104.14 172.72))
     (stroke (width 0) (type default))
     (uuid d229924a-0baf-484e-9101-493d947aa0a7)
   )
-  (wire (pts (xy 210.82 29.21) (xy 204.47 29.21))
+  (wire (pts (xy 194.31 29.21) (xy 204.47 29.21))
     (stroke (width 0) (type default))
     (uuid dacfb182-6805-4d9f-917d-32f9365099f1)
   )
@@ -2709,7 +2676,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 0ed43ed2-3aaa-41de-bdfc-5e7b1d21c773)
   )
-  (label "+LED_B" (at 210.82 111.76 0) (fields_autoplaced)
+  (label "+LED_B" (at 204.47 111.76 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 10236198-f3c8-4725-89fe-4326b2a07109)
   )
@@ -2729,7 +2696,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 1c77c0db-9fe9-4ba5-8eae-6335597f741a)
   )
-  (label "+LED_G" (at 210.82 71.12 0) (fields_autoplaced)
+  (label "+LED_G" (at 204.47 71.12 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 1dd2e96b-8ae3-413e-a50e-c92e6d17b5f3)
   )
@@ -2857,7 +2824,7 @@
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid e1a695cf-3f73-4495-890b-75cf25db33a3)
   )
-  (label "+LED_R" (at 210.82 29.21 0) (fields_autoplaced)
+  (label "+LED_R" (at 204.47 29.21 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid e31b9564-d78c-483d-836a-3dfbc2958da0)
   )
@@ -2907,7 +2874,7 @@
     )
     (pin "1" (uuid 34a7c901-0c47-4e4b-8284-6986addb2a16))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#FLG02") (unit 1)
         )
@@ -2932,7 +2899,7 @@
     )
     (pin "~" (uuid 09715dc3-e19d-4952-9f99-3282e48f92dc))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#02") (unit 1)
         )
@@ -2957,7 +2924,7 @@
     )
     (pin "~" (uuid 3c67ecea-6bed-483a-b2e7-74e51c213bf3))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR027") (unit 1)
         )
@@ -2994,7 +2961,7 @@
     (pin "1" (uuid cd061aa9-0887-4aaa-a305-16430ae114c0))
     (pin "2" (uuid 039f0cbf-8f46-4795-aa98-8c67a6dc1380))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "C5") (unit 1)
         )
@@ -3036,7 +3003,7 @@
     (pin "RA" (uuid ea1b89c9-f8ff-4af2-a77c-ad3c28317e84))
     (pin "RC" (uuid 238adb16-80de-4825-8323-05d5c3957dfb))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "HL5") (unit 1)
         )
@@ -3073,7 +3040,7 @@
     (pin "1" (uuid 48666026-bdf3-4eb8-b143-dcaa03576b3b))
     (pin "2" (uuid 0f84de35-b8d1-4ee0-9815-6e5eaa96abe2))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "C2") (unit 1)
         )
@@ -3110,7 +3077,7 @@
     (pin "1" (uuid 3127ab19-7cf4-4d91-8d7d-1f398457426b))
     (pin "2" (uuid af9ef4f3-fdf6-4f36-9760-bf5a3b4dddfa))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "R4") (unit 1)
         )
@@ -3140,7 +3107,7 @@
     )
     (pin "~" (uuid 73b1eef1-0c8a-4b76-b093-7ccaff5e318a))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR02") (unit 1)
         )
@@ -3148,43 +3115,6 @@
       (project "MainControllerBoard"
         (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
           (reference "#PWR?") (unit 1)
-        )
-      )
-    )
-  )
-
-  (symbol (lib_id "Capacitors:C_0603") (at 204.47 78.74 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no)
-    (uuid 173a7873-b854-421f-babf-c3bc00bf5de7)
-    (property "Reference" "C8" (at 208.28 73.66 0)
-      (effects (font (size 1.524 1.524)))
-    )
-    (property "Value" "0.1uF" (at 208.28 76.2 0)
-      (effects (font (size 1.524 1.524)))
-    )
-    (property "Footprint" "Capacitors:CAP0603" (at 209.55 81.28 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (property "Datasheet" "" (at 204.47 72.39 0)
-      (effects (font (size 1.524 1.524)))
-    )
-    (property "SolderPoints" "2" (at 204.47 78.74 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "SolderPoints_DIP" "0" (at 201.93 76.2 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (pin "1" (uuid fc50571b-870c-44cc-86fe-4029abf0a171))
-    (pin "2" (uuid 281bc863-b3f7-48c1-b848-6e6af47d7ead))
-    (instances
-      (project "RGB PWM backlight Rnd-25mm"
-        (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
-          (reference "C8") (unit 1)
-        )
-      )
-      (project "MainControllerBoard"
-        (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
-          (reference "C?") (unit 1)
         )
       )
     )
@@ -3214,7 +3144,7 @@
     (pin "A" (uuid 69991ec9-904c-45b8-8d75-bafc09c202fc))
     (pin "C" (uuid 1ff1cd5f-e44e-4ded-86a0-8fb6386035e8))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "VD2") (unit 1)
         )
@@ -3239,7 +3169,7 @@
     )
     (pin "~" (uuid 4c1ffbe8-d74d-4640-b3cb-a946110aee06))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR08") (unit 1)
         )
@@ -3279,7 +3209,7 @@
     (pin "1" (uuid 15acd215-4e1d-44ed-ba6a-3c022b012893))
     (pin "2" (uuid d28eb503-85dc-48ac-a115-21950638432e))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "R5") (unit 1)
         )
@@ -3319,7 +3249,7 @@
     (pin "1" (uuid df9c7705-9b36-4075-9d93-5d009cb1099b))
     (pin "2" (uuid a28a55ae-a107-4e51-9e82-3caee3707b62))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "XP1") (unit 1)
         )
@@ -3344,7 +3274,7 @@
     )
     (pin "~" (uuid b7691fcf-6b59-4443-a6ae-a05408809092))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#01") (unit 1)
         )
@@ -3369,7 +3299,7 @@
     )
     (pin "~" (uuid 457abd69-8bf0-429a-909a-e9a4d74ebee0))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR04") (unit 1)
         )
@@ -3399,7 +3329,7 @@
     )
     (pin "~" (uuid 076a06e6-84dd-4ac5-802b-9ba53f68ec53))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR06") (unit 1)
         )
@@ -3439,7 +3369,7 @@
     (pin "1" (uuid 8152c7e7-7a16-477b-bc6b-f0340f73b1d3))
     (pin "2" (uuid d79c3da7-00ec-4fc6-afd9-c4494fb30cb9))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "L1") (unit 1)
         )
@@ -3469,7 +3399,7 @@
     )
     (pin "~" (uuid 22b2dfcb-528d-4e4b-86ac-c1c47c984776))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR021") (unit 1)
         )
@@ -3499,7 +3429,7 @@
     )
     (pin "~" (uuid c2757947-e408-4ff1-8c49-06c997396140))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR03") (unit 1)
         )
@@ -3536,7 +3466,7 @@
     (pin "1" (uuid b1b71825-4d09-48de-b567-4ffb88125d05))
     (pin "2" (uuid 7b9ea16a-8997-4e9d-9a40-6b97731d5c60))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "R6") (unit 1)
         )
@@ -3573,7 +3503,7 @@
     (pin "A" (uuid 08dfa8cc-995a-40b8-a3ca-08e6fdd74f11))
     (pin "C" (uuid fe00949c-c08e-4307-b279-60607b36e8f8))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "VD3") (unit 1)
         )
@@ -3598,7 +3528,7 @@
     )
     (pin "~" (uuid d4952f78-af9c-4567-afae-a6af2135fe7b))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#U05") (unit 1)
         )
@@ -3635,7 +3565,7 @@
     (pin "1" (uuid 7fc93d8e-91c4-4282-a33f-851e52a20702))
     (pin "2" (uuid 905505bf-3a0a-4ef1-a223-82c274648886))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "R2") (unit 1)
         )
@@ -3665,7 +3595,7 @@
     )
     (pin "~" (uuid c4298c83-6c95-4f97-8f8d-c69153ef90a5))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#U02") (unit 1)
         )
@@ -3695,7 +3625,7 @@
     )
     (pin "~" (uuid 2a62750b-749c-447f-ae23-d110f3efdfb1))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR017") (unit 1)
         )
@@ -3725,7 +3655,7 @@
     )
     (pin "~" (uuid 346ab0ec-77bb-4c5d-bdd0-234fa418945f))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR020") (unit 1)
         )
@@ -3765,7 +3695,7 @@
     (pin "1" (uuid 9d90ba18-334e-4316-a469-7fa5d253b90c))
     (pin "2" (uuid fbd94432-06f4-4e6e-bd20-c1c03feae3f4))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "R1") (unit 1)
         )
@@ -3773,43 +3703,6 @@
       (project "MainControllerBoard"
         (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
           (reference "R?") (unit 1)
-        )
-      )
-    )
-  )
-
-  (symbol (lib_id "Capacitors:C_0603") (at 204.47 119.38 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no)
-    (uuid 4aa19445-70a2-4d56-b6a1-264e8d44b31c)
-    (property "Reference" "C12" (at 208.28 114.3 0)
-      (effects (font (size 1.524 1.524)))
-    )
-    (property "Value" "0.1uF" (at 208.28 116.84 0)
-      (effects (font (size 1.524 1.524)))
-    )
-    (property "Footprint" "Capacitors:CAP0603" (at 209.55 121.92 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (property "Datasheet" "" (at 204.47 113.03 0)
-      (effects (font (size 1.524 1.524)))
-    )
-    (property "SolderPoints" "2" (at 204.47 119.38 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "SolderPoints_DIP" "0" (at 201.93 116.84 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (pin "1" (uuid d1525a12-2fec-49f3-83e0-b9f3f9df73b4))
-    (pin "2" (uuid 60b965b4-7d4a-449e-b46a-0a3cf0696772))
-    (instances
-      (project "RGB PWM backlight Rnd-25mm"
-        (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
-          (reference "C12") (unit 1)
-        )
-      )
-      (project "MainControllerBoard"
-        (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
-          (reference "C?") (unit 1)
         )
       )
     )
@@ -3839,7 +3732,7 @@
     (pin "1" (uuid 03a410b1-94c9-4f4c-a533-4b5635bcb160))
     (pin "2" (uuid 7d1a35e0-f916-44c8-a1d7-0e7a8664a1c9))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "C7") (unit 1)
         )
@@ -3869,7 +3762,7 @@
     )
     (pin "~" (uuid 3264f8b9-86a2-4556-82b9-5910bf9cf4c4))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR010") (unit 1)
         )
@@ -3899,7 +3792,7 @@
     )
     (pin "~" (uuid f37a58dd-91a5-4ea4-a22b-1debf1ff0b0a))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#04") (unit 1)
         )
@@ -3936,7 +3829,7 @@
     (pin "RA" (uuid a3aeaa7b-d2a8-41c9-99e4-b1f15dbf40b0))
     (pin "RC" (uuid d584c154-a6e8-44c3-a2e6-ab10cc86511f))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "HL4") (unit 1)
         )
@@ -3976,7 +3869,7 @@
     (pin "1" (uuid 19345888-5c04-42e9-9507-8c49f127e4c2))
     (pin "2" (uuid 96c66f3d-187b-48df-b4d7-13e34fb6bd92))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "L2") (unit 1)
         )
@@ -3984,36 +3877,6 @@
       (project "MainControllerBoard"
         (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
           (reference "L?") (unit 1)
-        )
-      )
-    )
-  )
-
-  (symbol (lib_id "Power:GND") (at 204.47 125.73 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no)
-    (uuid 618cce1c-bd2b-4b7e-85cd-95af55eff8cc)
-    (property "Reference" "#PWR024" (at 206.756 126.238 0)
-      (effects (font (size 0.762 0.762)) hide)
-    )
-    (property "Value" "GND" (at 204.47 127.762 0)
-      (effects (font (size 0.762 0.762)) hide)
-    )
-    (property "Footprint" "" (at 204.47 125.73 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (property "Datasheet" "" (at 204.47 125.73 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (pin "~" (uuid 7e3decd7-6803-4176-a938-3a60d02c414c))
-    (instances
-      (project "RGB PWM backlight Rnd-25mm"
-        (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
-          (reference "#PWR024") (unit 1)
-        )
-      )
-      (project "MainControllerBoard"
-        (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
-          (reference "#PWR?") (unit 1)
         )
       )
     )
@@ -4036,7 +3899,7 @@
     )
     (pin "~" (uuid 027ecf44-3861-4425-aaec-5e2a9b59e3cb))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#03") (unit 1)
         )
@@ -4068,7 +3931,7 @@
     (pin "1" (uuid 9f60a1c6-3edf-4733-a1bd-f4644c8fecdc))
     (pin "2" (uuid eee6444b-cb70-4811-8c08-a71db82be40a))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "C3") (unit 1)
         )
@@ -4098,7 +3961,7 @@
     )
     (pin "~" (uuid 3b51ce30-92dc-47f6-a64e-53ea75d56183))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR011") (unit 1)
         )
@@ -4106,43 +3969,6 @@
       (project "MainControllerBoard"
         (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
           (reference "#PWR?") (unit 1)
-        )
-      )
-    )
-  )
-
-  (symbol (lib_id "Capacitors:C_0603") (at 204.47 36.83 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no)
-    (uuid 705a0d8a-4738-4470-95b3-7b9143dd7dee)
-    (property "Reference" "C4" (at 208.28 31.75 0)
-      (effects (font (size 1.524 1.524)))
-    )
-    (property "Value" "0.1uF" (at 208.28 34.29 0)
-      (effects (font (size 1.524 1.524)))
-    )
-    (property "Footprint" "Capacitors:CAP0603" (at 209.55 39.37 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (property "Datasheet" "" (at 204.47 30.48 0)
-      (effects (font (size 1.524 1.524)))
-    )
-    (property "SolderPoints" "2" (at 204.47 36.83 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "SolderPoints_DIP" "0" (at 201.93 34.29 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (pin "1" (uuid 36b560ae-54e5-4853-b1ce-53bd501120c6))
-    (pin "2" (uuid e2707d77-87c3-4864-827b-08fb12111187))
-    (instances
-      (project "RGB PWM backlight Rnd-25mm"
-        (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
-          (reference "C4") (unit 1)
-        )
-      )
-      (project "MainControllerBoard"
-        (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
-          (reference "C?") (unit 1)
         )
       )
     )
@@ -4175,7 +4001,7 @@
     (pin "4" (uuid a315afb3-a9fd-45a6-9b57-9c4dabbc4ffd))
     (pin "5" (uuid e53aa50f-d803-472f-846e-faf9e537c733))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "DA3") (unit 1)
         )
@@ -4205,7 +4031,7 @@
     )
     (pin "~" (uuid b8785b23-e1c3-454a-bed0-70dffee05e34))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR018") (unit 1)
         )
@@ -4242,7 +4068,7 @@
     (pin "A" (uuid e5bf438b-604f-41cd-b470-e9aa7d7f9e68))
     (pin "C" (uuid a9a2d8d0-1ae1-47dd-a3e1-be94ee926b15))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "VD1") (unit 1)
         )
@@ -4267,7 +4093,7 @@
     )
     (pin "~" (uuid dbbab888-6d5f-4be2-86b9-7239357c0bf0))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR09") (unit 1)
         )
@@ -4297,7 +4123,7 @@
     )
     (pin "~" (uuid 776559b2-d389-429a-bfd2-e97fa09c77df))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR026") (unit 1)
         )
@@ -4337,7 +4163,7 @@
     (pin "4" (uuid 17401063-5e7d-4c2d-b227-19dce2e49c0a))
     (pin "5" (uuid 753f5d0e-05f7-4d08-8cc9-713944958ec2))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "DA1") (unit 1)
         )
@@ -4377,7 +4203,7 @@
     (pin "1" (uuid bf74a1ed-2c4b-461b-b6c4-b35c7b8e7839))
     (pin "2" (uuid d138ca6b-2d0a-4004-b02b-f45a83cf2f51))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "R3") (unit 1)
         )
@@ -4418,7 +4244,7 @@
     (pin "2" (uuid b4d2f085-2824-4835-b7dd-91e71da3da67))
     (pin "3" (uuid 868c9e8a-cc76-4ac4-9432-22aa35dede24))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "XS1") (unit 1)
         )
@@ -4443,7 +4269,7 @@
     )
     (pin "~" (uuid 8d609b5b-2581-4923-9916-8fa7e713514f))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR012") (unit 1)
         )
@@ -4473,7 +4299,7 @@
     )
     (pin "~" (uuid 8ef7da26-c08c-47c8-9533-cd092b7b1045))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR016") (unit 1)
         )
@@ -4515,7 +4341,7 @@
     (pin "RA" (uuid 65b6e8d7-f585-4a11-8955-eb016bf7af21))
     (pin "RC" (uuid ab8798d3-65f8-47b2-a151-d96aaa2403b2))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "HL3") (unit 1)
         )
@@ -4545,7 +4371,7 @@
     )
     (pin "~" (uuid 4af3ceb2-8976-4a06-a75e-63b56eb48bbb))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR022") (unit 1)
         )
@@ -4582,7 +4408,7 @@
     (pin "1" (uuid 2a7a8c8f-9719-477d-b817-2ab3cb594eaa))
     (pin "2" (uuid 2ce420ca-16f7-45e3-9c16-0ca1897f8db6))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "C10") (unit 1)
         )
@@ -4612,7 +4438,7 @@
     )
     (pin "~" (uuid b7f8a083-262f-4ef2-bdfa-d7e9b9673eaa))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR013") (unit 1)
         )
@@ -4649,7 +4475,7 @@
     (pin "A" (uuid 8a3edd01-ea24-40c2-859e-01e17e859a19))
     (pin "C" (uuid 10750fa5-031f-464d-ade2-2e8ab5eb4f92))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "VD4") (unit 1)
         )
@@ -4674,7 +4500,7 @@
     )
     (pin "~" (uuid 505bb345-b142-4870-a087-06dce6e2be85))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR015") (unit 1)
         )
@@ -4704,7 +4530,7 @@
     )
     (pin "~" (uuid 6268a3e3-8ec5-46ed-bd60-a941446c8c7e))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#U01") (unit 1)
         )
@@ -4734,7 +4560,7 @@
     )
     (pin "~" (uuid f19b1dca-206a-4f05-a261-bc1d0bbca335))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#U04") (unit 1)
         )
@@ -4771,7 +4597,7 @@
     (pin "1" (uuid 740ab01f-40f7-4e46-ad80-e449289f58c6))
     (pin "2" (uuid d11853ba-a2f0-44a0-8ff5-26c85ff00138))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "C11") (unit 1)
         )
@@ -4808,7 +4634,7 @@
     (pin "1" (uuid a282d8a4-e253-4edf-b75f-33ff61b35e92))
     (pin "2" (uuid 8f47151d-cef2-4d2e-9e2d-c7a360b39521))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "C1") (unit 1)
         )
@@ -4838,39 +4664,9 @@
     )
     (pin "~" (uuid 794002ec-cc42-46ce-b251-5af3ceb81df4))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR01") (unit 1)
-        )
-      )
-      (project "MainControllerBoard"
-        (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
-          (reference "#PWR?") (unit 1)
-        )
-      )
-    )
-  )
-
-  (symbol (lib_id "Power:GND") (at 204.47 43.18 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no)
-    (uuid c9b3c9d5-a93d-495a-9c20-4c6dcac11521)
-    (property "Reference" "#PWR05" (at 206.756 43.688 0)
-      (effects (font (size 0.762 0.762)) hide)
-    )
-    (property "Value" "GND" (at 204.47 45.212 0)
-      (effects (font (size 0.762 0.762)) hide)
-    )
-    (property "Footprint" "" (at 204.47 43.18 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (property "Datasheet" "" (at 204.47 43.18 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (pin "~" (uuid 43840274-a084-49a1-b5c6-69a3a4857678))
-    (instances
-      (project "RGB PWM backlight Rnd-25mm"
-        (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
-          (reference "#PWR05") (unit 1)
         )
       )
       (project "MainControllerBoard"
@@ -4908,7 +4704,7 @@
     (pin "4" (uuid 717a1f09-b851-440e-a9a2-added6ab1e23))
     (pin "5" (uuid 341908ca-7cae-4434-8a80-4dfd72c0f647))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "DA2") (unit 1)
         )
@@ -4945,7 +4741,7 @@
     (pin "1" (uuid 52000c19-b6e6-460c-a662-9f2178f257ad))
     (pin "2" (uuid a092c02a-192d-4ed4-b430-ea639b2d2b15))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "C6") (unit 1)
         )
@@ -4985,7 +4781,7 @@
     (pin "1" (uuid d526cb5f-01b5-43de-ba41-9f40a2770644))
     (pin "2" (uuid f4def7be-6f75-47a6-a0ba-3a238465bc6c))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "L3") (unit 1)
         )
@@ -5027,7 +4823,7 @@
     (pin "RA" (uuid 81bfc582-ae22-4c35-bf43-5b3fbbe6923e))
     (pin "RC" (uuid 7268aeb4-bcf0-4252-af33-063c19beddd6))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "HL1") (unit 1)
         )
@@ -5057,7 +4853,7 @@
     )
     (pin "~" (uuid b7b632bf-50e0-486e-bc1f-7a0fefa8ea52))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#U03") (unit 1)
         )
@@ -5087,7 +4883,7 @@
     )
     (pin "~" (uuid bcb1fe9c-a2b5-45c4-90cf-589ffa92ce63))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR019") (unit 1)
         )
@@ -5117,39 +4913,9 @@
     )
     (pin "1" (uuid 2b4b4e66-18e9-4fab-8066-daab58a98889))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#FLG01") (unit 1)
-        )
-      )
-    )
-  )
-
-  (symbol (lib_id "Power:GND") (at 204.47 85.09 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no)
-    (uuid ec63133f-87e3-403d-8beb-697f0a4a304a)
-    (property "Reference" "#PWR014" (at 206.756 85.598 0)
-      (effects (font (size 0.762 0.762)) hide)
-    )
-    (property "Value" "GND" (at 204.47 87.122 0)
-      (effects (font (size 0.762 0.762)) hide)
-    )
-    (property "Footprint" "" (at 204.47 85.09 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (property "Datasheet" "" (at 204.47 85.09 0)
-      (effects (font (size 1.524 1.524)) hide)
-    )
-    (pin "~" (uuid f5015227-2f4a-4667-80c4-e0232c3d2b55))
-    (instances
-      (project "RGB PWM backlight Rnd-25mm"
-        (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
-          (reference "#PWR014") (unit 1)
-        )
-      )
-      (project "MainControllerBoard"
-        (path "/7d8339f7-a3eb-4516-af6a-227ac48ebe6f"
-          (reference "#PWR?") (unit 1)
         )
       )
     )
@@ -5184,7 +4950,7 @@
     (pin "RA" (uuid 08f289a4-290e-4c6e-9d90-09876edf85df))
     (pin "RC" (uuid 122cce3e-87c8-4c06-b8f5-d9aa809468c8))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "HL2") (unit 1)
         )
@@ -5214,7 +4980,7 @@
     )
     (pin "~" (uuid bfbc0e32-2919-4491-b8f5-99140aa53ed4))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR023") (unit 1)
         )
@@ -5244,7 +5010,7 @@
     )
     (pin "~" (uuid a27e89b8-9a80-42f5-a724-93756be67e4a))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR025") (unit 1)
         )
@@ -5274,7 +5040,7 @@
     )
     (pin "~" (uuid e815a11a-3e38-4e36-a4ef-451bd0f3a49a))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "#PWR07") (unit 1)
         )
@@ -5318,7 +5084,7 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "Logo1") (unit 1)
         )
@@ -5355,7 +5121,7 @@
     (pin "1" (uuid 61f1dec0-ced1-4a26-8d16-72058ce74c43))
     (pin "2" (uuid df6b08aa-fa68-4381-bb4d-ee1e6df5fe81))
     (instances
-      (project "RGB PWM backlight Rnd-25mm"
+      (project "RGB PWM backlight Rnd-28mm"
         (path "/0e2b424c-c055-4458-9618-dce32d416bd7"
           (reference "C9") (unit 1)
         )

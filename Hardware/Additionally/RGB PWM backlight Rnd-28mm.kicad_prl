@@ -62,11 +62,11 @@
       36,
       40
     ],
-    "visible_layers": "fffffff_ffffffff",
+    "visible_layers": "fff3eff_ffffffff",
     "zone_display_mode": 0
   },
   "meta": {
-    "filename": "RGB PWM backlight Rnd-25mm.kicad_prl",
+    "filename": "RGB PWM backlight Rnd-28mm.kicad_prl",
     "version": 3
   },
   "project": {
