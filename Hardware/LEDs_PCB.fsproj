@@ -3,9 +3,9 @@
 <!--   File    : LEDs_PCB.fsproj             -->
 <!--   Format  : TopoR Project file          -->
 <!--   Version : 2                           -->
-<!--   Program : TopoR Lite 7.0.18707        -->
+<!--   Program : TopoR Lite 7.0.18746        -->
 <!--   Date    : Thursday, December 07, 2023 -->
-<!--   Time    : 17:58                       -->
+<!--   Time    : 22:10                       -->
 <!--*****************************************-->
 
 <Project>
@@ -13,7 +13,7 @@
    <GUID>{223E3470-2198-42FF-827C-54272250D458}</GUID>
    <Documents>
       <Section name="PCB" isExpanded="true">
-         <File path=".\LEDs_PCB_18mm.fsx" isopened="1" dateChange="2023-12-07 16:47:24"/>
+         <File path=".\LEDs_PCB_18mm.fsx" isopened="0" dateChange="2023-12-07 21:01:52"/>
       </Section>
       <Section name="AutoRouting" isExpanded="false"/>
    </Documents>
