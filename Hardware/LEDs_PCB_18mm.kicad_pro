@@ -515,7 +515,7 @@
       "idf": "",
       "netlist": "",
       "specctra_dsn": "LEDs_PCB_18mm.dsn",
-      "step": "",
+      "step": "LEDs_PCB_18mm.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""

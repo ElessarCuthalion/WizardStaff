@@ -505,7 +505,7 @@
       "idf": "",
       "netlist": "./",
       "specctra_dsn": "LED-Strip PCB.dsn",
-      "step": "USB and BTN PCB.step",
+      "step": "../../Modifications/LED-Strip x4 PCB.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
