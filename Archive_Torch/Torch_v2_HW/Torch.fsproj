@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--***************************************-->
+<!--   File    : Torch.fsproj              -->
+<!--   Format  : TopoR Project file        -->
+<!--   Version : 2                         -->
+<!--   Program : TopoR Lite 7.0.18344 Beta -->
+<!--   Date    : Wednesday, June 20, 2018  -->
+<!--   Time    : 20:12                     -->
+<!--***************************************-->
+
+<Project>
+   <Version current="2"/>
+   <GUID>{223E3470-2198-42FF-827C-54272250D458}</GUID>
+   <Documents>
+      <Section name="PCB" isExpanded="true">
+         <File path=".\Torch.fsx" isopened="1" dateChange="2018-05-24 22:48:38"/>
+         <File path=".\Torch+Radio.fsx" isopened="0" dateChange="2018-06-05 23:16:55"/>
+      </Section>
+      <Section name="AutoRouting" isExpanded="false"/>
+   </Documents>
+   <Import>
+      <Specctra>
+         <Path name="D:\Projects\17.11.22_Torch+WizardsStaff\Torch_HW\Torch.dsn"/>
+         <Path name="D:\Projects\17.11.22_Torch+WizardsStaff\Torch_HW\Torch+Radio.dsn"/>
+      </Specctra>
+   </Import>
+</Project>

@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Torch-rescue")(type "KiCad")(uri "${KIPRJMOD}/Torch-rescue.kicad_sym")(options "")(descr ""))
+  (lib (name "Torch+Radio-rescue")(type "KiCad")(uri "${KIPRJMOD}/Torch+Radio-rescue.kicad_sym")(options "")(descr ""))
+)
