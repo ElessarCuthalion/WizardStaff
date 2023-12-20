@@ -13,8 +13,12 @@ enum EvtMsgId_t {
 	evtIdOnTimeOut,
 	evtIdOffTimeOut,
 
-	evtIdAllLedsDone,
 	evtIdLedsEnd,
+	evtIdAllLedsDone,
+	evtIdCrystalDone,
+	evtIdHeadDone,
+	evtIdStaffDone,
+
 
     evtIdACC_DREADY,
 

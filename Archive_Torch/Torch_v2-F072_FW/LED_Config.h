@@ -13,15 +13,26 @@
 #define DEF_LEDsProf    prColor
 
 #define Crystal_LedCnt  16
-#define Head_LedCnt     64//64
+#define Head_LedCnt     64
 #define Staff_LedCnt    1
 
-#define CrystalColor_min_def   ((Color_t){0,   0,  0})
-#define CrystalColor_max_def   ((Color_t){255,  255,  255})
+#define Crystal_ColorMin_def   ((Color_t){0, 0, 0})
+#define Crystal_ColorMax_def   ((Color_t){255, 255, 255})
+#define Crystal_ProcTimeMin_def 100
+#define Crystal_ProcTimeMax_def 500
+
+#define Head_ColorMin_def   ((Color_t){60, 60, 60})
+#define Head_ColorMax_def   ((Color_t){150, 200, 250})
+#define Head_ProcTimeMin_def 1000
+#define Head_ProcTimeMax_def 3000
+
+#define Staff_ColorMin_def   ((Color_t){40, 40, 40})
+#define Staff_ColorMax_def   ((Color_t){60, 70, 160})
+#define Staff_ProcTimeMin_def 1500
+#define Staff_ProcTimeMax_def 3500
 
 // Время, отведённое на изменение яркости
-#define CrystalProcTime_min_def 500
-#define CrystalProcTime_max_def 1600
+
 
 
 
@@ -46,7 +57,7 @@
 #define ProcessTime_max_def 1600
 // начльная вспышка
 #define FlashIntensity      255
-#define FlashProcessTime    300
+#define FlashProcessTime    100//300
 #define FlashPause          100
 // затухание вспышки, переход в рабочий режим
 #define StartIntensity      15

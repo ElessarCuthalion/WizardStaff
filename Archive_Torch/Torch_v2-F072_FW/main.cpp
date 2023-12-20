@@ -40,7 +40,9 @@ PinOutput_t AT_mode { AT_mode_PIN };
 TmrKL_t TmrON {MS2ST(ON_delay_MS), evtIdOnTimeOut, tktOneShot};
 TmrKL_t TmrOFF {MS2ST(OFF_delay_MS), evtIdOffTimeOut, tktOneShot};
 static TmrKL_t TmrOneSecond {MS2ST(1000), evtIdEverySecond, tktPeriodic};
-TmrKL_t TmrGanariteCrystalCLR {evtIdAllLedsDone, tktPeriodic};
+TmrKL_t TmrGanariteCrystalClr   {evtIdCrystalDone, tktOneShot};
+TmrKL_t TmrGanariteHeadClr      {evtIdHeadDone, tktOneShot};
+TmrKL_t TmrGanariteStaffClr     {evtIdStaffDone, tktOneShot};
 
 //Lis3d_t Acc;
 //Lis3m_t Magnet;
@@ -50,6 +52,8 @@ const PinIrq_t LisIrq(ACC_INT_PIN, IIrqHandler);
 // LED's
 LED_Processor_t LED_Processor;
 Backlight_t CrystalBacklight;
+Backlight_t HeadBacklight;
+Backlight_t StaffBacklight;
 
 enum AppState_t {
     asOff, asInitRand, asUSB, asFlash, asLEDwork, asLEDbright, asFading
@@ -156,9 +160,18 @@ int main(void) {
 	LoadLedSettings();
 
     LED_Processor.SetLedsQuantity(Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
-    CrystalBacklight.SetLEDsNumbers(0, Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
-    CrystalBacklight.SetColorInterval(CrystalColor_min_def, CrystalColor_max_def);
-    CrystalBacklight.SetProcessTime(CrystalProcTime_min_def, CrystalProcTime_max_def);
+    // Staff
+    StaffBacklight.SetLEDsNumbers(0, Staff_LedCnt);
+    StaffBacklight.SetColorInterval(Staff_ColorMin_def, Staff_ColorMax_def);
+    StaffBacklight.SetProcessTime(Staff_ProcTimeMin_def, Staff_ProcTimeMax_def);
+    // Head
+    HeadBacklight.SetLEDsNumbers(Staff_LedCnt, Head_LedCnt);
+    HeadBacklight.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
+    HeadBacklight.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
+    // Crystal
+    CrystalBacklight.SetLEDsNumbers(Staff_LedCnt+Head_LedCnt, Crystal_LedCnt);
+    CrystalBacklight.SetColorInterval(Crystal_ColorMin_def, Crystal_ColorMax_def);
+    CrystalBacklight.SetProcessTime(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def);
 
     Printf("Total LED CNT %u\r", Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
 
@@ -218,33 +231,56 @@ void ITask() {
 				LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
 				break;
 
+            case evtIdCrystalDone: {
+                switch(State) {
+                    case asLEDwork:
+                        CrystalBacklight.GenerateMinimumColor();
+                        CrystalBacklight.GenerateProcessTimes();
+                        CrystalBacklight.GanariteDistributedColor();
+                        TmrGanariteCrystalClr.StartOrRestart(MS2ST(Random::Generate(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def)*10));
+                        break;
+                    default: break;
+                    }
+                }
+                break;
+            case evtIdHeadDone: {
+                switch(State) {
+                    case asLEDwork:
+//                        HeadBacklight.GenerateMinimumColor();
+                        HeadBacklight.GenerateProcessTimes();
+                        HeadBacklight.GanariteDistributedColor();
+                        TmrGanariteHeadClr.StartOrRestart(MS2ST(Random::Generate(Head_ProcTimeMin_def, Head_ProcTimeMax_def)*10));
+                        break;
+                    default: break;
+                    }
+                }
+                break;
+            case evtIdStaffDone: {
+                switch(State) {
+                    case asLEDwork:
+                        StaffBacklight.GenerateMinimumColor();
+                        StaffBacklight.GenerateProcessTimes();
+                        StaffBacklight.GanariteDistributedColor();
+                        TmrGanariteStaffClr.StartOrRestart(MS2ST(Random::Generate(Staff_ProcTimeMin_def, Staff_ProcTimeMax_def)*10));
+                        break;
+                    default: break;
+                    }
+                }
+                break;
+
+        	case evtIdLedsEnd: {
+        		Printf("LedsEnd\r");
+	        } break;
         	case evtIdAllLedsDone: {
 //        		Printf("LedsDone\r");
 	            switch(State) {
-	                case asLEDwork:
-	                    CrystalBacklight.GenerateMinimumColors();
-	                    CrystalBacklight.GenerateProcessTimes();
-	                    CrystalBacklight.GanariteDistributedColor();
-	                    break;
-	            default: break;
-	            }
-	        } break;
-        	case evtIdLedsEnd: {
-        		Printf("LedsEnd\r");
-	            switch(State) {
 	                case asFlash:
 	                	LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
-	                	CrystalBacklight.GanariteDistributedColor();
-	                    CrystalBacklight.GenerateProcessTimes();
-//	                	TmrGanariteCrystalCLR.StartOrRestart(MS2ST(Random::Generate(CrystalProcTime_min_def, CrystalProcTime_max_def)));
+	                	TmrGanariteCrystalClr.StartOrRestart(MS2ST(Random::Generate(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def)));
+	                	TmrGanariteHeadClr.StartOrRestart(MS2ST(Random::Generate(Head_ProcTimeMin_def, Head_ProcTimeMax_def)));
+	                	TmrGanariteStaffClr.StartOrRestart(MS2ST(Random::Generate(Staff_ProcTimeMin_def, Staff_ProcTimeMax_def)));
 	                    State = asLEDwork;
 	                    break;
-
-                    case asLEDwork:
-                        CrystalBacklight.GenerateMinimumColors();
-                        CrystalBacklight.GenerateProcessTimes();
-                        CrystalBacklight.GanariteDistributedColor();
-                        break;
 
 	                case asFading:
 	    				ShutDown();

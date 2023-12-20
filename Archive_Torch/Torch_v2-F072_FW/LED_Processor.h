@@ -80,7 +80,7 @@ private:
 
 //    void DoneSequence() { if(IPAppThd != nullptr) chEvtSignal(IPAppThd, EvtDone); }
     void IEndSequence() {
-        EvtMsg_t Msg(evtIdLedsEnd);
+        EvtMsg_t Msg(evtIdAllLedsDone);
         EvtQMain.SendNowOrExitI(Msg);
     }
 
@@ -164,14 +164,14 @@ private:
     bool SettingsIncorrect = false;
 public:
     uint16_t ProcessTime_min, ProcessTime_max;
-    void SetLEDsNumbers(uint8_t ASartNumber, uint8_t AEndNumber) {
-        if (ASartNumber <= AEndNumber) {
+    void SetLEDsNumbers(uint8_t ASartNumber, uint8_t ALedCnt) {
+        if (ALedCnt > 0) {
             SettingsIncorrect = false;
             SartNumber = ASartNumber;
-            EndNumber = AEndNumber;
+            EndNumber = ASartNumber+ALedCnt;
         } else {
             SettingsIncorrect = true;
-            Printf("LED Number error: Sart=%u > End=%u\r", ASartNumber, AEndNumber);
+            Printf("LED Number error (Led​Cnt=0)\r");
         }
     }
     void SetColorInterval(Color_t AColor_min, Color_t AColor_max) {
@@ -237,7 +237,7 @@ public:
         for (uint8_t i=SartNumber; i<EndNumber; i++)
             GenerateColorByNumber(i);
     }
-    void GenerateMinimumColors() {
+    void GenerateMinimumColor() {
         Color_t NewColor;
         for (uint8_t i=SartNumber; i<EndNumber; i++) {
             NewColor.R = Attenuations(Random::Generate(0, Color_min.R), LED_Processor.Attenuation);

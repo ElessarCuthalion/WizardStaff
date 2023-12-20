@@ -84,7 +84,7 @@ void LED_Processor_t::ITask() {
             if (Status == psDone) { // если текущая и заданная яркости всех клестеров сравнялись
                 IEndSequence();
                 chVTResetI(&ITmrNpxLedTask);
-                PrintfI("Done\r");
+//                PrintfI("Done\r");
 //                TmrPause.Stop();
             }
             chSysUnlock();
