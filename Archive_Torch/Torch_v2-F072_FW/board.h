@@ -22,7 +22,6 @@
 #if defined Torch_Color
 #define APP_NAME        "TorchColor"
 #define DEF_LEDsProf    prColor
-#define LED_CNT         11 // 8 or 11 - Number of WS2812 LEDs
 #elif defined Torch
 #define APP_NAME        "TorchWhite"
 #define LEDsPWM_CNT     10  // Number of LEDs
@@ -84,7 +83,10 @@
 #ifdef RADIO_EN
 #define LEDWS_PIN       GPIOB, 15, omPushPull, pudNone, AF0
 #else
-#define LEDWS_PIN       GPIOA, 7, omPushPull, pudNone, AF0
+// Neopixel LEDs
+#define NPX_LED_CNT     100
+#define NPX_SPI         SPI1
+#define NPX_DATA_PIN    GPIOA, 7, AF0
 #endif
 #define WS_is_EN_PIN    GPIOB, 12, pudPullUp
 
@@ -150,8 +152,6 @@
 #if 1 // =========================== SPI =======================================
 #ifdef RADIO_EN
 #define LEDW2S_SPI       SPI2
-#else
-#define LEDWS_SPI       SPI1
 #endif
 #endif
 
@@ -213,7 +213,8 @@
 
 #ifndef RADIO_EN
 // ==== SPI1 ====
-#define LEDWS_DMA       STM32_DMA1_STREAM3  // SPI1 TX (MOSI)
+#define NPX_DMA         STM32_DMA1_STREAM3  // SPI1 TX (MOSI)
+#define NPX_DMA_CHNL    0   // Dummy
 #else
 // ==== SPI2 ====
 #define LEDWS_DMA       STM32_DMA1_STREAM5  // SPI2 TX (MOSI)

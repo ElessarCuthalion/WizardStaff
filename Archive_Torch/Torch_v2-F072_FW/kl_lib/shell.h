@@ -1,7 +1,7 @@
 /*
  * shell.h
  *
- *  Created on: 25 окт. 2015 г.
+ *  Created on: 25 пїЅпїЅпїЅ. 2015 пїЅ.
  *      Author: Kreyl
  */
 
@@ -10,6 +10,7 @@
 #include <cstring>
 #include <stdarg.h>
 #include "kl_lib.h"
+#include "color.h"
 
 #define CMD_BUF_SZ		512
 #define DELIMITERS      " ,"
@@ -77,6 +78,13 @@ public:
             if(r == retvOk) *Ptr++ = Number;
             else return r;
         }
+        return retvOk;
+    }
+
+    uint8_t GetClrRGB(Color_t *PClr) {
+        if(GetNext<uint8_t>(&PClr->R) != retvOk) return retvFail;
+        if(GetNext<uint8_t>(&PClr->G) != retvOk) return retvFail;
+        if(GetNext<uint8_t>(&PClr->B) != retvOk) return retvFail;
         return retvOk;
     }
 

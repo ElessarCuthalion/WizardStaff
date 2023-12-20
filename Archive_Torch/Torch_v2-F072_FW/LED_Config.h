@@ -1,5 +1,5 @@
 /*
- * LEDsConf.h
+ * LED_Config.h
  *
  *  Created on: 28 ���. 2017 �.
  *      Author: Elessar
@@ -9,10 +9,26 @@
 
 #include "board.h"
 
+
+#define DEF_LEDsProf    prColor
+
+#define Crystal_LedCnt  16
+#define Head_LedCnt     64//64
+#define Staff_LedCnt    1
+
+#define CrystalColor_min_def   ((Color_t){0,   0,  0})
+#define CrystalColor_max_def   ((Color_t){255,  255,  255})
+
+// Время, отведённое на изменение яркости
+#define CrystalProcTime_min_def 500
+#define CrystalProcTime_max_def 1600
+
+
+
 #if defined Torch_Color
 // Оттенок свечения (Цветной)
-#define Color_max_def   ((ColorWS_t){255,  255,  255})
-#define Color_min_def   ((ColorWS_t){5,  5,  5})
+#define Color_max_def   ((Color8_t){255,  255,  255})
+#define Color_min_def   ((Color8_t){5,  5,  5})
 // Яркость (Цветной вар.2 и Прогулочный)
 #define MINintensity    2
 #define MAXintensity    255
@@ -22,10 +38,12 @@
 #define MAXintensity    255
 #define Bright_Val      170 // 180 мах
 #endif
-// Параметры динамики
-#define ProcessTime_min_def 500      // Скорость изменения яркости
-#define ProcessTime_max_def 1600
+
+
+
 // ====== Параметры для начальной яркости ======
+#define ProcessTime_min_def 500
+#define ProcessTime_max_def 1600
 // начльная вспышка
 #define FlashIntensity      255
 #define FlashProcessTime    300

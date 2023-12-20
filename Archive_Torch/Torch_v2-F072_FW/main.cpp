@@ -18,8 +18,9 @@
 //#include "lis3mdl.h"
 #include "LED_Processor.h"
 #include "SaveSettings.h"
+#include "LED_Config.h"
 
-//#define Debug
+#define Debug
 
 #if 1 // ======================== Variables and defines ========================
 // Forever
@@ -34,16 +35,21 @@ PinOutput_t Pwr33Pin { PWR3V3_EN_PIN };
 PinOutput_t BattMeasEN_Pin { BattMeas_EN_PIN };
 PinOutput_t DC5VEN_Pin { MP_MODE_PIN };
 PinOutput_t AT_mode { AT_mode_PIN };
+
+// Timers
 TmrKL_t TmrON {MS2ST(ON_delay_MS), evtIdOnTimeOut, tktOneShot};
 TmrKL_t TmrOFF {MS2ST(OFF_delay_MS), evtIdOffTimeOut, tktOneShot};
-static TmrKL_t TmrOneSecond {MS2ST(999), evtIdEverySecond, tktPeriodic};
+static TmrKL_t TmrOneSecond {MS2ST(1000), evtIdEverySecond, tktPeriodic};
+TmrKL_t TmrGanariteCrystalCLR {evtIdAllLedsDone, tktPeriodic};
 
 //Lis3d_t Acc;
 //Lis3m_t Magnet;
 void IIrqHandler();
 const PinIrq_t LisIrq(ACC_INT_PIN, IIrqHandler);
 
+// LED's
 LED_Processor_t LED_Processor;
+Backlight_t CrystalBacklight;
 
 enum AppState_t {
     asOff, asInitRand, asUSB, asFlash, asLEDwork, asLEDbright, asFading
@@ -94,7 +100,6 @@ int main(void) {
 //    SYSCFG->CFGR1 |= SYSCFG_CFGR1_I2C1_DMA_RMP;     // for I2C2_DMA_TX STREAM6, I2C2_DMA_RX STREAM7
     Uart.Init();
     Printf("\r%S %S\r", APP_NAME, XSTRINGIFY(BUILD_TIME));
-    Printf("LEDs CNT %u\r", LED_CNT);
     Clk.PrintFreqs();
 //    PMainThd = chThdGetSelfX();
 
@@ -121,9 +126,6 @@ int main(void) {
     Adc.StartMeasurement();
 //    chSysUnlock();
 
-    // LEDs
-    LED_Processor.Init();
-
     // Power pin
     Pwr33Pin.Init();
     Pwr33Pin.SetLo();    // Peripheral 3V3 power ON
@@ -136,11 +138,10 @@ int main(void) {
     else ShutDown();
 #endif
     }
-#ifdef Debug
-    WakeUp();
-#endif
     chThdSleepMilliseconds(100);    // Let power to stabilize
 
+    // LEDs
+    LED_Processor.Init();
     if(Sleep::WasInStandby()) {
         Printf("WakeUp\r");
         Sleep::DisableWakeup1Pin();
@@ -152,9 +153,14 @@ int main(void) {
         Printf("PowerON\r");
         LED_Processor.SetProfile(DEF_LEDsProf);
     }
-
-//    LED_Processor.SetProfile(DEF_LEDsProf);
 	LoadLedSettings();
+
+    LED_Processor.SetLedsQuantity(Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
+    CrystalBacklight.SetLEDsNumbers(0, Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
+    CrystalBacklight.SetColorInterval(CrystalColor_min_def, CrystalColor_max_def);
+    CrystalBacklight.SetProcessTime(CrystalProcTime_min_def, CrystalProcTime_max_def);
+
+    Printf("Total LED CNT %u\r", Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
 
 //    TmrOneSecond.StartOrRestart();
 
@@ -184,6 +190,11 @@ int main(void) {
 #if USB_REQUIRED
     UsbCDC.Init();
 #endif
+
+#ifdef Debug
+    WakeUp();
+#endif
+
     // Main cycle
     ITask();
 }
@@ -207,24 +218,34 @@ void ITask() {
 				LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
 				break;
 
-        	case evtIdLedsDone: {
+        	case evtIdAllLedsDone: {
 //        		Printf("LedsDone\r");
 	            switch(State) {
 	                case asLEDwork:
-	                	LED_Processor.GanariteDistributedColor();
-//	                	LED_Processor.GenerateProcessTimes();
+	                    CrystalBacklight.GenerateMinimumColors();
+	                    CrystalBacklight.GenerateProcessTimes();
+	                    CrystalBacklight.GanariteDistributedColor();
 	                    break;
 	            default: break;
 	            }
 	        } break;
         	case evtIdLedsEnd: {
-//        		Printf("LedsEnd\r");
+        		Printf("LedsEnd\r");
 	            switch(State) {
 	                case asFlash:
 	                	LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
-	                	LED_Processor.GanariteDistributedColor();
+	                	CrystalBacklight.GanariteDistributedColor();
+	                    CrystalBacklight.GenerateProcessTimes();
+//	                	TmrGanariteCrystalCLR.StartOrRestart(MS2ST(Random::Generate(CrystalProcTime_min_def, CrystalProcTime_max_def)));
 	                    State = asLEDwork;
 	                    break;
+
+                    case asLEDwork:
+                        CrystalBacklight.GenerateMinimumColors();
+                        CrystalBacklight.GenerateProcessTimes();
+                        CrystalBacklight.GanariteDistributedColor();
+                        break;
+
 	                case asFading:
 	    				ShutDown();
 	    	            break;
@@ -357,7 +378,7 @@ void BtnHandler(BtnEvt_t Evt) {
         case asLEDbright:
             if (Evt == beClick) {
             	LED_Processor.SetAllWhite(MINintensity, ProcessTime_max_def);
-            	LED_Processor.GanariteDistributedColor();
+            	CrystalBacklight.GanariteDistributedColor();
                 State = asLEDwork;
             }
 #if defined Torch_Color
@@ -375,7 +396,6 @@ void BtnHandler(BtnEvt_t Evt) {
 
 void WakeUp() {
 	LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
-	LED_Processor.Start();
     Printf("Start\r");
     State = asFlash;
 }
@@ -427,7 +447,7 @@ void OnCmd(Shell_t *PShell) {
     }
     else if(PCmd->NameIs("Version")) {
         PShell->Print("\r%S %S\r", APP_NAME, XSTRINGIFY(BUILD_TIME));
-        PShell->Print("LEDs CNT %u\r", LED_CNT);
+//        PShell->Print("LEDs CNT %u\r", LED_CNT);
         PShell->Ack(retvOk);
     }
     else if(PCmd->NameIs("ScanI2C")) {
@@ -435,54 +455,74 @@ void OnCmd(Shell_t *PShell) {
         PShell->Ack(retvOk);
     }
 
-    else if(PCmd->NameIs("SetClusterWhite")) {
-    	int32_t ClusterNumber, Luminance, ProcessTime;
-        if(PCmd->GetNext(&ClusterNumber) != retvOk) return;
-        if(PCmd->GetNext(&Luminance) != retvOk) return;
-        if(PCmd->GetNext(&ProcessTime) != retvOk) return;
-        LED_Processor.SetClusterWhite(ClusterNumber, Luminance, ProcessTime);
-        PShell->Ack(retvOk);
+    else if(PCmd->NameIs("SetAllColor")) {
+        Color_t Clr;
+        uint16_t ProcessTime = 0;
+        uint8_t Result = retvOk;
+        Result |= PCmd->GetClrRGB(&Clr);
+        PCmd->GetNext<uint16_t>(&ProcessTime);
+        if (Result == retvOk) {
+            LED_Processor.SetAllColor(Clr, ProcessTime);
+            PShell->Ack(retvOk);
+        } else PShell->Print("BadParam\r");
     }
-    else if(PCmd->NameIs("SetColor")) {
-        ColorWS_t Color_MIN;
-        ColorWS_t Color_MAX;
-        if(PCmd->GetArray(&Color_MIN.R, 3) != retvOk) return;
-        if(PCmd->GetArray(&Color_MAX.R, 3) != retvOk) return;
-        LED_Processor.SetColorInterval(Color_MIN, Color_MAX);
-        LED_Processor.GenerateMinimumColors();
-        PShell->Ack(retvOk);
-    }
-    else if(PCmd->NameIs("SetProcessTime")) {
-        int32_t ProcessTime_min;
-        int32_t ProcessTime_max;
-        if(PCmd->GetNext(&ProcessTime_min) != retvOk) return;
-        if(PCmd->GetNext(&ProcessTime_max) != retvOk) return;
-        LED_Processor.SetProcessTime(ProcessTime_min, ProcessTime_max);
-        LED_Processor.GenerateMinimumColors();
-        PShell->Ack(retvOk);
-    }
-    else if(PCmd->NameIs("SaveSettings")) {
-    	SaveLedSettings();
-        PShell->Ack(retvOk);
+    else if(PCmd->NameIs("SetColorByNumber")) {
+        Color_t Clr;
+        uint16_t ProcessTime = 0;
+        uint8_t Number;
+        uint8_t Result = retvOk;
+        Result |= PCmd->GetNext<uint8_t>(&Number);
+        Result |= PCmd->GetClrRGB(&Clr);
+        PCmd->GetNext<uint16_t>(&ProcessTime);
+        if (Result == retvOk) {
+            LED_Processor.SetClusterByNumber(Number-1, Clr, ProcessTime);
+            PShell->Ack(retvOk);
+        } else PShell->Print("BadParam\r");
     }
 
-    else if(PCmd->NameIs("GetSettings")) {
-    	uint16_t ProcessTime_min;
-    	uint16_t ProcessTime_max;
-        ColorWS_t Color_MIN;
-        ColorWS_t Color_MAX;
-    	LED_Processor.GetProcessTime(&ProcessTime_min, &ProcessTime_max);
-    	LED_Processor.GetColorInterval(&Color_MIN, &Color_MAX);
-        PShell->Print("  ProcessTime[mS] min %u, max %u\r", ProcessTime_min, ProcessTime_max);
-        PShell->Print("  Color min [R G B] %u %u %u\r", Color_MIN.R, Color_MIN.G, Color_MIN.B);
-        PShell->Print("  Color max [R G B] %u %u %u\r", Color_MAX.R, Color_MAX.G, Color_MAX.B);
-        PShell->Ack(retvOk);
+    else if(PCmd->NameIs("SetBacklightColor")) {
+        Color_t Clr_min, Clr_max;
+        uint8_t Result = retvOk;
+        Result |= PCmd->GetClrRGB(&Clr_min);
+        Result |= PCmd->GetClrRGB(&Clr_max);
+        if (Result == retvOk) {
+            CrystalBacklight.SetColorForAll(clBlack);
+            CrystalBacklight.SetColorInterval(Clr_min, Clr_max);
+            PShell->Ack(retvOk);
+        } else PShell->Print("BadParam\r");
     }
+    else if(PCmd->NameIs("SetBacklightProcessTime")) {
+        uint8_t Result = retvOk;
+        uint16_t ProcessTime_min, ProcessTime_max;
+        Result |= PCmd->GetNext<uint16_t>(&ProcessTime_min);
+        Result |= PCmd->GetNext<uint16_t>(&ProcessTime_max);
+        if (Result == retvOk) {
+            CrystalBacklight.SetProcessTime(ProcessTime_min, ProcessTime_max);
+            PShell->Ack(retvOk);
+        } else PShell->Print("BadParam\r");
+    }
+//    else if(PCmd->NameIs("SaveSettings")) {
+//    	SaveLedSettings();
+//        PShell->Ack(retvOk);
+//    }
 
-    else if(PCmd->NameIs("GenerationColor")) {
-        LED_Processor.GanariteDistributedColor();
-        PShell->Ack(retvOk);
-    }
+//    else if(PCmd->NameIs("GetSettings")) {
+//    	uint16_t ProcessTime_min;
+//    	uint16_t ProcessTime_max;
+//        ColorWS_t Color_MIN;
+//        ColorWS_t Color_MAX;
+//    	LED_Processor.GetProcessTime(&ProcessTime_min, &ProcessTime_max);
+//    	LED_Processor.GetColorInterval(&Color_MIN, &Color_MAX);
+//        PShell->Print("  ProcessTime[mS] min %u, max %u\r", ProcessTime_min, ProcessTime_max);
+//        PShell->Print("  Color min [R G B] %u %u %u\r", Color_MIN.R, Color_MIN.G, Color_MIN.B);
+//        PShell->Print("  Color max [R G B] %u %u %u\r", Color_MAX.R, Color_MAX.G, Color_MAX.B);
+//        PShell->Ack(retvOk);
+//    }
+
+//    else if(PCmd->NameIs("GenerationColor")) {
+//        LED_Processor.GanariteDistributedColor();
+//        PShell->Ack(retvOk);
+//    }
     else PShell->Ack(retvCmdUnknown);
 }
 #endif
