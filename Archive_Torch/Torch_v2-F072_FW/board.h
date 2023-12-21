@@ -60,6 +60,7 @@
 #define VIBRO_TOP       22
 #define VIBRO_PIN       { GPIOB, 1, TIM14, 1, invNotInverted, omPushPull, VIBRO_TOP }
 //#define VIBRO_PIN       { GPIOB, 1, TIM3, 4, invNotInverted, omPushPull, VIBRO_TOP }
+#define LUMOS_PIN       { GPIOB, 1, TIM3, 4, invNotInverted, omPushPull, 255 }
 
 // Sensors
 #define USER_in         GPIOB, 10, pudPullDown

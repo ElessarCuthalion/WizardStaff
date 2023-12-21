@@ -285,9 +285,18 @@ const BaseChunk_t lbsqChargingDone[] = {
 #if 1 // =========================== LED Smooth ================================
 #define LED_TOP_BRIGHTNESS  255
 
-const LedSmoothChunk_t lsqStart[] = {
-        {csSetup, 207, LED_TOP_BRIGHTNESS},
-        {csSetup, 207, 0},
+const LedSmoothChunk_t lsqBrightOn[] = {
+        {csSetup, 800, 200},
+        {csEnd}
+};
+const LedSmoothChunk_t lsqBrightOff[] = {
+        {csSetup, 500, 0},
+        {csEnd}
+};
+
+const LedSmoothChunk_t lsqStartFlash[] = {
+        {csSetup, 1000, LED_TOP_BRIGHTNESS},
+        {csSetup, 1000, 0},
         {csEnd}
 };
 

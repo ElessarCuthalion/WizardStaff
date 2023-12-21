@@ -121,6 +121,7 @@ public:
 	virtual void Print(const char *format, ...) = 0;
 	void Reply(const char* CmdCode, int32_t Data) { Print("%S,%d\r\n", CmdCode, Data); }
 	void Ack(int32_t Result) { Print("Ack %d\r\n", Result); }
+    void Ok() { Print("Ok\r\n"); }
 };
 
 

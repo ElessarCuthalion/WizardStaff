@@ -1,7 +1,7 @@
 /*
  * led_rgb.h
  *
- *  Created on: 31 àâã. 2014 ã.
+ *  Created on: 31 ï¿½ï¿½ï¿½. 2014 ï¿½.
  *      Author: Kreyl
  */
 
@@ -13,7 +13,7 @@
 #include "uart.h"
 #include "kl_lib.h"
 
-#if 1 // ==================== LED on/off, no sequences =========================
+#if 0 // ==================== LED on/off, no sequences =========================
 class LedOnOff_t {
 protected:
     PinOutput_t IChnl;
@@ -26,7 +26,7 @@ public:
 };
 #endif
 
-#if 1 // ========================= Simple LED blinker ==========================
+#if 0 // ========================= Simple LED blinker ==========================
 class LedBlinker_t : public BaseSequencer_t<BaseChunk_t>, public LedOnOff_t {
 protected:
     void ISwitchOff() { Off(); }
@@ -113,7 +113,7 @@ public:
 };
 #endif
 
-#if 1 // =========================== LedRGB Parent =============================
+#if 0 // =========================== LedRGB Parent =============================
 class LedRGBParent_t : public BaseSequencer_t<LedRGBChunk_t> {
 protected:
     const PinOutputPWM_t  R, G, B;
@@ -167,7 +167,7 @@ public:
 };
 #endif
 
-#if 1 // ============================== LedRGB =================================
+#if 0 // ============================== LedRGB =================================
 class LedRGB_t : public LedRGBParent_t {
 public:
     LedRGB_t(
@@ -185,7 +185,7 @@ public:
 };
 #endif
 
-#if 1 // =========================== RGB LED with power ========================
+#if 0 // =========================== RGB LED with power ========================
 class LedRGBwPower_t : public LedRGBParent_t {
 private:
     const PinOutput_t PwrPin;
@@ -211,7 +211,7 @@ public:
 };
 #endif
 
-#if 1 // ====================== LedRGB with Luminocity =========================
+#if 0 // ====================== LedRGB with Luminocity =========================
 class LedRGBLum_t : public LedRGBParent_t {
 public:
     LedRGBLum_t(
@@ -229,7 +229,7 @@ public:
 };
 #endif
 
-#if 1 // ============================ LedHSV ===================================
+#if 0 // ============================ LedHSV ===================================
 class LedHSV_t : public BaseSequencer_t<LedHSVChunk_t> {
 protected:
     const PinOutputPWM_t  R, G, B;

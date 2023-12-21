@@ -13,7 +13,7 @@
 #include "board.h"
 
 #define Attenuations_EN true
-#define LED_TASK_POLLING_MS    10
+//#define LED_TASK_POLLING_MS    10
 #define LED_SEND_DATA_INTERVAL_MS    50
 
 #if Attenuations_EN
@@ -71,23 +71,23 @@ class Backlight_t;
 class LED_Processor_t {
     friend class Backlight_t;
 private:
-    virtual_timer_t ITmrNpxLedTask, TmrSemdLedData;
+    Cluster_t Cluster[NPX_LED_CNT];
+    virtual_timer_t TmrSemdLedData;
     uint8_t Enabled_LEDs = NPX_LED_CNT;
     uint8_t Attenuation = 0;
     Color8_t CurrNum, PrevNum;  // Current Number & Previous Number
 //    uint32_t Pause = 0;
     uint8_t Profile;
-
-//    void DoneSequence() { if(IPAppThd != nullptr) chEvtSignal(IPAppThd, EvtDone); }
+    bool IsEnabled = false;
     void IEndSequence() {
         EvtMsg_t Msg(evtIdAllLedsDone);
         EvtQMain.SendNowOrExitI(Msg);
     }
 
     uint16_t CalculateStepIntensity(uint8_t APCurrentVal, uint8_t ADesiredVal, uint16_t AProcessTime) {
-        uint8_t Delta = ABS(ADesiredVal - APCurrentVal);
+        uint16_t Delta = ABS(ADesiredVal - APCurrentVal);
         if (AProcessTime >= Delta and Delta != 0)
-            return AProcessTime/(Delta*LED_TASK_POLLING_MS);
+            return AProcessTime/Delta;
         else return 0;
     }
 
@@ -121,13 +121,10 @@ private:
 //                Cluster[AClusterNumber].G.Desired_LUM, Cluster[AClusterNumber].G.StepIntensity,
 //                Cluster[AClusterNumber].B.Desired_LUM, Cluster[AClusterNumber].B.StepIntensity);
     }
-    void StartIfNotRunning();
 
 public:
-    Cluster_t Cluster[NPX_LED_CNT];
-    void SetLedsQuantity(uint8_t AEnabled_LEDs) {
-        Enabled_LEDs = AEnabled_LEDs;
-    }
+    void SetLedsQuantity(uint8_t AEnabled_LEDs) { Enabled_LEDs = AEnabled_LEDs; }
+    void Start() { IsEnabled = true; }
     void Stop();
 
     void SetProfile(LEDsProfile_t AProfile) { Profile = AProfile; }
@@ -151,7 +148,7 @@ public:
     // Inner use
     void Init();
     void ITask();
-    void NpxLedTickI();
+//    void NpxLedTickI();
 };
 extern LED_Processor_t LED_Processor;
 
@@ -160,15 +157,15 @@ extern LED_Processor_t LED_Processor;
 class Backlight_t {
 private:
     uint8_t SartNumber, EndNumber;
-    Color8_t Color_min, Color_max;
+    Color_t Color_min, Color_max;
+    uint16_t ProcessTime_min, ProcessTime_max;
     bool SettingsIncorrect = false;
 public:
-    uint16_t ProcessTime_min, ProcessTime_max;
-    void SetLEDsNumbers(uint8_t ASartNumber, uint8_t ALedCnt) {
-        if (ALedCnt > 0) {
+    void SetLEDsNumbers(uint8_t ASartNumber, uint8_t ALedQuantity) {
+        if (ALedQuantity > 0) {
             SettingsIncorrect = false;
             SartNumber = ASartNumber;
-            EndNumber = ASartNumber+ALedCnt;
+            EndNumber = ASartNumber+ALedQuantity;
         } else {
             SettingsIncorrect = true;
             Printf("LED Number error (Led​Cnt=0)\r");
@@ -177,16 +174,16 @@ public:
     void SetColorInterval(Color_t AColor_min, Color_t AColor_max) {
         if (AColor_min.R <= AColor_max.R and AColor_min.G <= AColor_max.G and AColor_min.B <= AColor_max.B) {
             SettingsIncorrect = false;
-            Color_min.R = AColor_min.R;
-            Color_min.G = AColor_min.G;
-            Color_min.B = AColor_min.B;
-            Color_max.R = AColor_max.R;
-            Color_max.G = AColor_max.G;
-            Color_max.B = AColor_max.B;
+            Color_min = AColor_min;
+            Color_max = AColor_max;
         }  else {
             SettingsIncorrect = true;
             Printf("LED Color error: Min(%u, %u, %u) > Max(%u, %u, %u)\r", AColor_min.R, AColor_min.G, AColor_min.B, AColor_max.R, AColor_max.G, AColor_max.B);
         }
+    }
+    void GetColorInterval(Color_t *PColor_min, Color_t *PColor_max) {
+        *PColor_min = Color_min;
+        *PColor_max = Color_max;
     }
     void SetProcessTime(uint16_t AProcessTime_min, uint16_t AProcessTime_max) {
         if (AProcessTime_min <= AProcessTime_max) {
@@ -198,6 +195,11 @@ public:
             Printf("LED ProcessTime error: Min=%u > Max=%u\r", AProcessTime_min, AProcessTime_max);
         }
     }
+    void GetProcessTime(uint16_t *PProcessTime_min, uint16_t *PProcessTime_max) {
+        *PProcessTime_min = ProcessTime_min;
+        *PProcessTime_max = ProcessTime_max;
+    }
+
     void SetColorForAll(Color_t AColor) {
         if (!SettingsIncorrect) {
             for (uint8_t i=SartNumber; i<EndNumber; i++) {
@@ -205,7 +207,6 @@ public:
                 LED_Processor.Cluster[i].G.Desired_LUM = Attenuations(AColor.G, LED_Processor.Attenuation);
                 LED_Processor.Cluster[i].B.Desired_LUM = Attenuations(AColor.B, LED_Processor.Attenuation);
                }
-            LED_Processor.StartIfNotRunning();
         }
     }
     void SetColorByNumber(Color_t AColor, uint8_t AClusterNumber) {
@@ -213,7 +214,6 @@ public:
             LED_Processor.Cluster[AClusterNumber].R.Desired_LUM = Attenuations(AColor.R, LED_Processor.Attenuation);
             LED_Processor.Cluster[AClusterNumber].G.Desired_LUM = Attenuations(AColor.G, LED_Processor.Attenuation);
             LED_Processor.Cluster[AClusterNumber].B.Desired_LUM = Attenuations(AColor.B, LED_Processor.Attenuation);
-            LED_Processor.StartIfNotRunning();
         }
     }
     void GenerateColorByNumber(uint8_t AClusterNumber) {
@@ -221,23 +221,15 @@ public:
             LED_Processor.Cluster[AClusterNumber].R.Desired_LUM = Attenuations(Random::Generate(Color_min.R, Color_max.R), LED_Processor.Attenuation);
             LED_Processor.Cluster[AClusterNumber].G.Desired_LUM = Attenuations(Random::Generate(Color_min.G, Color_max.G), LED_Processor.Attenuation);
             LED_Processor.Cluster[AClusterNumber].B.Desired_LUM = Attenuations(Random::Generate(Color_min.B, Color_max.B), LED_Processor.Attenuation);
-//            Uart.PrintfNow("Generate: B[%u]=%u\r", AClusterNumber, LED_Processor.Cluster[AClusterNumber].B.Desired_LUM);
-            LED_Processor.StartIfNotRunning();
+//            Printf("Generate: R[%u]=%u\r", AClusterNumber, LED_Processor.Cluster[AClusterNumber].R.Desired_LUM);
         }
     }
-    void GenerateProcessTimeByNumber(uint8_t AClusterNumber) {
-        if (!SettingsIncorrect) {
-            uint16_t ProcessTime_MS = Random::Generate(ProcessTime_min, ProcessTime_max);
-            LED_Processor.Cluster[AClusterNumber].R.StepIntensity = LED_Processor.CalculateStepIntensity(*LED_Processor.Cluster[AClusterNumber].R.PCurrent_LUM, LED_Processor.Cluster[AClusterNumber].R.Desired_LUM, ProcessTime_MS);
-            LED_Processor.Cluster[AClusterNumber].G.StepIntensity = LED_Processor.CalculateStepIntensity(*LED_Processor.Cluster[AClusterNumber].G.PCurrent_LUM, LED_Processor.Cluster[AClusterNumber].G.Desired_LUM, ProcessTime_MS);
-            LED_Processor.Cluster[AClusterNumber].B.StepIntensity = LED_Processor.CalculateStepIntensity(*LED_Processor.Cluster[AClusterNumber].B.PCurrent_LUM, LED_Processor.Cluster[AClusterNumber].B.Desired_LUM, ProcessTime_MS);
-        }
-    }
-    void GenerateColors() {
+
+    void GenerateColorForAll() {
         for (uint8_t i=SartNumber; i<EndNumber; i++)
             GenerateColorByNumber(i);
     }
-    void GenerateMinimumColor() {
+    void GenerateMinimumColorForAll() {
         Color_t NewColor;
         for (uint8_t i=SartNumber; i<EndNumber; i++) {
             NewColor.R = Attenuations(Random::Generate(0, Color_min.R), LED_Processor.Attenuation);
@@ -246,10 +238,14 @@ public:
             SetColorByNumber(NewColor, i);
         }
     }
-    void GenerateProcessTimes() {
-        for (uint8_t i=SartNumber; i<EndNumber; i++)
-            GenerateProcessTimeByNumber(i);
-    }
+//    void GanariteSingleColor() {
+//        static uint8_t CurrNum;
+//        uint8_t PrevNum = CurrNum;
+//        static uint8_t CurrNum = ExcludingRandom(SartNumber, EndNumber-1, PrevNum);
+//        GenerateColorByNumber(CurrNum);
+//        GenerateProcessTimeByNumber(CurrNum);
+//
+//    }
     void GanariteDistributedColor() {
         if (!SettingsIncorrect) {
             static Color8_t CurrNum;  // Current Number & Previous Number
@@ -277,8 +273,21 @@ public:
     //        PauseCounter[CurrNum.R].R = Random::Generate(MINpause, MAXpause);
     //        PauseCounter[CurrNum.G].G = Random::Generate(MINpause, MAXpause);
     //        PauseCounter[CurrNum.B].B = Random::Generate(MINpause, MAXpause);
-            LED_Processor.StartIfNotRunning();
         }
+    }
+
+    void GenerateProcessTimeByNumber(uint8_t AClusterNumber) {
+        if (!SettingsIncorrect) {
+            uint16_t ProcessTime_MS = Random::Generate(ProcessTime_min, ProcessTime_max);
+            LED_Processor.Cluster[AClusterNumber].R.StepIntensity = LED_Processor.CalculateStepIntensity(*LED_Processor.Cluster[AClusterNumber].R.PCurrent_LUM, LED_Processor.Cluster[AClusterNumber].R.Desired_LUM, ProcessTime_MS);
+            LED_Processor.Cluster[AClusterNumber].G.StepIntensity = LED_Processor.CalculateStepIntensity(*LED_Processor.Cluster[AClusterNumber].G.PCurrent_LUM, LED_Processor.Cluster[AClusterNumber].G.Desired_LUM, ProcessTime_MS);
+            LED_Processor.Cluster[AClusterNumber].B.StepIntensity = LED_Processor.CalculateStepIntensity(*LED_Processor.Cluster[AClusterNumber].B.PCurrent_LUM, LED_Processor.Cluster[AClusterNumber].B.Desired_LUM, ProcessTime_MS);
+//            Printf("StepIntensity=%u %u %u %u\r", LED_Processor.Cluster[AClusterNumber].R.StepIntensity, *LED_Processor.Cluster[AClusterNumber].R.PCurrent_LUM, LED_Processor.Cluster[AClusterNumber].R.Desired_LUM, ProcessTime_MS);
+        }
+    }
+    void GenerateProcessTimes() {
+        for (uint8_t i=SartNumber; i<EndNumber; i++)
+            GenerateProcessTimeByNumber(i);
     }
 };
 

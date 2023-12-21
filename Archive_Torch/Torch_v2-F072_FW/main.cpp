@@ -35,6 +35,7 @@ PinOutput_t Pwr33Pin { PWR3V3_EN_PIN };
 PinOutput_t BattMeasEN_Pin { BattMeas_EN_PIN };
 PinOutput_t DC5VEN_Pin { MP_MODE_PIN };
 PinOutput_t AT_mode { AT_mode_PIN };
+LedSmooth_t Lumos{LUMOS_PIN, 500};
 
 // Timers
 TmrKL_t TmrON {MS2ST(ON_delay_MS), evtIdOnTimeOut, tktOneShot};
@@ -168,12 +169,26 @@ int main(void) {
     HeadBacklight.SetLEDsNumbers(Staff_LedCnt, Head_LedCnt);
     HeadBacklight.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
     HeadBacklight.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
+//    HeadBacklight1.SetLEDsNumbers(Staff_LedCnt, Head_LedCnt);
+//    HeadBacklight1.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
+//    HeadBacklight1.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
+//    HeadBacklight2.SetLEDsNumbers(Staff_LedCnt+(Head_LedCnt*1), Head_LedCnt);
+//    HeadBacklight2.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
+//    HeadBacklight2.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
+//    HeadBacklight3.SetLEDsNumbers(Staff_LedCnt+(Head_LedCnt*2), Head_LedCnt);
+//    HeadBacklight3.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
+//    HeadBacklight3.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
+//    HeadBacklight4.SetLEDsNumbers(Staff_LedCnt+(Head_LedCnt*3), Head_LedCnt);
+//    HeadBacklight4.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
+//    HeadBacklight4.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
     // Crystal
     CrystalBacklight.SetLEDsNumbers(Staff_LedCnt+Head_LedCnt, Crystal_LedCnt);
     CrystalBacklight.SetColorInterval(Crystal_ColorMin_def, Crystal_ColorMax_def);
     CrystalBacklight.SetProcessTime(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def);
 
     Printf("Total LED CNT %u\r", Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
+
+    Lumos.Init();
 
 //    TmrOneSecond.StartOrRestart();
 
@@ -234,10 +249,14 @@ void ITask() {
             case evtIdCrystalDone: {
                 switch(State) {
                     case asLEDwork:
-                        CrystalBacklight.GenerateMinimumColor();
-                        CrystalBacklight.GenerateProcessTimes();
+                    case asLEDbright:
+                        uint16_t ProcessTime_min, ProcessTime_max;
+//                        CrystalBacklight.GenerateMinimumColor();
                         CrystalBacklight.GanariteDistributedColor();
-                        TmrGanariteCrystalClr.StartOrRestart(MS2ST(Random::Generate(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def)*10));
+                        CrystalBacklight.GanariteDistributedColor();
+                        CrystalBacklight.GenerateProcessTimes();
+                        CrystalBacklight.GetProcessTime(&ProcessTime_min, &ProcessTime_max);
+                        TmrGanariteCrystalClr.StartOrRestart(MS2ST((ProcessTime_min+ProcessTime_max)/2));
                         break;
                     default: break;
                     }
@@ -246,10 +265,11 @@ void ITask() {
             case evtIdHeadDone: {
                 switch(State) {
                     case asLEDwork:
-//                        HeadBacklight.GenerateMinimumColor();
-                        HeadBacklight.GenerateProcessTimes();
+                        uint16_t ProcessTime_min, ProcessTime_max;
+                        HeadBacklight.GenerateMinimumColorForAll();
                         HeadBacklight.GanariteDistributedColor();
-                        TmrGanariteHeadClr.StartOrRestart(MS2ST(Random::Generate(Head_ProcTimeMin_def, Head_ProcTimeMax_def)*10));
+                        HeadBacklight.GetProcessTime(&ProcessTime_min, &ProcessTime_max);
+                        TmrGanariteHeadClr.StartOrRestart(MS2ST((ProcessTime_min+ProcessTime_max)/2));
                         break;
                     default: break;
                     }
@@ -258,10 +278,12 @@ void ITask() {
             case evtIdStaffDone: {
                 switch(State) {
                     case asLEDwork:
-                        StaffBacklight.GenerateMinimumColor();
+                    case asLEDbright:
+                        uint16_t ProcessTime_min, ProcessTime_max;
+                        StaffBacklight.GenerateColorForAll();
                         StaffBacklight.GenerateProcessTimes();
-                        StaffBacklight.GanariteDistributedColor();
-                        TmrGanariteStaffClr.StartOrRestart(MS2ST(Random::Generate(Staff_ProcTimeMin_def, Staff_ProcTimeMax_def)*10));
+                        StaffBacklight.GetProcessTime(&ProcessTime_min, &ProcessTime_max);
+                        TmrGanariteStaffClr.StartOrRestart(MS2ST((ProcessTime_min+ProcessTime_max)/2)); //ProcessTime_min+ProcessTime_max)/2
                         break;
                     default: break;
                     }
@@ -275,7 +297,7 @@ void ITask() {
 //        		Printf("LedsDone\r");
 	            switch(State) {
 	                case asFlash:
-	                	LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
+//	                	LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
 	                	TmrGanariteCrystalClr.StartOrRestart(MS2ST(Random::Generate(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def)));
 	                	TmrGanariteHeadClr.StartOrRestart(MS2ST(Random::Generate(Head_ProcTimeMin_def, Head_ProcTimeMax_def)));
 	                	TmrGanariteStaffClr.StartOrRestart(MS2ST(Random::Generate(Staff_ProcTimeMin_def, Staff_ProcTimeMax_def)));
@@ -348,9 +370,9 @@ void ITask() {
                 Clk.UpdateFreqValues();
 
                 // Start Watchdog.
-                Iwdg::InitAndStart(1500);
-                Iwdg::DisableInDebug();
-                TmrOneSecond.StartOrRestart();
+//                Iwdg::InitAndStart(1500);
+//                Iwdg::DisableInDebug();
+//                TmrOneSecond.StartOrRestart();
 
                 Clk.EnableCRS();
                 Clk.SelectUSBClock_HSI48();
@@ -399,31 +421,35 @@ void BtnHandler(BtnEvt_t Evt) {
 
         case asLEDwork:
             if (Evt == beClick) {
-            	LED_Processor.SetAllWhite(Bright_Val, ProcessTime_max_def);
+//            	LED_Processor.SetAllWhite(Bright_Val, ProcessTime_max_def);
+                Lumos.StartOrRestart(lsqBrightOn);
+                HeadBacklight.SetColorForAll(clWhite);
                 State = asLEDbright;
             }
-#if defined Torch_Color
-            if (Evt == beDoubleClick) {
-            	LED_Processor.SetAllWhite(MINintensity, SwitchProcessTime, SwitchPause);
-            	LED_Processor.ProfToggle();
-                State = asLEDwork;
-            }
-#endif
+//#if defined Torch_Color
+//            if (Evt == beDoubleClick) {
+//            	LED_Processor.SetAllWhite(MINintensity, SwitchProcessTime, SwitchPause);
+//            	LED_Processor.ProfToggle();
+//                State = asLEDwork;
+//            }
+//#endif
             break;
 
         case asLEDbright:
             if (Evt == beClick) {
-            	LED_Processor.SetAllWhite(MINintensity, ProcessTime_max_def);
-            	CrystalBacklight.GanariteDistributedColor();
+//            	LED_Processor.SetAllWhite(MINintensity, ProcessTime_max_def);
+//            	CrystalBacklight.GanariteDistributedColor();
+                Lumos.StartOrRestart(lsqBrightOff);
+//                HeadBacklight.SetColorForAll(clBlack);
                 State = asLEDwork;
             }
-#if defined Torch_Color
-            if (Evt == beDoubleClick) {
-            	LED_Processor.SetAllWhite(MINintensity, SwitchProcessTime, SwitchPause);
-            	LED_Processor.ProfToggle();
-                State = asLEDwork;
-            }
-#endif
+//#if defined Torch_Color
+//            if (Evt == beDoubleClick) {
+//            	LED_Processor.SetAllWhite(MINintensity, SwitchProcessTime, SwitchPause);
+//            	LED_Processor.ProfToggle();
+//                State = asLEDwork;
+//            }
+//#endif
             break;
 
         default: break;
@@ -431,9 +457,16 @@ void BtnHandler(BtnEvt_t Evt) {
 }
 
 void WakeUp() {
-	LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
+//	LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
+    LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
+	LED_Processor.Start();
+    Lumos.StartOrRestart(lsqStartFlash);
     Printf("Start\r");
     State = asFlash;
+    // Start Watchdog
+    Iwdg::InitAndStart(1500);
+    Iwdg::DisableInDebug();
+    TmrOneSecond.StartOrRestart();
 }
 void ShutDown() {
     Printf("Sleep\r");
@@ -479,16 +512,16 @@ void OnCmd(Shell_t *PShell) {
 //    Printf("%S\r", PCmd->Name);
     // Handle command
     if(PCmd->NameIs("Ping")) {
-        PShell->Ack(retvOk);
+        PShell->Ok();
     }
     else if(PCmd->NameIs("Version")) {
         PShell->Print("\r%S %S\r", APP_NAME, XSTRINGIFY(BUILD_TIME));
 //        PShell->Print("LEDs CNT %u\r", LED_CNT);
-        PShell->Ack(retvOk);
+        PShell->Ok();
     }
     else if(PCmd->NameIs("ScanI2C")) {
         i2c1.ScanBus(PShell);
-        PShell->Ack(retvOk);
+        PShell->Ok();
     }
 
     else if(PCmd->NameIs("SetAllColor")) {
@@ -499,7 +532,7 @@ void OnCmd(Shell_t *PShell) {
         PCmd->GetNext<uint16_t>(&ProcessTime);
         if (Result == retvOk) {
             LED_Processor.SetAllColor(Clr, ProcessTime);
-            PShell->Ack(retvOk);
+            PShell->Ok();
         } else PShell->Print("BadParam\r");
     }
     else if(PCmd->NameIs("SetColorByNumber")) {
@@ -512,11 +545,11 @@ void OnCmd(Shell_t *PShell) {
         PCmd->GetNext<uint16_t>(&ProcessTime);
         if (Result == retvOk) {
             LED_Processor.SetClusterByNumber(Number-1, Clr, ProcessTime);
-            PShell->Ack(retvOk);
+            PShell->Ok();
         } else PShell->Print("BadParam\r");
     }
 
-    else if(PCmd->NameIs("SetBacklightColor")) {
+    else if(PCmd->NameIs("SetCrystalColor")) {
         Color_t Clr_min, Clr_max;
         uint8_t Result = retvOk;
         Result |= PCmd->GetClrRGB(&Clr_min);
@@ -524,22 +557,73 @@ void OnCmd(Shell_t *PShell) {
         if (Result == retvOk) {
             CrystalBacklight.SetColorForAll(clBlack);
             CrystalBacklight.SetColorInterval(Clr_min, Clr_max);
-            PShell->Ack(retvOk);
+            PShell->Ok();
         } else PShell->Print("BadParam\r");
     }
-    else if(PCmd->NameIs("SetBacklightProcessTime")) {
+    else if(PCmd->NameIs("SetCrystalProcessTime")) {
         uint8_t Result = retvOk;
         uint16_t ProcessTime_min, ProcessTime_max;
         Result |= PCmd->GetNext<uint16_t>(&ProcessTime_min);
         Result |= PCmd->GetNext<uint16_t>(&ProcessTime_max);
         if (Result == retvOk) {
             CrystalBacklight.SetProcessTime(ProcessTime_min, ProcessTime_max);
-            PShell->Ack(retvOk);
+            PShell->Ok();
         } else PShell->Print("BadParam\r");
     }
+
+    else if(PCmd->NameIs("SetHeadColor")) {
+        Color_t Clr_min, Clr_max;
+        uint8_t Result = retvOk;
+        Result |= PCmd->GetClrRGB(&Clr_min);
+        Result |= PCmd->GetClrRGB(&Clr_max);
+        if (Result == retvOk) {
+            HeadBacklight.SetColorForAll(clBlack);
+            HeadBacklight.SetColorInterval(Clr_min, Clr_max);
+//            HeadBacklight2.SetColorForAll(clBlack);
+//            HeadBacklight2.SetColorInterval(Clr_min, Clr_max);
+//            HeadBacklight3.SetColorForAll(clBlack);
+//            HeadBacklight3.SetColorInterval(Clr_min, Clr_max);
+//            HeadBacklight4.SetColorForAll(clBlack);
+//            HeadBacklight4.SetColorInterval(Clr_min, Clr_max);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
+    }
+    else if(PCmd->NameIs("SetHeadProcessTime")) {
+        uint8_t Result = retvOk;
+        uint16_t ProcessTime_min, ProcessTime_max;
+        Result |= PCmd->GetNext<uint16_t>(&ProcessTime_min);
+        Result |= PCmd->GetNext<uint16_t>(&ProcessTime_max);
+        if (Result == retvOk) {
+            HeadBacklight.SetProcessTime(ProcessTime_min, ProcessTime_max);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
+    }
+
+    else if(PCmd->NameIs("SetStaffColor")) {
+        Color_t Clr_min, Clr_max;
+        uint8_t Result = retvOk;
+        Result |= PCmd->GetClrRGB(&Clr_min);
+        Result |= PCmd->GetClrRGB(&Clr_max);
+        if (Result == retvOk) {
+            StaffBacklight.SetColorForAll(clBlack);
+            StaffBacklight.SetColorInterval(Clr_min, Clr_max);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
+    }
+    else if(PCmd->NameIs("SetStaffProcessTime")) {
+        uint8_t Result = retvOk;
+        uint16_t ProcessTime_min, ProcessTime_max;
+        Result |= PCmd->GetNext<uint16_t>(&ProcessTime_min);
+        Result |= PCmd->GetNext<uint16_t>(&ProcessTime_max);
+        if (Result == retvOk) {
+            StaffBacklight.SetProcessTime(ProcessTime_min, ProcessTime_max);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
+    }
+
 //    else if(PCmd->NameIs("SaveSettings")) {
 //    	SaveLedSettings();
-//        PShell->Ack(retvOk);
+//        PShell->Ok();
 //    }
 
 //    else if(PCmd->NameIs("GetSettings")) {
@@ -552,13 +636,9 @@ void OnCmd(Shell_t *PShell) {
 //        PShell->Print("  ProcessTime[mS] min %u, max %u\r", ProcessTime_min, ProcessTime_max);
 //        PShell->Print("  Color min [R G B] %u %u %u\r", Color_MIN.R, Color_MIN.G, Color_MIN.B);
 //        PShell->Print("  Color max [R G B] %u %u %u\r", Color_MAX.R, Color_MAX.G, Color_MAX.B);
-//        PShell->Ack(retvOk);
+//        PShell->Ok();
 //    }
 
-//    else if(PCmd->NameIs("GenerationColor")) {
-//        LED_Processor.GanariteDistributedColor();
-//        PShell->Ack(retvOk);
-//    }
     else PShell->Ack(retvCmdUnknown);
 }
 #endif
