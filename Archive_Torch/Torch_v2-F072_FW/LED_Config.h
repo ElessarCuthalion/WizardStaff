@@ -16,15 +16,15 @@
 #define Head_LedCnt     64 //16*4 = 64
 #define Staff_LedCnt    1
 
-#define Crystal_ColorMin_def   ((Color_t){10, 10, 15})
+#define Crystal_ColorMin_def   ((Color_t){15, 15, 20})
 #define Crystal_ColorMax_def   ((Color_t){200, 255, 255})
 #define Crystal_ProcTimeMin_def 300
 #define Crystal_ProcTimeMax_def 500
 
-#define Head_ColorMin_def   ((Color_t){5, 10, 20})
+#define Head_ColorMin_def   ((Color_t){80, 80, 150})
 #define Head_ColorMax_def   ((Color_t){200, 255, 255})
-#define Head_ProcTimeMin_def 4000
-#define Head_ProcTimeMax_def 45000
+#define Head_ProcTimeMin_def 300
+#define Head_ProcTimeMax_def 800
 
 #define Staff_ColorMin_def   ((Color_t){5, 20, 10})
 #define Staff_ColorMax_def   ((Color_t){50, 70, 80})

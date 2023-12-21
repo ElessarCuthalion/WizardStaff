@@ -18,9 +18,8 @@
 //#include "lis3mdl.h"
 #include "LED_Processor.h"
 #include "SaveSettings.h"
-#include "LED_Config.h"
 
-#define Debug
+//#define Debug
 
 #if 1 // ======================== Variables and defines ========================
 // Forever
@@ -159,35 +158,8 @@ int main(void) {
         LED_Processor.SetProfile(DEF_LEDsProf);
     }
 	LoadLedSettings();
-
     LED_Processor.SetLedsQuantity(Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
-    // Staff
-    StaffBacklight.SetLEDsNumbers(0, Staff_LedCnt);
-    StaffBacklight.SetColorInterval(Staff_ColorMin_def, Staff_ColorMax_def);
-    StaffBacklight.SetProcessTime(Staff_ProcTimeMin_def, Staff_ProcTimeMax_def);
-    // Head
-    HeadBacklight.SetLEDsNumbers(Staff_LedCnt, Head_LedCnt);
-    HeadBacklight.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
-    HeadBacklight.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
-//    HeadBacklight1.SetLEDsNumbers(Staff_LedCnt, Head_LedCnt);
-//    HeadBacklight1.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
-//    HeadBacklight1.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
-//    HeadBacklight2.SetLEDsNumbers(Staff_LedCnt+(Head_LedCnt*1), Head_LedCnt);
-//    HeadBacklight2.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
-//    HeadBacklight2.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
-//    HeadBacklight3.SetLEDsNumbers(Staff_LedCnt+(Head_LedCnt*2), Head_LedCnt);
-//    HeadBacklight3.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
-//    HeadBacklight3.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
-//    HeadBacklight4.SetLEDsNumbers(Staff_LedCnt+(Head_LedCnt*3), Head_LedCnt);
-//    HeadBacklight4.SetColorInterval(Head_ColorMin_def, Head_ColorMax_def);
-//    HeadBacklight4.SetProcessTime(Head_ProcTimeMin_def, Head_ProcTimeMax_def);
-    // Crystal
-    CrystalBacklight.SetLEDsNumbers(Staff_LedCnt+Head_LedCnt, Crystal_LedCnt);
-    CrystalBacklight.SetColorInterval(Crystal_ColorMin_def, Crystal_ColorMax_def);
-    CrystalBacklight.SetProcessTime(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def);
-
     Printf("Total LED CNT %u\r", Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
-
     Lumos.Init();
 
 //    TmrOneSecond.StartOrRestart();
@@ -244,6 +216,7 @@ void ITask() {
         	case evtIdOffTimeOut:
 				State = asFading;
 				LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
+				Lumos.StartOrRestart(lsqBrightOff);
 				break;
 
             case evtIdCrystalDone: {
@@ -370,9 +343,9 @@ void ITask() {
                 Clk.UpdateFreqValues();
 
                 // Start Watchdog.
-//                Iwdg::InitAndStart(1500);
-//                Iwdg::DisableInDebug();
-//                TmrOneSecond.StartOrRestart();
+                Iwdg::InitAndStart(1500);
+                Iwdg::DisableInDebug();
+                TmrOneSecond.StartOrRestart();
 
                 Clk.EnableCRS();
                 Clk.SelectUSBClock_HSI48();
@@ -463,10 +436,6 @@ void WakeUp() {
     Lumos.StartOrRestart(lsqStartFlash);
     Printf("Start\r");
     State = asFlash;
-    // Start Watchdog
-    Iwdg::InitAndStart(1500);
-    Iwdg::DisableInDebug();
-    TmrOneSecond.StartOrRestart();
 }
 void ShutDown() {
     Printf("Sleep\r");
@@ -621,10 +590,10 @@ void OnCmd(Shell_t *PShell) {
         } else PShell->Print("BadParam\r");
     }
 
-//    else if(PCmd->NameIs("SaveSettings")) {
-//    	SaveLedSettings();
-//        PShell->Ok();
-//    }
+    else if(PCmd->NameIs("SaveSettings")) {
+    	SaveLedSettings();
+        PShell->Ok();
+    }
 
 //    else if(PCmd->NameIs("GetSettings")) {
 //    	uint16_t ProcessTime_min;

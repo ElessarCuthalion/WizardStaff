@@ -34,13 +34,13 @@ uint32_t ExcludingRandom(uint32_t ALowInclusive, uint32_t AHighInclusive, uint32
 enum LEDsProfile_t { prWhite, prColor, prEnd };
 
 typedef union {
-    uint16_t W;
+    uint32_t DWord32;
     struct {
         uint16_t R, G, B;
     };
 } Color16_t;
 typedef union {
-    uint8_t W;
+    uint32_t DWord32;
     struct {
         uint8_t R, G, B;
     };
@@ -49,7 +49,7 @@ typedef union {
 typedef
     struct {
         uint8_t *PCurrent_LUM;
-        uint8_t Desired_LUM = 0;
+        uint8_t  Desired_LUM = 0;
         uint16_t CounterIntensity = 0;
         uint16_t StepIntensity = 0;
 } ColorLED_t;

@@ -140,7 +140,11 @@ void ProcessButtons(PinSnsState_t *BtnState, uint32_t Len) {
             if(!IsLongPress[i])
 #endif
 #if BTN_CLICK
-				if(chVTTimeElapsedSinceX(ClickTimer) <= MS2ST(BTN_CLICK_DELAY_MS) and IsWaitingSecondClick) {
+				if(chVTTimeElapsedSinceX(ClickTimer) <= MS2ST(BTN_CLICK_DELAY_MS)
+#if BTN_DOUBLE_CLICK
+				        and IsWaitingSecondClick
+#endif
+				    ){
 					AddEvtToQueue(beClick, i);
 					continue; // do not send release evt (if enabled)
             	}
