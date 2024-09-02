@@ -48,7 +48,13 @@
           "min_clearance": 0.3
         }
       },
-      "diff_pair_dimensions": [],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ],
       "drc_exclusions": [],
       "meta": {
         "filename": "board_design_settings.json",
@@ -166,8 +172,15 @@
           "td_width_to_size_filter_ratio": 0.9
         }
       ],
-      "track_widths": [],
-      "via_dimensions": [],
+      "track_widths": [
+        0.0
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        }
+      ],
       "zones_allow_external_fillets": false
     },
     "layer_presets": [],
@@ -457,40 +470,12 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
-        "netclass": "Default",
-        "pattern": "/DM"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/DP"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/SWCLK"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/SWDIO"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/UART_RX"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/UART_TX"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(HL1-PadA)"
+        "netclass": "wide",
+        "pattern": "*+*"
       },
       {
         "netclass": "wide",
-        "pattern": "/GNDusb"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/VCCusb"
+        "pattern": "GND"
       }
     ]
   },
@@ -499,7 +484,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "Armlet.net",
-      "specctra_dsn": "",
+      "specctra_dsn": "USB-C_PCB.dsn",
       "step": "",
       "vrml": ""
     },
