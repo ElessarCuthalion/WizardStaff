@@ -21,7 +21,7 @@
 
   (setup
     (pad_to_mask_clearance 0.2)
-    (aux_axis_origin 210 68)
+    (aux_axis_origin 45 68)
     (grid_origin 45 50)
     (pcbplotparams
       (layerselection 0x00010f0_ffffffff)
