@@ -299,11 +299,11 @@
         )
       )
     )
-    (symbol "PCB_details:TestPoint" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
-      (property "Reference" "TP" (at 10.16 0 0)
-        (effects (font (size 1.524 1.524)))
+    (symbol "PCB_details:TestPoint" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom no) (on_board yes)
+      (property "Reference" "TP" (at 8.89 0 0) (do_not_autoplace)
+        (effects (font (size 1.524 1.524)) (justify left))
       )
-      (property "Value" "TestPoint" (at 11.43 -2.54 0)
+      (property "Value" "TestPoint" (at 11.43 -2.54 0) (do_not_autoplace)
         (effects (font (size 1.524 1.524)) (justify right))
       )
       (property "Footprint" "TestPoint_1mm" (at 6.35 -2.54 0)
@@ -317,6 +317,9 @@
       )
       (property "SolderPoints_DIP" "0" (at -3.81 -2.54 0)
         (effects (font (size 1.524 1.524)) hide)
+      )
+      (property "Sim.Enable" "0" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
       )
       (property "ki_keywords" "TestPoint, PT" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
@@ -1408,14 +1411,6 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 924b87cd-ee8e-4613-9b9a-284a16bbfbca)
   )
-  (label "CC_GDO2" (at 31.75 58.42 0) (fields_autoplaced)
-    (effects (font (size 1.24 1.24)) (justify left bottom))
-    (uuid 9ea66924-0c55-4f72-9481-0096edb6100e)
-  )
-  (label "CC_GDO2" (at 73.66 59.69 180) (fields_autoplaced)
-    (effects (font (size 1.24 1.24)) (justify right bottom))
-    (uuid d3a64cce-16c1-48ce-a534-429042be34ed)
-  )
   (label "RF2" (at 113.03 49.53 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid feec41a4-b927-4969-88dc-35207c9855f4)
@@ -1424,6 +1419,10 @@
   (hierarchical_label "GDO0" (shape output) (at 62.23 57.15 180) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify right))
     (uuid 1b0adacd-5c52-44ed-9669-4da200ce3ac0)
+  )
+  (hierarchical_label "GDO2" (shape output) (at 31.75 58.42 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid 634af7fa-b5f3-4cac-8b62-2893e890154c)
   )
   (hierarchical_label "CS" (shape input) (at 62.23 52.07 180) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify right))
@@ -1474,7 +1473,7 @@
   (symbol (lib_id "Power:GND") (at 55.88 97.79 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf685d)
-    (property "Reference" "#PWR023" (at 58.166 98.298 0)
+    (property "Reference" "#PWR041" (at 58.166 98.298 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 55.88 99.822 0)
@@ -1490,7 +1489,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR023") (unit 1)
+          (reference "#PWR041") (unit 1)
         )
       )
     )
@@ -1499,7 +1498,7 @@
   (symbol (lib_id "Power:GND") (at 38.1 97.79 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6863)
-    (property "Reference" "#PWR021" (at 40.386 98.298 0)
+    (property "Reference" "#PWR039" (at 40.386 98.298 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 38.1 99.822 0)
@@ -1515,7 +1514,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR021") (unit 1)
+          (reference "#PWR039") (unit 1)
         )
       )
     )
@@ -1524,7 +1523,7 @@
   (symbol (lib_id "Power:GND") (at 46.99 97.79 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6869)
-    (property "Reference" "#PWR022" (at 49.276 98.298 0)
+    (property "Reference" "#PWR040" (at 49.276 98.298 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 46.99 99.822 0)
@@ -1540,7 +1539,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR022") (unit 1)
+          (reference "#PWR040") (unit 1)
         )
       )
     )
@@ -1549,7 +1548,7 @@
   (symbol (lib_id "Power:GND") (at 113.03 96.52 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6876)
-    (property "Reference" "#PWR030" (at 115.316 97.028 0)
+    (property "Reference" "#PWR038" (at 115.316 97.028 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 113.03 98.552 0)
@@ -1565,7 +1564,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR030") (unit 1)
+          (reference "#PWR038") (unit 1)
         )
       )
     )
@@ -1574,7 +1573,7 @@
   (symbol (lib_id "Power:GND") (at 93.98 97.79 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf687c)
-    (property "Reference" "#PWR027" (at 96.266 98.298 0)
+    (property "Reference" "#PWR044" (at 96.266 98.298 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 93.98 99.822 0)
@@ -1590,7 +1589,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR027") (unit 1)
+          (reference "#PWR044") (unit 1)
         )
       )
     )
@@ -1599,7 +1598,7 @@
   (symbol (lib_id "Power:GND") (at 66.04 97.79 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6882)
-    (property "Reference" "#PWR024" (at 68.326 98.298 0)
+    (property "Reference" "#PWR042" (at 68.326 98.298 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 66.04 99.822 0)
@@ -1615,7 +1614,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR024") (unit 1)
+          (reference "#PWR042") (unit 1)
         )
       )
     )
@@ -1624,7 +1623,7 @@
   (symbol (lib_id "Power:GND") (at 74.93 97.79 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6888)
-    (property "Reference" "#PWR025" (at 77.216 98.298 0)
+    (property "Reference" "#PWR043" (at 77.216 98.298 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 74.93 99.822 0)
@@ -1640,7 +1639,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR025") (unit 1)
+          (reference "#PWR043") (unit 1)
         )
       )
     )
@@ -1649,7 +1648,7 @@
   (symbol (lib_id "Power:GND") (at 139.7 63.5 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf688f)
-    (property "Reference" "#PWR033" (at 141.986 64.008 0)
+    (property "Reference" "#PWR035" (at 141.986 64.008 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 139.7 65.532 0)
@@ -1665,7 +1664,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR033") (unit 1)
+          (reference "#PWR035") (unit 1)
         )
       )
     )
@@ -1699,7 +1698,7 @@
   (symbol (lib_id "Radio:CC1101") (at 93.98 60.96 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf689e)
-    (property "Reference" "DD5" (at 93.98 38.1 0)
+    (property "Reference" "DD6" (at 93.98 38.1 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "CC1101" (at 93.98 40.64 0)
@@ -1735,7 +1734,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "DD5") (unit 1)
+          (reference "DD6") (unit 1)
         )
       )
     )
@@ -1744,7 +1743,7 @@
   (symbol (lib_id "Resistors:R_0603") (at 74.93 86.36 270) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf68a5)
-    (property "Reference" "R25" (at 81.28 83.82 90)
+    (property "Reference" "R28" (at 81.28 83.82 90)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "56k" (at 81.28 86.36 90)
@@ -1761,7 +1760,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "R25") (unit 1)
+          (reference "R28") (unit 1)
         )
       )
     )
@@ -1770,7 +1769,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 66.04 83.82 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf68ac)
-    (property "Reference" "C37" (at 69.85 78.74 0)
+    (property "Reference" "C46" (at 69.85 78.74 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "0.1u" (at 69.85 81.28 0)
@@ -1787,7 +1786,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C37") (unit 1)
+          (reference "C46") (unit 1)
         )
       )
     )
@@ -1796,7 +1795,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 55.88 83.82 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf68b3)
-    (property "Reference" "C36" (at 59.69 78.74 0)
+    (property "Reference" "C45" (at 59.69 78.74 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "18p" (at 59.69 81.28 0)
@@ -1813,7 +1812,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C36") (unit 1)
+          (reference "C45") (unit 1)
         )
       )
     )
@@ -1822,7 +1821,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 38.1 83.82 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf68ba)
-    (property "Reference" "C35" (at 34.29 78.74 0)
+    (property "Reference" "C44" (at 34.29 78.74 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "18p" (at 34.29 81.28 0)
@@ -1839,7 +1838,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C35") (unit 1)
+          (reference "C44") (unit 1)
         )
       )
     )
@@ -1848,7 +1847,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 99.06 134.62 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf68c1)
-    (property "Reference" "C39" (at 102.87 129.54 0)
+    (property "Reference" "C48" (at 102.87 129.54 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "220p" (at 102.87 132.08 0)
@@ -1865,7 +1864,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C39") (unit 1)
+          (reference "C48") (unit 1)
         )
       )
     )
@@ -1874,7 +1873,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 111.76 134.62 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf68c8)
-    (property "Reference" "C40" (at 115.57 129.54 0)
+    (property "Reference" "C49" (at 115.57 129.54 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "10n" (at 115.57 132.08 0)
@@ -1891,7 +1890,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C40") (unit 1)
+          (reference "C49") (unit 1)
         )
       )
     )
@@ -1900,7 +1899,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 124.46 134.62 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf68cf)
-    (property "Reference" "C41" (at 128.27 129.54 0)
+    (property "Reference" "C50" (at 128.27 129.54 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "3.3p" (at 128.27 132.08 0)
@@ -1917,7 +1916,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C41") (unit 1)
+          (reference "C50") (unit 1)
         )
       )
     )
@@ -1926,7 +1925,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 149.86 134.62 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf68d6)
-    (property "Reference" "C43" (at 153.67 129.54 0)
+    (property "Reference" "C52" (at 153.67 129.54 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "0.1u" (at 153.67 132.08 0)
@@ -1943,7 +1942,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C43") (unit 1)
+          (reference "C52") (unit 1)
         )
       )
     )
@@ -2008,7 +2007,7 @@
   (symbol (lib_id "PCB_details:TestPoint") (at 31.75 58.42 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6923)
-    (property "Reference" "TP4" (at 21.59 58.42 0)
+    (property "Reference" "TP13" (at 21.59 58.42 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "CC_GDO2" (at 25.4 60.96 0)
@@ -2024,7 +2023,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "TP4") (unit 1)
+          (reference "TP13") (unit 1)
         )
       )
     )
@@ -2033,7 +2032,7 @@
   (symbol (lib_id "Capacitors:C_0402") (at 195.58 55.88 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf692b)
-    (property "Reference" "C46" (at 199.39 50.8 0)
+    (property "Reference" "C43" (at 199.39 50.8 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "1.8p" (at 199.39 53.34 0)
@@ -2053,7 +2052,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C46") (unit 1)
+          (reference "C43") (unit 1)
         )
       )
     )
@@ -2092,7 +2091,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 86.36 134.62 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6943)
-    (property "Reference" "C38" (at 90.17 129.54 0)
+    (property "Reference" "C47" (at 90.17 129.54 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "1u" (at 90.17 132.08 0)
@@ -2109,7 +2108,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C38") (unit 1)
+          (reference "C47") (unit 1)
         )
       )
     )
@@ -2118,7 +2117,7 @@
   (symbol (lib_id "Power:GND") (at 149.86 142.24 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf694a)
-    (property "Reference" "#PWR034" (at 152.146 142.748 0)
+    (property "Reference" "#PWR050" (at 152.146 142.748 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 149.86 144.272 0)
@@ -2134,7 +2133,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR034") (unit 1)
+          (reference "#PWR050") (unit 1)
         )
       )
     )
@@ -2143,7 +2142,7 @@
   (symbol (lib_id "Power:GND") (at 137.16 142.24 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6950)
-    (property "Reference" "#PWR032" (at 139.446 142.748 0)
+    (property "Reference" "#PWR049" (at 139.446 142.748 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 137.16 144.272 0)
@@ -2159,7 +2158,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR032") (unit 1)
+          (reference "#PWR049") (unit 1)
         )
       )
     )
@@ -2168,7 +2167,7 @@
   (symbol (lib_id "Power:GND") (at 124.46 142.24 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6956)
-    (property "Reference" "#PWR031" (at 126.746 142.748 0)
+    (property "Reference" "#PWR048" (at 126.746 142.748 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 124.46 144.272 0)
@@ -2184,7 +2183,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR031") (unit 1)
+          (reference "#PWR048") (unit 1)
         )
       )
     )
@@ -2193,7 +2192,7 @@
   (symbol (lib_id "Power:GND") (at 99.06 142.24 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf695c)
-    (property "Reference" "#PWR028" (at 101.346 142.748 0)
+    (property "Reference" "#PWR046" (at 101.346 142.748 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 99.06 144.272 0)
@@ -2209,7 +2208,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR028") (unit 1)
+          (reference "#PWR046") (unit 1)
         )
       )
     )
@@ -2218,7 +2217,7 @@
   (symbol (lib_id "Power:GND") (at 86.36 142.24 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6962)
-    (property "Reference" "#PWR026" (at 88.646 142.748 0)
+    (property "Reference" "#PWR045" (at 88.646 142.748 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 86.36 144.272 0)
@@ -2234,7 +2233,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR026") (unit 1)
+          (reference "#PWR045") (unit 1)
         )
       )
     )
@@ -2243,7 +2242,7 @@
   (symbol (lib_id "Power:GND") (at 162.56 142.24 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf696a)
-    (property "Reference" "#PWR036" (at 164.846 142.748 0)
+    (property "Reference" "#PWR051" (at 164.846 142.748 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 162.56 144.272 0)
@@ -2259,7 +2258,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR036") (unit 1)
+          (reference "#PWR051") (unit 1)
         )
       )
     )
@@ -2268,7 +2267,7 @@
   (symbol (lib_id "Power:+3.3V") (at 58.42 125.73 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf6997)
-    (property "Reference" "#U061" (at 57.15 127 0)
+    (property "Reference" "#U073" (at 57.15 127 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "Value" "+3.3V" (at 46.99 125.73 0)
@@ -2284,7 +2283,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#U061") (unit 1)
+          (reference "#U073") (unit 1)
         )
       )
     )
@@ -2293,7 +2292,7 @@
   (symbol (lib_id "Power:GND") (at 111.76 142.24 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf699f)
-    (property "Reference" "#PWR029" (at 114.046 142.748 0)
+    (property "Reference" "#PWR047" (at 114.046 142.748 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 111.76 144.272 0)
@@ -2309,7 +2308,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR029") (unit 1)
+          (reference "#PWR047") (unit 1)
         )
       )
     )
@@ -2318,7 +2317,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 162.56 134.62 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf69a7)
-    (property "Reference" "C45" (at 166.37 129.54 0)
+    (property "Reference" "C53" (at 166.37 129.54 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "220p" (at 166.37 132.08 0)
@@ -2335,7 +2334,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C45") (unit 1)
+          (reference "C53") (unit 1)
         )
       )
     )
@@ -2344,7 +2343,7 @@
   (symbol (lib_id "Capacitors:C_0603") (at 137.16 134.62 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf69ba)
-    (property "Reference" "C42" (at 140.97 129.54 0)
+    (property "Reference" "C51" (at 140.97 129.54 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "10n" (at 140.97 132.08 0)
@@ -2361,7 +2360,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C42") (unit 1)
+          (reference "C51") (unit 1)
         )
       )
     )
@@ -2370,7 +2369,7 @@
   (symbol (lib_id "Capacitors:C_0402") (at 158.75 55.88 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf69c2)
-    (property "Reference" "C44" (at 162.56 50.8 0)
+    (property "Reference" "C42" (at 162.56 50.8 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "DNP" (at 160.02 53.34 0)
@@ -2390,7 +2389,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "C44") (unit 1)
+          (reference "C42") (unit 1)
         )
       )
     )
@@ -2399,7 +2398,7 @@
   (symbol (lib_id "Power:GND") (at 158.75 63.5 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-00005cbf69c9)
-    (property "Reference" "#PWR035" (at 161.036 64.008 0)
+    (property "Reference" "#PWR036" (at 161.036 64.008 0)
       (effects (font (size 0.762 0.762)) hide)
     )
     (property "Value" "GND" (at 158.75 65.532 0)
@@ -2415,7 +2414,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "#PWR035") (unit 1)
+          (reference "#PWR036") (unit 1)
         )
       )
     )
@@ -2424,7 +2423,7 @@
   (symbol (lib_id "Protection:BLM18AG102") (at 71.12 125.73 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000062ab0ea3)
-    (property "Reference" "L7" (at 71.12 119.38 0)
+    (property "Reference" "L9" (at 71.12 119.38 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "1k 0.2A" (at 71.12 121.92 0)
@@ -2450,7 +2449,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "L7") (unit 1)
+          (reference "L9") (unit 1)
         )
       )
     )
@@ -2459,7 +2458,7 @@
   (symbol (lib_id "PCB_details:TestPoint") (at 210.82 63.5 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 65a957cc-5133-42e4-a5f4-35a82ea31aa6)
-    (property "Reference" "TP18" (at 213.36 58.42 0)
+    (property "Reference" "TP?" (at 213.36 58.42 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "GND" (at 213.36 60.96 0)
@@ -2481,17 +2480,17 @@
     (instances
       (project "WizardStaff"
         (path "/29d8ae3f-cee9-40e9-9402-d65248016bff/00000000-0000-0000-0000-000062e1b55a"
-          (reference "TP18") (unit 1)
+          (reference "TP?") (unit 1)
         )
       )
       (project "res_Radio"
         (path "/9855b321-6fb9-4c5d-876a-0544d1289699"
-          (reference "TP18") (unit 1)
+          (reference "TP?") (unit 1)
         )
       )
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/00000000-0000-0000-0000-00005b16b686"
-          (reference "TP5") (unit 1)
+          (reference "TP14") (unit 1)
         )
       )
     )
