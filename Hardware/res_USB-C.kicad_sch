@@ -444,7 +444,7 @@
       (property "ki_description" "USB Power Delivery Conditioner, Vcc 3-3.6V; Supported 5V, 9V, 12V, 15V, 20V" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_fp_filters" "HESOP10" (at 0 0 0)
+      (property "ki_fp_filters" "HESOP10 H2ESOP10" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
       (symbol "CH224K_0_1"
@@ -2644,7 +2644,7 @@
     (property "Value" "CH224K" (at 133.35 34.29 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Footprint" "SOP,_MSOP,_TSSOP:HESOP10" (at 133.35 57.15 0)
+    (property "Footprint" "SOP,_MSOP,_TSSOP:H2ESOP10" (at 133.35 57.15 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "Datasheet" "" (at 132.715 43.18 0)
