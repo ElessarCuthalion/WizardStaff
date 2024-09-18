@@ -1397,7 +1397,7 @@
     (effects (font (size 1.27 1.27)) (justify left))
     (uuid dd71d3a6-4312-4fcb-9d1e-fe7cebbf705a)
   )
-  (hierarchical_label "+USB-C_Vcc_in" (shape output) (at 54.61 60.96 0) (fields_autoplaced)
+  (hierarchical_label "+USB-C_VCCin" (shape output) (at 54.61 60.96 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left))
     (uuid f4ec7ef4-be75-40ec-9d3e-1f4cd9dfc779)
   )
