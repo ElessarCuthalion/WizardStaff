@@ -34,9 +34,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.0,
-          "height": 1.0,
-          "width": 1.0
+          "drill": 1.5,
+          "height": 2.1,
+          "width": 2.1
         },
         "silk_line_width": 0.15,
         "silk_text_italic": false,
@@ -48,7 +48,13 @@
           "min_clearance": 0.3
         }
       },
-      "diff_pair_dimensions": [],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ],
       "drc_exclusions": [],
       "meta": {
         "filename": "board_design_settings.json",
@@ -166,8 +172,15 @@
           "td_width_to_size_filter_ratio": 0.9
         }
       ],
-      "track_widths": [],
-      "via_dimensions": [],
+      "track_widths": [
+        0.0
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        }
+      ],
       "zones_allow_external_fillets": false
     },
     "layer_presets": [],
@@ -445,8 +458,8 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 1.0,
-        "via_diameter": 0.9,
-        "via_drill": 0.4,
+        "via_diameter": 0.7,
+        "via_drill": 0.3,
         "wire_width": 6
       }
     ],
@@ -457,436 +470,32 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
-        "netclass": "Default",
-        "pattern": "/12MHz_Clk"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/ACC_INT"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/AT_mode"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/BOOT"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/BattMeas"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/BattMeter_ON"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/CC_CS"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/CC_GDO0"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/CC_SCK"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/CC_SI"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/CC_SO"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/FB"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/ILIM"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/LED_Blank"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/LED_CLK"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/LED_SI"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/LED_XLAT"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/LEDind"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/MAGN_INT"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/MP_MODE"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/Mode1"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/Mode2"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/NTC"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/OLIM"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/PWIN"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/REG"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/Radio/+CC_PWR"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/Radio/ANT1"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/Radio/ANT2"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/Radio/RF1"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/Radio/RF2"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/SCL"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/SDA"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/SENS_EN"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/SWCLK"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/SWDIO"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/TouchSens"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/UART_RX"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/UART_TX"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/USB_DM"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/USB_DP"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/USB_connect"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/UserOut"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/Vibro"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/WKUP1"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/WS_is_EN"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/~{CHG}"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(C16-Pad1)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(C3-Pad1)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(C38-Pad1)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(C39-Pad1)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(C4-Pad1)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(C4-Pad2)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(C40-Pad1)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(C7-Pad1)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA2-Pad11)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA2-Pad3)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA2-Pad8)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA3-Pad4)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA5-Pad17)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA5-Pad18)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA5-Pad19)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA5-Pad20)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA5-Pad21)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA5-Pad22)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA5-Pad23)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA5-Pad24)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DA5-Pad27)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD2-Pad13)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD2-Pad15)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD2-Pad16)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD2-Pad2)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD2-Pad3)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD2-Pad9)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD3-Pad8)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD4-Pad14)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD4-Pad22)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD4-Pad26)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD4-Pad3)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD4-Pad7)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD5-Pad17)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(DD5-Pad3)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(E1-Pad1)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(R15-Pad2)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(R7-Pad2)"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "+3.3V"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "+3.3Vin"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "+5V"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "+BATTin"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "+USBvcc"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/+MSU_PWR"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/+SENS_PWR"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/+VCCuser"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/+Vibro"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED1"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED10"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED2"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED3"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED4"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED5"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED6"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED7"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED8"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-LED9"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "/-Vibro"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "GND"
+        "netclass": "wide wide",
+        "pattern": "*+SW*"
       },
       {
         "netclass": "wide wide",
-        "pattern": "/LX1"
+        "pattern": "*+BATT*"
       },
       {
         "netclass": "wide wide",
-        "pattern": "/LX2"
+        "pattern": "*VCCin*"
+      },
+      {
+        "netclass": "wide",
+        "pattern": "*+*"
+      },
+      {
+        "netclass": "wide",
+        "pattern": "*ANT2*"
+      },
+      {
+        "netclass": "wide",
+        "pattern": "*GND*"
+      },
+      {
+        "netclass": "wide",
+        "pattern": "*/-*"
       }
     ]
   },
@@ -895,7 +504,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "Armlet.net",
-      "specctra_dsn": "",
+      "specctra_dsn": "WizardStaff.dsn",
       "step": "",
       "vrml": ""
     },
@@ -943,6 +552,10 @@
     [
       "00000000-0000-0000-0000-00005b16b686",
       "Radio"
+    ],
+    [
+      "a59da063-5bf2-4796-8af2-db6dfd2b6c06",
+      "USB-C"
     ]
   ],
   "text_variables": {}

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--******************************************-->
-<!--   File    : Torch.fsproj                 -->
+<!--   File    : WizardStaff.fsproj           -->
 <!--   Format  : TopoR Project file           -->
 <!--   Version : 2                            -->
-<!--   Program : TopoR Lite 7.0.18746         -->
-<!--   Date    : Saturday, September 09, 2023 -->
-<!--   Time    : 21:56                        -->
+<!--   Program : TopoR 4 Layer 7.0.18746      -->
+<!--   Date    : Thursday, September 19, 2024 -->
+<!--   Time    : 19:20                        -->
 <!--******************************************-->
 
 <Project>
@@ -13,7 +13,8 @@
    <GUID>{223E3470-2198-42FF-827C-54272250D458}</GUID>
    <Documents>
       <Section name="PCB" isExpanded="true">
-         <File path=".\Torch+Radio.fsx" isopened="1" dateChange="2019-10-10 17:32:39"/>
+         <File path=".\Torch.fsx" isopened="1" dateChange="2024-09-19 18:55:49"/>
+         <File path=".\WizardStaff.fsx" isopened="0" dateChange="2024-09-19 16:29:59"/>
       </Section>
       <Section name="AutoRouting" isExpanded="false"/>
    </Documents>
@@ -21,6 +22,8 @@
       <Specctra>
          <Path name="D:\Projects\17.11.22_Torch+WizardsStaff\Torch_HW\Torch.dsn"/>
          <Path name="D:\Projects\17.11.22_Torch+WizardsStaff\Torch_HW\Torch+Radio.dsn"/>
+         <Path name="D:\Projects\22.07.12_WizardStaff\Hardware\WizardStaff.dsn"/>
+         <Path name="D:\Projects\22.07.12_WizardStaff\Hardware\Torch.dsn"/>
       </Specctra>
    </Import>
 </Project>
