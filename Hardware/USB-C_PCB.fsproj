@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--****************************************-->
-<!--   File    : USB-C_PCB.fsproj           -->
-<!--   Format  : TopoR Project file         -->
-<!--   Version : 2                          -->
-<!--   Program : TopoR Lite 7.0.18746       -->
-<!--   Date    : Monday, September 02, 2024 -->
-<!--   Time    : 22:46                      -->
-<!--****************************************-->
+<!--******************************************-->
+<!--   File    : USB-C_PCB.fsproj             -->
+<!--   Format  : TopoR Project file           -->
+<!--   Version : 2                            -->
+<!--   Program : TopoR Lite 7.0.18707         -->
+<!--   Date    : Thursday, September 19, 2024 -->
+<!--   Time    : 20:44                        -->
+<!--******************************************-->
 
 <Project>
    <Version current="2"/>
    <GUID>{223E3470-2198-42FF-827C-54272250D458}</GUID>
    <Documents>
       <Section name="PCB" isExpanded="true">
-         <File path=".\USB-C_PCB.fsx" isopened="1" dateChange="2024-09-02 21:55:29"/>
+         <File path=".\USB-C_PCB.fsx" isopened="0" dateChange="2024-09-18 20:37:30"/>
       </Section>
       <Section name="AutoRouting" isExpanded="false"/>
    </Documents>
