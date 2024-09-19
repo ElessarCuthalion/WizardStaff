@@ -1,6 +1,6 @@
 {
   "board": {
-    "active_layer": 2,
+    "active_layer": 1,
     "active_layer_preset": "",
     "auto_track_width": true,
     "hidden_netclasses": [],
@@ -19,7 +19,7 @@
       "footprints": false,
       "graphics": false,
       "keepouts": false,
-      "lockedItems": false,
+      "lockedItems": true,
       "otherItems": false,
       "pads": false,
       "text": false,
@@ -65,7 +65,7 @@
       39,
       40
     ],
-    "visible_layers": "0001130_80000001",
+    "visible_layers": "0001110_80000001",
     "zone_display_mode": 0
   },
   "meta": {
