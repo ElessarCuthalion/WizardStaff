@@ -489,7 +489,7 @@
       "idf": "",
       "netlist": "Armlet.net",
       "specctra_dsn": "USB-C_PCB.dsn",
-      "step": "",
+      "step": "USB-C_PCB.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
