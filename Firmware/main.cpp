@@ -9,9 +9,9 @@
 #include "buttons.h"
 #include "Sequences.h"
 #include "adcF072.h"
+#include "battery_consts.h"
 #include "led.h"
 #include "FwUpdateF072.h"
-
 
 
 #if 1 // ======================== Variables and defines ========================
@@ -22,7 +22,7 @@ static const UartParams_t CmdUartParams(115200, CMD_UART_PARAMS);
 // Control
 CmdUart_t Uart{CmdUartParams};
 
-LedBlinker_t InfoLed{INFO_LED};
+//LedBlinker_t InfoLed{INFO_LED};
 TmrKL_t TmrOneS {TIME_MS2I(1000), evtIdEverySecond, tktPeriodic};
 
 void OnCmd(Shell_t *PShell);
@@ -66,11 +66,13 @@ void OnMeasurementDone();
 static uint32_t VBat;
 
 const AdcSetup_t AdcSetup = {
-        .SampleTime = ast55d5Cycles,
-        .Oversampling = AdcSetup_t::oversmp8,
+        .SampleTime = ADC_SAMPLE_TIME,
+        .Oversampling = (AdcSetup_t::Oversampling_t)ADC_SAMPLE_CNT,
         .DoneCallback = OnAdcDoneI,
         .Channels = {
-                {ADC_BAT_PIN},
+                {ADC_BATT_PIN},
+                {ADC_PWR_PIN},
+                {ADC_RAND_PIN},
                 {nullptr, 0, ADC_VREFINT_CHNL}
         }
 };
@@ -117,8 +119,6 @@ int main(void) {
 
     // Init ADC and start battery measurement
 #if ADC_REQUIRED
-    PinSetupOut(BAT_MEAS_EN, omPushPull);
-    PinSetLo(BAT_MEAS_EN);
     Adc.Init();
     Adc.StartPeriodicMeasurement(2);
 #endif // ADC
@@ -133,9 +133,12 @@ void ITask() {
         EvtMsg_t Msg = EvtQMain.Fetch(TIME_INFINITE);
         switch(Msg.ID) {
 
-			case evtIdEverySecond:
+			case evtIdEverySecond: {
 				Iwdg::Reload();
-				break;
+
+				uint8_t Percent = mV2PercentLiIon(VBat);
+				Printf("VBat: %umV; Percent: %u\r", VBat, Percent);
+			}break;
 
             case evtIdShellCmdRcvd:
                 while(((CmdUart_t*)Msg.Ptr)->TryParseRxBuff() == retvOk) OnCmd((Shell_t*)((CmdUart_t*)Msg.Ptr));
@@ -169,7 +172,7 @@ void SetState(AppState_t ANewState) {
 void OnMeasurementDone() {
     AdcBuf_t &FBuf = Adc.GetBuf();
     // Calculate averaged value
-    uint32_t N = FBuf.size() / 2; // As 2 channels used
+    uint32_t N = FBuf.size() / ADC_CHANNEL_CNT;
     uint32_t VRef=0, VBatAdc=0;
     uint16_t *p = FBuf.data();
     for(uint32_t i=0; i<N; i++) {

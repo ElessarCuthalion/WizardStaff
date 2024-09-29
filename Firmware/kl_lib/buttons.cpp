@@ -35,6 +35,9 @@ static bool IsCombo;
 static systime_t LongComboTimer;
 static bool IsLongCombo;
 #endif
+#if BTN_CLICK
+static systime_t ClickTimer;
+#endif
 #if BTN_DOUBLE_CLICK
 static systime_t DoubleClickTimer;
 static bool IsWaitingSecondClick = false;
@@ -83,6 +86,9 @@ void ProcessButtons(PinSnsState_t *BtnState, uint32_t Len) {
             else IsCombo = false;
 #endif // combo
 
+#if BTN_CLICK
+            ClickTimer = chVTGetSystemTimeX();
+#endif
 #if BTN_DOUBLE_CLICK
             // Check if same button pressed within timeframe
             if(IsWaitingSecondClick and FirstClickID == i and chVTTimeElapsedSinceX(DoubleClickTimer) < (MS2ST(BTN_DOUBLECLICK_DELAY_MS))) {
@@ -101,8 +107,6 @@ void ProcessButtons(PinSnsState_t *BtnState, uint32_t Len) {
 #if BTN_SHORTPRESS && !BTN_DOUBLE_CLICK
             AddEvtToQueue(beShortPress, i);  // Add single keypress
 #endif
-
-
 
 #if BTN_LONGPRESS
             LongPressTimer = chVTGetSystemTimeX();
@@ -134,6 +138,16 @@ void ProcessButtons(PinSnsState_t *BtnState, uint32_t Len) {
 #if BTN_RELEASE // Send evt if not combo and not longpress
 #if BTN_LONGPRESS
             if(!IsLongPress[i])
+#endif
+#if BTN_CLICK
+				if(chVTTimeElapsedSinceX(ClickTimer) <= TIME_MS2I(BTN_CLICK_DELAY_MS)
+#if BTN_DOUBLE_CLICK
+				        and IsWaitingSecondClick
+#endif
+				    ){
+					AddEvtToQueue(beClick, i);
+					continue; // do not send release evt (if enabled)
+            	}
 #endif
                 AddEvtToQueue(beRelease, i);
 #endif

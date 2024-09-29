@@ -69,7 +69,9 @@ public:
     void EnableVref();
     void DisableVref();
     void StartSingleMeasurement();
+#ifdef ADC_TIM
     void StartPeriodicMeasurement(uint32_t FSmpHz);
+#endif
     void StartContinuosMeasurement();
     void Stop();
     uint32_t Adc2mV(uint32_t AdcChValue, uint32_t VrefValue);
