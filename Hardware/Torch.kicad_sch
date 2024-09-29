@@ -8821,7 +8821,7 @@
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid 67cccf00-25f0-41f4-8a54-ce1ad91f563e)
   )
-  (text "Periphery F030\n\nT14 (16bit): systick\n\nPA0: WKUP1 - USB_connect (reserved)\nPA2: ACC_INT/AGS_INT\nPC13: WKUP2 - Common_Wkup\nPC14: Touch\nPB0: MAGN_INT\nADC1: BattMeas\nADC3: PwrMeas\nADC9: Rand ANT\nT1: CC_GDO2 (reserved)\nT15C1: Vibro\nT16C1: LED PWM\nI2C1: ACC, MAGN\nI2C2: EEPROM\nSPI1: Radio / ACG\nSPI2: WS2812\nUART1: Debug UART\n\nDMA\nC1: ADC\nC2: SPI1 RX / UART1 TX\nC3: SPI1 TX / UART1 RX\nC4:  		UART1 TX\nC5: SPI2 TX / UART1 RX\nC6: I2C1 TX / I2C2 TX / SPI2 RX\nC7: I2C1 RX / I2C2 RX / SPI2 TX\n"
+  (text "Periphery F030\n\nT14 (16bit): systick\nT6: ADC periodic\n\nPA0: WKUP1 - USB_connect (reserved)\nPA2: ACC_INT/AGS_INT\nPC13: WKUP2 - Common_Wkup\nPC14: Touch\nPB0: MAGN_INT\nADC1: BattMeas\nADC3: PwrMeas\nADC9: Rand ANT\nT1: CC_GDO2 (reserved)\nT15C1: Vibro\nT16C1: LED PWM\nI2C1: ACC, MAGN\nI2C2: EEPROM\nSPI1: Radio / ACG\nSPI2: WS2812\nUART1: Debug UART\n\nDMA\nC1: ADC\nC2: SPI1 RX / UART1 TX\nC3: SPI1 TX / UART1 RX\nC4:  		UART1 TX\nC5: SPI2 TX / UART1 RX\nC6: I2C1 TX / I2C2 TX / SPI2 RX\nC7: I2C1 RX / I2C2 RX / SPI2 TX\n"
     (at 257.81 90.17 0)
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid 6e6d1f21-487b-49d7-872a-baf2015dcbad)
@@ -8838,7 +8838,7 @@
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid 7bc3a9b1-f38c-4355-b898-8442c6356444)
   )
-  (text "Periphery F072\n\nT2 (32bit): systick\n\nPA0: WKUP1 - USB_connect\nPA2: ACC_INT/AGS_INT\nPC13: WKUP2 - Common_Wkup\nPC14: Touch\nPB0: MAGN_INT\nADC1: BattMeas\nADC3: PwrMeas\nADC9: Rand ANT\nT1: CC_GDO2 (reserved)\nT15C1: Vibro\nT16C1: LED PWM\nI2C1: ACC, MAGN\nI2C2: EEPROM\nSPI1: Radio / ACG\nSPI2: WS2812\nUART1: Debug UART\n\nDMA\nC1: ADC\nC2: SPI1 RX / UART1 TX\nC3: SPI1 TX / UART1 RX\nC4: 		UART1 TX / I2C2 TX\nC5: SPI2 TX / UART1 RX / I2C2 RX\nC6: I2C1 TX\nC7: I2C1 RX\n"
+  (text "Periphery F072\n\nT2 (32bit): systick\nT6: ADC periodic\n\nPA0: WKUP1 - USB_connect\nPA2: ACC_INT/AGS_INT\nPC13: WKUP2 - Common_Wkup\nPC14: Touch\nPB0: MAGN_INT\nADC1: BattMeas\nADC3: PwrMeas\nADC9: Rand ANT\nT1: CC_GDO2 (reserved)\nT15C1: Vibro\nT16C1: LED PWM\nI2C1: ACC, MAGN\nI2C2: EEPROM\nSPI1: Radio / ACG\nSPI2: WS2812\nUART1: Debug UART\n\nDMA\nC1: ADC\nC2: SPI1 RX / UART1 TX\nC3: SPI1 TX / UART1 RX\nC4: 		UART1 TX / I2C2 TX\nC5: SPI2 TX / UART1 RX / I2C2 RX\nC6: I2C1 TX\nC7: I2C1 RX\n"
     (at 306.07 90.17 0)
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid 7d6b74a1-9587-45d6-80c0-ed1379225d8b)
@@ -8863,7 +8863,7 @@
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid b9ce69a6-4364-4ace-8fb6-09eba0708d91)
   )
-  (text "Periphery L433\n\nT2 (32bit): systick\n\nPA0: WKUP1 - USB_connect\nPA2: WKUP4 - ACC_INT/AGS_INT\nPC13: WKUP2 - Touch\nPB0: MAGN_INT\nADC6: BattMeas\nADC8: PwrMeas\nADC16: Rand ANT\nT1: CC_GDO2 (reserved)\nT15C1: Vibro\nT16C1: LED PWM\nI2C1: MAGN\nI2C2: EEPROM\nSPI1: ACG\nSPI2: WS2812\nSPI3: Radio\nUART1: Debug UART\n\nDMA1\nC1: ADC\nC2: SPI1 RX\nC3: SPI1 TX\nC4: I2C2 TX\nC5: I2C2 RX\nC6: I2C1 TX\nC7: I2C1 RX\n\nDMA2\nC1: SPI3 RX\nC2: SPI3 TX\nC6: UART1 TX\nC7: UART1 RX"
+  (text "Periphery L433\n\nT2 (32bit): systick\nT6: ADC periodic\n\nPA0: WKUP1 - USB_connect\nPA2: WKUP4 - ACC_INT/AGS_INT\nPC13: WKUP2 - Touch\nPB0: MAGN_INT\nADC6: BattMeas\nADC8: PwrMeas\nADC16: Rand ANT\nT1: CC_GDO2 (reserved)\nT15C1: Vibro\nT16C1: LED PWM\nI2C1: MAGN\nI2C2: EEPROM\nSPI1: ACG\nSPI2: WS2812\nSPI3: Radio\nUART1: Debug UART\n\nDMA1\nC1: ADC\nC2: SPI1 RX\nC3: SPI1 TX\nC4: I2C2 TX\nC5: I2C2 RX\nC6: I2C1 TX\nC7: I2C1 RX\n\nDMA2\nC1: SPI3 RX\nC2: SPI3 TX\nC6: UART1 TX\nC7: UART1 RX"
     (at 351.79 104.14 0)
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid c03f42cf-109c-40aa-ae20-a0fbae593c37)
@@ -9242,7 +9242,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 8d212c75-e069-4872-bb39-735f4ba8307f)
   )
-  (label "AGS_CS" (at 519.43 38.1 0) (fields_autoplaced)
+  (label "ACG_CS" (at 519.43 38.1 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 90f1679d-3bf8-4ba1-8ca4-4402f72d8906)
   )
@@ -9338,7 +9338,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid c7a5dc0e-4a1d-43e9-a300-3c2f16553a01)
   )
-  (label "AGS_CS" (at 269.24 284.48 0) (fields_autoplaced)
+  (label "ACG_CS" (at 269.24 284.48 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid ca7f0eaf-d7c4-438e-aac4-e79c5cf24fa8)
   )
