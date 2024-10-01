@@ -16,7 +16,27 @@ enum EvtMsgId_t {
 	evtIdAdcRslt,
 	// UART
     evtIdShellCmdRcvd,
+    // UBS
+    evtIdUsbConnect,
+    evtIdUsbDisconnect,
+    evtIdUsbReady,
+    evtIdUsbNewCmd,
+    evtIdUsbInDone,
+    evtIdUsbOutDone,
+    evtIdUsbCmdRcvd,
+    // Radio
+    evtIdRadioCmd,
 
 	// App specific
+    evtIdOnTimeOut,
+    evtIdOffTimeOut,
+
+    evtIdLedsEnd,
+    evtIdAllLedsDone,
+    evtIdCrystalDone,
+    evtIdHeadDone,
+    evtIdStaffDone,
+
+    evtIdACC_DREADY,
 
 };

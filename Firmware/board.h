@@ -12,7 +12,6 @@
 #define APP_NAME            "Staff v.1"
 
 // Default Settings
-#define Torch_Color
 #define ON_delay_MS     2200
 #define OFF_delay_MS    2500
 #define GestureTime_MS  700
@@ -83,7 +82,7 @@
 #define NPX_DATA_PIN    GPIOB, 15, AF0
 
 // Radio: SPI, PGpio, Sck, Miso, Mosi, Cs, Gdo0
-#define CC_Setup        SPI1, GPIOB, 3,4,5, 7, 2
+#define CC_Setup        SPI1, GPIOB, 3,4,5, GPIOB,7, GPIOB,2
 //#define CC_Channel      0
 
 // Accelerometer
@@ -127,7 +126,7 @@
 #endif // GPIO
 
 #if 1 // ========================== Timer ======================================
-#define ADC_TIM         TIM1
+#define ADC_TIM         TIM6
 #endif // Timer
 
 #if 1 // ========================== I2C ========================================

@@ -12,6 +12,12 @@
 #include "battery_consts.h"
 #include "led.h"
 #include "FwUpdateF072.h"
+#include "ee_i2c.h"
+#include "board.h"
+//#include "lis3dh.h"
+//#include "lis3mdl.h"
+//#include "radio_lvl1.h"
+#include "LED_Processor.h"
 
 
 #if 1 // ======================== Variables and defines ========================
@@ -22,8 +28,18 @@ static const UartParams_t CmdUartParams(115200, CMD_UART_PARAMS);
 // Control
 CmdUart_t Uart{CmdUartParams};
 
+PinInput_t WKUP { COMMON_WKUP_PIN };
+PinInput_t TouchSens_Pin { TOUCH1_PIN };
+PinOutput_t Pwr33Pin { PWR3V3_EN_PIN };
+LedSmooth_t Lumos{LUMOS_PIN, 500};
+
 //LedBlinker_t InfoLed{INFO_LED};
 TmrKL_t TmrOneS {TIME_MS2I(1000), evtIdEverySecond, tktPeriodic};
+TmrKL_t TmrON {TIME_MS2I(ON_delay_MS), evtIdOnTimeOut, tktOneShot};
+TmrKL_t TmrOFF {TIME_MS2I(OFF_delay_MS), evtIdOffTimeOut, tktOneShot};
+TmrKL_t TmrGanariteCrystalClr   {evtIdCrystalDone, tktOneShot};
+TmrKL_t TmrGanariteHeadClr      {evtIdHeadDone, tktOneShot};
+TmrKL_t TmrGanariteStaffClr     {evtIdStaffDone, tktOneShot};
 
 void OnCmd(Shell_t *PShell);
 void ITask();
@@ -32,13 +48,10 @@ void ITask();
 
 
 #if 1// State machine
-typedef enum {
-    asLde = 0,
-	asWaiting, asProcess, asReady,
-	asSelfTest,
-    asCrash,
-} AppState_t;
-AppState_t AppState = asLde;
+enum AppState_t {
+    asOff, asInitRand, asUSB, asFlash, asLEDwork, asLEDbright, asFading
+};
+AppState_t State = asOff;
 //static void SetState(AppState_t ANewState);
 #endif
 
@@ -157,14 +170,14 @@ void ITask() {
 
 #if 1
 void SetState(AppState_t ANewState) {
-    if (AppState != ANewState) {
+    if (State != ANewState) {
         switch(ANewState) {
 //            case asWorking:
 //                Printf("  Set Working State\r");
 //                break;
             default: break;
         }
-        AppState = ANewState;
+        State = ANewState;
     }
 }
 #endif

@@ -5,7 +5,8 @@
  *      Author: Kreyl
  */
 
-#pragma once
+#ifndef COLOR_H_
+#define COLOR_H_
 
 #include "kl_lib.h"
 #include "inttypes.h"
@@ -40,7 +41,7 @@ static const uint8_t gamma8[] = {
 };
 
 // Mixing two colors
-//#define ClrMix(Fore, Back, Weight)     ((Fore * Weight + Back * (255 - Weight)) / 255)
+#define ClrMix(Fore, Back, Weight)     ((Fore * Weight + Back * (255 - Weight)) / 255)
 
 
 __attribute__((__always_inline__))
@@ -194,25 +195,25 @@ public:
     }
     // ==== Mixage ====
     // Weight = 0: result is Back; Weight = 255: result is Fore; otherwise result is mix
-//    void MixwWeight(const Color_t &Fore, const Color_t &Back, uint32_t Weight) {
-//        R = ClrMix(Fore.R, Back.R, Weight);
-//        G = ClrMix(Fore.G, Back.G, Weight);
-//        B = ClrMix(Fore.B, Back.B, Weight);
-//    }
+    void MixwWeight(const Color_t &Fore, const Color_t &Back, uint32_t Weight) {
+        R = ClrMix(Fore.R, Back.R, Weight);
+        G = ClrMix(Fore.G, Back.G, Weight);
+        B = ClrMix(Fore.B, Back.B, Weight);
+    }
     // Weight = 0: not changed; Weight = 255: result is Fore; otherwise result is mix
-//    void MixwWeight(const Color_t &Fore, uint32_t Weight) {
-//        R = ClrMix(Fore.R, R, Weight);
-//        G = ClrMix(Fore.G, G, Weight);
-//        B = ClrMix(Fore.B, B, Weight);
-//    }
+    void MixwWeight(const Color_t &Fore, uint32_t Weight) {
+        R = ClrMix(Fore.R, R, Weight);
+        G = ClrMix(Fore.G, G, Weight);
+        B = ClrMix(Fore.B, B, Weight);
+    }
 
     // Weight = 0: not changed; Weight = 255: result is Fore; otherwise result is mix
-//    void MixwWeightRGBW(const Color_t &Fore, uint32_t Weight) {
-//        R = ClrMix(Fore.R, R, Weight);
-//        G = ClrMix(Fore.G, G, Weight);
-//        B = ClrMix(Fore.B, B, Weight);
-//        W = ClrMix(Fore.W, W, Weight);
-//    }
+    void MixwWeightRGBW(const Color_t &Fore, uint32_t Weight) {
+        R = ClrMix(Fore.R, R, Weight);
+        G = ClrMix(Fore.G, G, Weight);
+        B = ClrMix(Fore.B, B, Weight);
+        W = ClrMix(Fore.W, W, Weight);
+    }
 
     void MixAveragingRGBW(const Color_t &Other) {
         R = MixSingleAvg(Other.R, R);
@@ -264,17 +265,23 @@ public:
         return (Delay2 > Delay)? Delay2 : Delay;
     }
 
-    void SetRGBWBrightness(Color_t &AClr, int32_t Brt, const int32_t BrtMax) {
-        R = SetSingleBrt(AClr.R, Brt, BrtMax);
-        G = SetSingleBrt(AClr.G, Brt, BrtMax);
-        B = SetSingleBrt(AClr.B, Brt, BrtMax);
-        W = SetSingleBrt(AClr.W, Brt, BrtMax);
+    void SetRGBWBrightness(Color_t &AClr, int32_t BrtAll, const int32_t BrtMax) {
+        R = SetSingleBrt(AClr.R, BrtAll, BrtMax);
+        G = SetSingleBrt(AClr.G, BrtAll, BrtMax);
+        B = SetSingleBrt(AClr.B, BrtAll, BrtMax);
+        W = SetSingleBrt(AClr.W, BrtAll, BrtMax);
     }
-    void SetRGBWBrightness(int32_t Brt, const int32_t BrtMax) {
-        R = SetSingleBrt(R, Brt, BrtMax);
-        G = SetSingleBrt(G, Brt, BrtMax);
-        B = SetSingleBrt(B, Brt, BrtMax);
-        W = SetSingleBrt(W, Brt, BrtMax);
+    void SetRGBWBrightness(int32_t BrtAll, const int32_t BrtMax) {
+        R = SetSingleBrt(R, BrtAll, BrtMax);
+        G = SetSingleBrt(G, BrtAll, BrtMax);
+        B = SetSingleBrt(B, BrtAll, BrtMax);
+        W = SetSingleBrt(W, BrtAll, BrtMax);
+    }
+    void SetRGBWBrightness(int32_t BrtRGB, int32_t BrtW, const int32_t BrtMax) {
+        R = SetSingleBrt(R, BrtRGB, BrtMax);
+        G = SetSingleBrt(G, BrtRGB, BrtMax);
+        B = SetSingleBrt(B, BrtRGB, BrtMax);
+        W = SetSingleBrt(W, BrtW,   BrtMax);
     }
 
     void SetRGBBrightness(Color_t &AClr, const int32_t ABrt, const int32_t BrtMax) {
@@ -296,11 +303,11 @@ public:
     Color_t() : R(0), G(0), B(0), Brt(0) {}
     Color_t(uint8_t AR, uint8_t AG, uint8_t AB) : R(AR), G(AG), B(AB), Brt(0) {}
     Color_t(uint8_t AR, uint8_t AG, uint8_t AB, uint8_t ALum) : R(AR), G(AG), B(AB), Brt(ALum) {}
-//    Color_t(const Color_t &Fore, const Color_t &Back, uint32_t Brt) {
-//        R = ClrMix(Fore.R, Back.R, Brt);
-//        G = ClrMix(Fore.G, Back.G, Brt);
-//        B = ClrMix(Fore.B, Back.B, Brt);
-//    }
+    Color_t(const Color_t &Fore, const Color_t &Back, uint32_t Brt) {
+        R = ClrMix(Fore.R, Back.R, Brt);
+        G = ClrMix(Fore.G, Back.G, Brt);
+        B = ClrMix(Fore.B, Back.B, Brt);
+    }
 } __attribute__((packed));
 
 
@@ -418,28 +425,28 @@ struct ColorHSV_t {
     }
 
     // Weight = 0: result is Back; Weight = 255: result is Fore; otherwise result is mix
-//    void MixwWeight(const ColorHSV_t &Fore, const ColorHSV_t &Back, uint32_t Weight) {
-//        uint8_t R, G, B;
-//        uint8_t ForeR, ForeG, ForeB;
-//        uint8_t BackR, BackG, BackB;
-//        Fore.ToRGB(&ForeR, &ForeG, &ForeB);
-//        Back.ToRGB(&BackR, &BackG, &BackB);
-//        R = ClrMix(ForeR, BackR, Weight);
-//        G = ClrMix(ForeG, BackG, Weight);
-//        B = ClrMix(ForeB, BackB, Weight);
-//        FromRGB(R, G, B);
-//    }
+    void MixwWeight(const ColorHSV_t &Fore, const ColorHSV_t &Back, uint32_t Weight) {
+        uint8_t R, G, B;
+        uint8_t ForeR, ForeG, ForeB;
+        uint8_t BackR, BackG, BackB;
+        Fore.ToRGB(&ForeR, &ForeG, &ForeB);
+        Back.ToRGB(&BackR, &BackG, &BackB);
+        R = ClrMix(ForeR, BackR, Weight);
+        G = ClrMix(ForeG, BackG, Weight);
+        B = ClrMix(ForeB, BackB, Weight);
+        FromRGB(R, G, B);
+    }
     // Weight = 0: not changed; Weight = 255: result is Fore; otherwise result is mix
-//    void MixwWeight(const ColorHSV_t &Fore, uint32_t Weight) {
-//        uint8_t R, G, B;
-//        uint8_t ForeR, ForeG, ForeB;
-//        ToRGB(&R, &G, &B);
-//        Fore.ToRGB(&ForeR, &ForeG, &ForeB);
-//        R = ClrMix(ForeR, R, Weight);
-//        G = ClrMix(ForeG, G, Weight);
-//        B = ClrMix(ForeB, B, Weight);
-//        FromRGB(R, G, B);
-//    }
+    void MixwWeight(const ColorHSV_t &Fore, uint32_t Weight) {
+        uint8_t R, G, B;
+        uint8_t ForeR, ForeG, ForeB;
+        ToRGB(&R, &G, &B);
+        Fore.ToRGB(&ForeR, &ForeG, &ForeB);
+        R = ClrMix(ForeR, R, Weight);
+        G = ClrMix(ForeG, G, Weight);
+        B = ClrMix(ForeB, B, Weight);
+        FromRGB(R, G, B);
+    }
 
     uint32_t DelayToNextAdj(const ColorHSV_t &Target, uint32_t SmoothValue) {
         uint32_t Delay, Delay2;
@@ -558,3 +565,5 @@ struct ColorHSV_t {
 #define clRGBWCyan      ((Color_t){0, 255, 255,   0})
 #define clRGBWWhite     ((Color_t){0,   0,   0, 255})
 #endif
+
+#endif // COLOR_H_
