@@ -27,7 +27,7 @@
 
 // Ch timer
 #define STM32_ST_IRQ_PRIORITY   2
-#define STM32_ST_USE_TIMER      2 // 32 bit
+#define STM32_ST_USE_TIMER      14//2 // 32 bit
 #define SYS_TIM_CLK             (Clk.APBFreqHz)
 
 #define SIMPLESENSORS_ENABLED   TRUE
@@ -72,7 +72,7 @@
 // LEDs
 #define CHG_LED         GPIOF, 0, omOpenDrain
 #define READY_LED		GPIOF, 1, omPushPull
-#define LUMOS_PIN       { GPIOB, 6, TIM16, 1, invInverted, omPushPull, 255 }
+#define LUMOS_PIN       { GPIOA, 15, TIM2, 1, invNotInverted, omPushPull, 255 } // { GPIOB, 8, TIM16, 1, invInverted, omPushPull, 255 }
 
 // WS2812 Neopixel LEDs
 #define NPX_LED_CNT     50

@@ -182,7 +182,7 @@ int main(void) {
     CrystalBacklight.SetProcessTime(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def);
 
 
-#if USB_REQUIRED
+    #if USB_REQUIRED
     UsbCDC.Init();
 #endif
 
@@ -216,7 +216,7 @@ void ITask() {
                 Lumos.StartOrRestart(lsqBrightOff);
                 break;
             case evtIdCrystalDone: {
-                Printf("CrystalDone\r");
+//                Printf("CrystalDone\r");
                 switch(State) {
                     case asLEDwork:
                     case asLEDbright:
@@ -381,8 +381,8 @@ void ShutDown() {
     chSysLock();
     BackupSpc::EnableAccess();
     BackupSpc::WriteRegister(LEDsProf_BKP, LED_Processor.GetProfile());
-    Sleep::EnableWakeup1Pin(); // ACC & TouchSens1
-//    Sleep::EnableWakeup2Pin(); // USB
+//    Sleep::EnableWakeup1Pin(); // USB
+    Sleep::EnableWakeup2Pin(); // ACC & TouchSens1
     Sleep::EnterStandby();
     chSysUnlock();
 }
@@ -449,6 +449,67 @@ void OnCmd(Shell_t *PShell) {
     if(PCmd->NameIs("Ping")) PShell->Ok();
     else if(PCmd->NameIs("Version")) PShell->Print("Version: %S %S\r\n", APP_NAME, XSTRINGIFY(BUILD_TIME));
     else if(PCmd->NameIs("mem")) PrintMemoryInfo();
+
+    else if(PCmd->NameIs("ScanI2C")) {
+//        i2c1.ScanBus(PShell);
+        PShell->Ok();
+    }
+
+
+    else if(PCmd->NameIs("SetLumos")) {
+        uint32_t ALumos = 0;
+        if (PCmd->GetNext<uint32_t>(&ALumos) == retvOk) {
+//            LumosPwm.SetTopValue(ALumos);
+            Lumos.Set(ALumos);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
+    }
+
+    else if(PCmd->NameIs("SetAllColor")) {
+        Color_t Clr;
+        uint16_t ProcessTime = 0;
+        uint8_t Result = retvOk;
+        Result |= PCmd->GetClrRGB(&Clr);
+        PCmd->GetNext<uint16_t>(&ProcessTime);
+        if (Result == retvOk) {
+            LED_Processor.SetAllColor(Clr, ProcessTime);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
+    }
+    else if(PCmd->NameIs("SetColorByNumber")) {
+        Color_t Clr;
+        uint16_t ProcessTime = 0;
+        uint8_t Number = 0;
+        uint8_t Result = retvOk;
+        Result |= PCmd->GetNext<uint8_t>(&Number);
+        Result |= PCmd->GetClrRGB(&Clr);
+        PCmd->GetNext<uint16_t>(&ProcessTime);
+        if (Result == retvOk) {
+            LED_Processor.SetClusterByNumber(Number-1, Clr, ProcessTime);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
+    }
+    else if(PCmd->NameIs("SetCrystalColor")) {
+        Color_t Clr_min, Clr_max;
+        uint8_t Result = retvOk;
+        Result |= PCmd->GetClrRGB(&Clr_min);
+        Result |= PCmd->GetClrRGB(&Clr_max);
+        if (Result == retvOk) {
+            CrystalBacklight.SetColorForAll(clBlack);
+            CrystalBacklight.SetColorInterval(Clr_min, Clr_max);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
+    }
+    else if(PCmd->NameIs("SetCrystalProcessTime")) {
+        uint8_t Result = retvOk;
+        uint16_t ProcessTime_min, ProcessTime_max;
+        Result |= PCmd->GetNext<uint16_t>(&ProcessTime_min);
+        Result |= PCmd->GetNext<uint16_t>(&ProcessTime_max);
+        if (Result == retvOk) {
+            CrystalBacklight.SetProcessTime(ProcessTime_min, ProcessTime_max);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
+    }
 
 #if 0 // ==== FW Update ====
     else if(PCmd->NameIs("UpdateFwRestart")) {
