@@ -75,7 +75,7 @@
 #define LUMOS_PIN       { GPIOB, 6, TIM16, 1, invInverted, omPushPull, 255 }
 
 // WS2812 Neopixel LEDs
-#define NPX_LED_CNT     100
+#define NPX_LED_CNT     50
 #define NPX_SPI         SPI2
 #define NPX_DATA_PIN    GPIOB, 15, AF0
 

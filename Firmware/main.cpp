@@ -31,18 +31,18 @@ static const UartParams_t CmdUartParams(115200, CMD_UART_PARAMS);
 // Control
 CmdUart_t Uart{CmdUartParams};
 
-PinInput_t WKUP { COMMON_WKUP_PIN };
-PinInput_t Touch1_Pin { TOUCH1_PIN };
-PinOutput_t PowerPin { PERIPHY_EN_PIN };
-LedSmooth_t Lumos{LUMOS_PIN, 500};
+PinInput_t WKUP {COMMON_WKUP_PIN};
+PinInput_t Touch1_Pin {TOUCH1_PIN};
+PinOutput_t PowerPin {PERIPHY_EN_PIN};
+LedSmooth_t Lumos {LUMOS_PIN, 500};
 
 //LedBlinker_t InfoLed{INFO_LED};
 TmrKL_t TmrOneS {TIME_MS2I(1000), evtIdEverySecond, tktPeriodic};
 TmrKL_t TmrON {TIME_MS2I(ON_delay_MS), evtIdOnTimeOut, tktOneShot};
 TmrKL_t TmrOFF {TIME_MS2I(OFF_delay_MS), evtIdOffTimeOut, tktOneShot};
 TmrKL_t TmrGanariteCrystalClr   {evtIdCrystalDone, tktOneShot};
-TmrKL_t TmrGanariteHeadClr      {evtIdHeadDone, tktOneShot};
-TmrKL_t TmrGanariteStaffClr     {evtIdStaffDone, tktOneShot};
+//TmrKL_t TmrGanariteHeadClr      {evtIdHeadDone, tktOneShot};
+//TmrKL_t TmrGanariteStaffClr     {evtIdStaffDone, tktOneShot};
 
 //Lis3d_t Acc;
 //Lis3m_t Magnet;
@@ -159,10 +159,12 @@ int main(void) {
     chThdSleepMilliseconds(100);    // Let power to stabilize
 
     // LEDs
+    Lumos.Init();
     LED_Processor.Init();
     if(Sleep::WasInStandby()) {
         Printf("WakeUp\r");
         Sleep::DisableWakeup1Pin();
+        Sleep::DisableWakeup2Pin();
         Sleep::ClearStandbyFlag();
         LED_Processor.SetProfile((LEDsProfile_t)BackupSpc::ReadRegister(LEDsProf_BKP));
         BackupSpc::DisableAccess();
@@ -171,10 +173,14 @@ int main(void) {
         Printf("PowerON\r");
         LED_Processor.SetProfile(DEF_LEDsProf);
     }
+    LED_Processor.SetLedsQuantity(Crystal_LedCnt); // Staff_LedCnt+Head_LedCnt+Crystal_LedCnt
+//    Printf("Total LED CNT %u\r", Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
+
 //    LoadLedSettings();
-    LED_Processor.SetLedsQuantity(Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
-    Printf("Total LED CNT %u\r", Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
-    Lumos.Init();
+    CrystalBacklight.SetLEDsNumbers(0, Crystal_LedCnt);
+    CrystalBacklight.SetColorInterval(Crystal_ColorMin_def, Crystal_ColorMax_def);
+    CrystalBacklight.SetProcessTime(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def);
+
 
 #if USB_REQUIRED
     UsbCDC.Init();
@@ -196,9 +202,8 @@ void ITask() {
 
 			case evtIdEverySecond: {
 				Iwdg::Reload();
-
-				uint8_t Percent = mV2PercentLiIon(VBat);
-				Printf("VBat: %umV; Percent: %u\r", VBat, Percent);
+//				uint8_t Percent = mV2PercentLiIon(VBat);
+//				Printf("VBat: %umV; Percent: %u\r", VBat, Percent);
 			} break;
 
             case evtIdOnTimeOut:
@@ -211,14 +216,16 @@ void ITask() {
                 Lumos.StartOrRestart(lsqBrightOff);
                 break;
             case evtIdCrystalDone: {
+                Printf("CrystalDone\r");
                 switch(State) {
                     case asLEDwork:
                     case asLEDbright:
-                        uint16_t ProcessTime_min, ProcessTime_max;
 //                        CrystalBacklight.GenerateMinimumColor();
                         CrystalBacklight.GanariteDistributedColor();
                         CrystalBacklight.GanariteDistributedColor();
+                        CrystalBacklight.GanariteDistributedColor();
                         CrystalBacklight.GenerateProcessTimes();
+                        uint16_t ProcessTime_min, ProcessTime_max;
                         CrystalBacklight.GetProcessTime(&ProcessTime_min, &ProcessTime_max);
                         TmrGanariteCrystalClr.StartOrRestart(TIME_MS2I((ProcessTime_min+ProcessTime_max)/2));
                         break;
@@ -231,13 +238,13 @@ void ITask() {
                     Printf("LedsEnd\r");
                 break;
             case evtIdAllLedsDone: {
-//              Printf("LedsDone\r");
+                Printf("LedsDone\r");
                 switch(State) {
                     case asFlash:
 //                      LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
                         TmrGanariteCrystalClr.StartOrRestart(TIME_MS2I(Random::Generate(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def)));
-                        TmrGanariteHeadClr.StartOrRestart(TIME_MS2I(Random::Generate(Head_ProcTimeMin_def, Head_ProcTimeMax_def)));
-                        TmrGanariteStaffClr.StartOrRestart(TIME_MS2I(Random::Generate(Staff_ProcTimeMin_def, Staff_ProcTimeMax_def)));
+//                        TmrGanariteHeadClr.StartOrRestart(TIME_MS2I(Random::Generate(Head_ProcTimeMin_def, Head_ProcTimeMax_def)));
+//                        TmrGanariteStaffClr.StartOrRestart(TIME_MS2I(Random::Generate(Staff_ProcTimeMin_def, Staff_ProcTimeMax_def)));
                         State = asLEDwork;
                         break;
 
@@ -334,13 +341,11 @@ void BtnHandler(BtnEvt_t Evt) {
 //                HeadBacklight.SetColorForAll(clWhite);
                 State = asLEDbright;
             }
-//#if defined Torch_Color
-//            if (Evt == beDoubleClick) {
-//              LED_Processor.SetAllWhite(MINintensity, SwitchProcessTime, SwitchPause);
-//              LED_Processor.ProfToggle();
-//                State = asLEDwork;
-//            }
-//#endif
+            if (Evt == beDoubleClick) {
+              LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+              LED_Processor.ProfToggle();
+                State = asLEDwork;
+            }
             break;
 
         case asLEDbright:
@@ -351,13 +356,11 @@ void BtnHandler(BtnEvt_t Evt) {
 //                HeadBacklight.SetColorForAll(clBlack);
                 State = asLEDwork;
             }
-//#if defined Torch_Color
-//            if (Evt == beDoubleClick) {
-//              LED_Processor.SetAllWhite(MINintensity, SwitchProcessTime, SwitchPause);
-//              LED_Processor.ProfToggle();
-//                State = asLEDwork;
-//            }
-//#endif
+            if (Evt == beDoubleClick) {
+              LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+              LED_Processor.ProfToggle();
+                State = asLEDwork;
+            }
             break;
 
         default: break;
@@ -365,9 +368,9 @@ void BtnHandler(BtnEvt_t Evt) {
 }
 
 void WakeUp() {
-//  LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
-    LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
-//    LED_Processor.Start();
+   LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
+//    LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
+    LED_Processor.Start();
     Lumos.StartOrRestart(lsqStartFlash);
     Printf("Start\r");
     State = asFlash;
@@ -376,10 +379,10 @@ void ShutDown() {
     Printf("Sleep\r");
     chThdSleepMilliseconds(500);
     chSysLock();
-//    BackupSpc::EnableAccess();
-//    BackupSpc::WriteRegister(LEDsProf_BKP, LED_Processor.GetProfile());
+    BackupSpc::EnableAccess();
+    BackupSpc::WriteRegister(LEDsProf_BKP, LED_Processor.GetProfile());
     Sleep::EnableWakeup1Pin(); // ACC & TouchSens1
-    Sleep::EnableWakeup2Pin(); // USB
+//    Sleep::EnableWakeup2Pin(); // USB
     Sleep::EnterStandby();
     chSysUnlock();
 }

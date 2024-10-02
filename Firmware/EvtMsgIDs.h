@@ -34,8 +34,8 @@ enum EvtMsgId_t {
     evtIdLedsEnd,
     evtIdAllLedsDone,
     evtIdCrystalDone,
-    evtIdHeadDone,
-    evtIdStaffDone,
+//    evtIdHeadDone,
+//    evtIdStaffDone,
 
     evtIdACC_DREADY,
 
