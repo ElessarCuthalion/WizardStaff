@@ -11,6 +11,7 @@
 #include "kl_lib.h"
 #include "kl_buf.h"
 
+#include "PinSnsSettings.h"
 #include "SimpleSensors.h"
 
 #ifndef BUTTONS_ENABLED
@@ -27,7 +28,9 @@
  */
 
 // ================================= Settings ==================================
-//#define BUTTONS_CNT                 3
+#ifndef BUTTONS_CNT
+#define BUTTONS_CNT                 1
+#endif
 // Select required events etc.
 #define BTN_SHORTPRESS              TRUE    // beShortPress evt
 #define BTN_RELEASE                 TRUE

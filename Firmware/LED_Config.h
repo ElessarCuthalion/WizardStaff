@@ -31,26 +31,6 @@
 #define Staff_ProcTimeMin_def 500
 #define Staff_ProcTimeMax_def 2000
 
-// Время, отведённое на изменение яркости
-
-
-
-
-#if defined Torch_Color
-// Оттенок свечения (Цветной)
-#define Color_max_def   ((Color8_t){255,  255,  255})
-#define Color_min_def   ((Color8_t){5,  5,  5})
-// Яркость (Цветной вар.2 и Прогулочный)
-#define MINintensity    2
-#define MAXintensity    255
-#define Bright_Val      255
-#elif defined Torch_White
-#define MINintensity    2
-#define MAXintensity    255
-#define Bright_Val      170 // 180 мах
-#endif
-
-
 
 // ====== Параметры для начальной яркости ======
 #define ProcessTime_min_def 500

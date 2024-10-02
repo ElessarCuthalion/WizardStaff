@@ -7,7 +7,7 @@
 
 #pragma once
 
-//#include "LED_Config.h"
+#include "LED_Config.h"
 #include "MsgQ.h"
 #include "ws2812b.h"
 #include "board.h"

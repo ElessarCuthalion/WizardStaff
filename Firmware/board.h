@@ -55,7 +55,7 @@
 #define USB_WKUP_PIN    GPIOA, 0, pudPullDown
 
 // Peripheral control
-#define PWR3V3_EN_PIN   GPIOC, 12, omOpenDrain
+#define PERIPHY_EN_PIN  GPIOB, 12, omOpenDrain
 #define FAST_CHG_EN_PIN GPIOB, 13, omPushPull
 
 // Vibro
@@ -68,8 +68,6 @@
 #define TOUCH1_PIN      GPIOC, 14, pudPullDown
 #define TOUCH2_PIN      GPIOA, 15, pudPullDown
 #define TOUCH_RST_PIN   GPIOC, 15, omPushPull
-// Button
-#define BUTTONS_CNT     1
 
 // LEDs
 #define CHG_LED         GPIOF, 0, omOpenDrain
@@ -126,7 +124,7 @@
 #endif // GPIO
 
 #if 1 // ========================== Timer ======================================
-#define ADC_TIM         TIM6
+#define ADC_TIM         TIM1
 #endif // Timer
 
 #if 1 // ========================== I2C ========================================
@@ -141,27 +139,10 @@
 #endif
 
 #if ADC_REQUIRED // ======================= Inner ADC ==========================
-#define ADC_MEAS_PERIOD_MS  450
-// Clock divider: clock is generated from the APB2
-#define ADC_CLK_DIVIDER     adcDiv2
-
-// ADC channels
-#define ADC_BATT_CHNL       1
-#define ADC_BATT_PIN        GPIOA, 1    // Battery measurement
-#define ADC_PWR_CHNL        3
-#define ADC_PWR_PIN         GPIOA, 3    // Power measurement
-#define ADC_RAND_CHNL       9
-#define ADC_RAND_PIN        GPIOB, 1    // Antenna for Random generation
-
-#define ADC_CHANNEL_CNT     4   // Do not use countof(AdcChannels) as preprocessor does not know what is countof => cannot check
-#define ADC_SAMPLE_TIME     ast55d5Cycles
-#define ADC_SAMPLE_CNT      4   // How many times to measure every channel (selected in AdcSetup_t::Oversampling_t)
-
-#define ADC_MAX_SEQ_LEN     16  // 1...16; Const, see ref man
-#define ADC_SEQ_LEN         (ADC_SAMPLE_CNT * ADC_CHANNEL_CNT)
-#if (ADC_SEQ_LEN > ADC_MAX_SEQ_LEN) || (ADC_SEQ_LEN == 0)
-#error "Wrong ADC channel count and sample count"
-#endif
+// ADC channels (GPIO, Pin, Channel)
+#define ADC_BATT_PIN        GPIOA, 1, 1    // Battery measurement
+#define ADC_PWR_PIN         GPIOA, 3, 3    // Power measurement
+#define ADC_RAND_PIN        GPIOB, 1, 9    // Antenna for Random generation
 #endif
 
 #if 1 // ========================== USB ========================================
@@ -177,8 +158,8 @@
 #if 1 // ========================== DMA ========================================
 #define STM32_DMA_REQUIRED  TRUE
 // ==== UART ====
-#define UART_DMA_TX     STM32_DMA_STREAM_ID(1, 4)
-#define UART_DMA_RX     STM32_DMA_STREAM_ID(1, 5)
+#define UART_DMA_TX     STM32_DMA_STREAM_ID(1, 2)//4
+#define UART_DMA_RX     STM32_DMA_STREAM_ID(1, 3)//5
 #define UART_DMA_CHNL   0   // Dummy
 #define UART_DMA_TX_MODE(Chnl) (STM32_DMA_CR_CHSEL(Chnl) | DMA_PRIORITY_LOW | STM32_DMA_CR_MSIZE_BYTE | STM32_DMA_CR_PSIZE_BYTE | STM32_DMA_CR_MINC | STM32_DMA_CR_DIR_M2P | STM32_DMA_CR_TCIE)
 #define UART_DMA_RX_MODE(Chnl) (STM32_DMA_CR_CHSEL(Chnl) | DMA_PRIORITY_MEDIUM | STM32_DMA_CR_MSIZE_BYTE | STM32_DMA_CR_PSIZE_BYTE | STM32_DMA_CR_MINC | STM32_DMA_CR_DIR_P2M | STM32_DMA_CR_CIRC)
