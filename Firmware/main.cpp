@@ -297,7 +297,6 @@ void ITask() {
             case evtIdUsbDisconnect:
                 Printf("USB disconnect\r");
                 State = asOff;
-//                DC5VEN_Pin.SetHi();  // DC/DC 5V mode enadled
                 UsbCDC.Disconnect();
                 Clk.DisableCRS();
                 ShutDown();
@@ -381,7 +380,7 @@ void ShutDown() {
     chSysLock();
     BackupSpc::EnableAccess();
     BackupSpc::WriteRegister(LEDsProf_BKP, LED_Processor.GetProfile());
-//    Sleep::EnableWakeup1Pin(); // USB
+    Sleep::EnableWakeup1Pin(); // USB
     Sleep::EnableWakeup2Pin(); // ACC & TouchSens1
     Sleep::EnterStandby();
     chSysUnlock();
@@ -430,13 +429,13 @@ void OnMeasurementDone() {
 void ProcessUsbConnect(PinSnsState_t *PState, uint32_t Len) {
 #if USB_REQUIRED
     static bool UsbIsConnected = false;
-    if((*PState == pssRising or *PState == pssHi) and !UsbIsConnected) {
+    if((*PState == pssFalling or *PState == pssLo) and !UsbIsConnected) {
         UsbIsConnected = true;
-//        EvtQMain.SendNowOrExit(EvtMsg_t(evtIdUsbConnect));
+        EvtQMain.SendNowOrExit(EvtMsg_t(evtIdUsbConnect));
     }
-    else if((*PState == pssFalling or *PState == pssLo) and UsbIsConnected) {
+    else if((*PState == pssRising or *PState == pssHi) and UsbIsConnected) {
         UsbIsConnected = false;
-//        EvtQMain.SendNowOrExit(EvtMsg_t(evtIdUsbDisconnect));
+        EvtQMain.SendNowOrExit(EvtMsg_t(evtIdUsbDisconnect));
     }
 #endif
 }
