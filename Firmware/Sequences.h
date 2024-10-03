@@ -270,9 +270,17 @@ const BaseChunk_t lbsqBlink3[] = {
 
 const BaseChunk_t lbsqCharging[] = {
         {csSetup, 1},
-        {csWait, 720},
+        {csWait, 1000},
         {csSetup, 0},
-        {csWait, 270},
+        {csWait, 300},
+        {csGoto, 0}
+};
+
+const BaseChunk_t lbsqFastCharging[] = {
+        {csSetup, 1},
+        {csWait, 500},
+        {csSetup, 0},
+        {csWait, 150},
         {csGoto, 0}
 };
 
@@ -477,7 +485,7 @@ const BeepChunk_t bsqBeepPillBad[] = {
 #endif // ext
 #endif // beeper
 
-#if 0 // ============================== Vibro ==================================
+#if 1 // ============================== Vibro ==================================
 #define VIBRO_VOLUME        100
 
 #define VIBRO_SHORT_MS      99
@@ -486,6 +494,7 @@ const BaseChunk_t vsqBrr[] = {
         {csSetup, VIBRO_VOLUME},
         {csWait, VIBRO_SHORT_MS},
         {csSetup, 0},
+        {csWait, 500},
         {csEnd}
 };
 
@@ -497,6 +506,7 @@ const BaseChunk_t vsqBrrBrr[] = {
         {csSetup, VIBRO_VOLUME},
         {csWait, VIBRO_SHORT_MS},
         {csSetup, 0},
+        {csWait, 500},
         {csEnd}
 };
 

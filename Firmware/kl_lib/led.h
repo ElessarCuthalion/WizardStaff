@@ -89,7 +89,7 @@ public:
 };
 #endif
 
-#if 1 // ============= Single Led Smooth with brightness control================
+#if 0 // ============= Single Led Smooth with brightness control ===============
 // Set LED top value to (255*255)
 class LedSmoothWBrt_t : public LedSmooth_t {
 private:

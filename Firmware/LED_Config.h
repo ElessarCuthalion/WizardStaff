@@ -16,11 +16,16 @@
 #define Head_LedCnt     64 //16*4 = 64
 #define Staff_LedCnt    1
 
-#define Crystal_ColorMin_def   ((Color_t){15, 15, 15})
-#define Crystal_ColorMax_def   ((Color_t){255, 255, 255})
+#define Crystal_ColorMin_def    ((Color_t){15, 15, 15})
+#define Crystal_ColorMax_def    ((Color_t){255, 255, 255})
 #define Crystal_ProcTimeMin_def 300
 #define Crystal_ProcTimeMax_def 2000
 
+#define FastChargiringClr       ((Color_t){40, 0, 0})
+#define SlowChargiringClr       ((Color_t){20, 20, 0})
+#define FullChargiringClr       ((Color_t){40, 00, 0})
+
+#if 0
 #define Head_ColorMin_def   ((Color_t){80, 80, 150})
 #define Head_ColorMax_def   ((Color_t){200, 255, 255})
 #define Head_ProcTimeMin_def 300
@@ -30,7 +35,7 @@
 #define Staff_ColorMax_def   ((Color_t){50, 70, 80})
 #define Staff_ProcTimeMin_def 500
 #define Staff_ProcTimeMax_def 2000
-
+#endif
 
 // ====== Параметры для начальной яркости ======
 #define ProcessTime_min_def 500

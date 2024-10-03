@@ -70,9 +70,9 @@
 #define TOUCH_RST_PIN   GPIOC, 15, omPushPull
 
 // LEDs
-#define CHG_LED         GPIOF, 0, omOpenDrain
-#define READY_LED		GPIOF, 1, omPushPull
-#define LUMOS_PIN       { GPIOA, 15, TIM2, 1, invNotInverted, omPushPull, 255 } // { GPIOB, 8, TIM16, 1, invInverted, omPushPull, 255 }
+#define CHG_LED_PIN     GPIOF, 0, omOpenDrain
+#define READY_LED_PIN	GPIOF, 1, omPushPull
+#define LUMOS_PWM_PIN   { GPIOA, 15, TIM2, 1, invNotInverted, omPushPull, 255 } // { GPIOB, 8, TIM16, 1, invInverted, omPushPull, 255 }
 
 // WS2812 Neopixel LEDs
 #define NPX_LED_CNT     50

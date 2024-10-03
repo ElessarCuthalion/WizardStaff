@@ -65,11 +65,13 @@ static const mVPercent_t mVPercentTableLiIon[] = {
         {3900, 80,  10},
         {3850, 70,  5},
         {3800, 60,  5},
-        {3780, 50,  2},
+        {3780, 50,  5},
         {3740, 40,  4},
         {3700, 30,  4},
         {3670, 20,  3},
-        {3640, 10,  3}
+        {3640, 10,  3},
+        {3470, 5,   2},
+        {3300, 1,   1}
 };
 #define mVPercentTableLiIonSz    countof(mVPercentTableLiIon)
 

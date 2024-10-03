@@ -11,6 +11,7 @@
 #include "adcF072.h"
 #include "battery_consts.h"
 #include "led.h"
+#include "vibro.h"
 #include "FwUpdateF072.h"
 #include "ee_i2c.h"
 #include "usb_cdc.h"
@@ -33,34 +34,36 @@ CmdUart_t Uart{CmdUartParams};
 
 PinInput_t WKUP {COMMON_WKUP_PIN};
 PinInput_t Touch1_Pin {TOUCH1_PIN};
-PinOutput_t PowerPin {PERIPHY_EN_PIN};
-LedSmooth_t Lumos {LUMOS_PIN, 500};
+PinOutput_t PowerEnPin {PERIPHY_EN_PIN};
+PinOutput_t FastChgEnPin {FAST_CHG_EN_PIN};
 
-//LedBlinker_t InfoLed{INFO_LED};
 TmrKL_t TmrOneS {TIME_MS2I(1000), evtIdEverySecond, tktPeriodic};
 TmrKL_t TmrON {TIME_MS2I(ON_delay_MS), evtIdOnTimeOut, tktOneShot};
 TmrKL_t TmrOFF {TIME_MS2I(OFF_delay_MS), evtIdOffTimeOut, tktOneShot};
 TmrKL_t TmrGanariteCrystalClr   {evtIdCrystalDone, tktOneShot};
-//TmrKL_t TmrGanariteHeadClr      {evtIdHeadDone, tktOneShot};
-//TmrKL_t TmrGanariteStaffClr     {evtIdStaffDone, tktOneShot};
+
+LedSmooth_t Lumos {LUMOS_PWM_PIN, 500};
+LedBlinker_t ProcessLed{READY_LED_PIN};
+LED_Processor_t LED_Processor;
+Backlight_t CrystalBacklight;
+Vibro_t Vibro{VIBRO_PIN};
 
 //Lis3d_t Acc;
 //Lis3m_t Magnet;
 void IIrqHandler();
 const PinIrq_t LisIrq(ACC_INT_PIN, IIrqHandler);
 
-// LED's
-LED_Processor_t LED_Processor;
-Backlight_t CrystalBacklight;
-//Backlight_t HeadBacklight;
-//Backlight_t StaffBacklight;
-
 void OnCmd(Shell_t *PShell);
 void ITask();
-//static void BtnHandler(BtnsID_t Btn, BtnEvt_t Evt);
 static void BtnHandler(BtnEvt_t Evt);
+//static void BtnHandler(BtnsID_t Btn, BtnEvt_t Evt);
 void WakeUp();
 void ShutDown();
+void PowerMonitor();
+
+// Variables
+static bool FastCharging = false;
+static bool IsCharging = false;
 
 #if 1// State machine
 enum AppState_t {
@@ -113,13 +116,11 @@ const AdcSetup_t AdcSetup = {
 };
 #endif
 
+
 int main(void) {
 #if FROM_BOOT
     MoveVectorTable();
 #endif
-    // Start Watchdog. Will reset in main thread by periodic 1 sec events.
-//    Iwdg::InitAndStart(1500);
-//    Iwdg::DisableInDebug();
     // ==== Init Clock system ====
     Clk.EnablePrefetch();
     Clk.UpdateFreqValues();
@@ -149,8 +150,9 @@ int main(void) {
 #endif // ADC
 
     // Power pin
-    PowerPin.Init();
-    PowerPin.SetLo();    // Peripheral 3V3 power ON
+    FastChgEnPin.Init();
+    PowerEnPin.Init();
+    PowerEnPin.SetLo();    // Peripheral 3V3 power ON
 #ifndef Debug
     if (Touch1_Pin.IsHi())
         TmrON.StartOrRestart();
@@ -181,15 +183,14 @@ int main(void) {
     CrystalBacklight.SetColorInterval(Crystal_ColorMin_def, Crystal_ColorMax_def);
     CrystalBacklight.SetProcessTime(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def);
 
+    Vibro.Init();
 
-    #if USB_REQUIRED
+#if USB_REQUIRED
     UsbCDC.Init();
 #endif
-
 #ifdef Debug
     WakeUp();
 #endif
-
     ITask(); // Main cycle
 }
 
@@ -202,8 +203,6 @@ void ITask() {
 
 			case evtIdEverySecond: {
 				Iwdg::Reload();
-//				uint8_t Percent = mV2PercentLiIon(VBat);
-//				Printf("VBat: %umV; Percent: %u\r", VBat, Percent);
 			} break;
 
             case evtIdOnTimeOut:
@@ -243,8 +242,6 @@ void ITask() {
                     case asFlash:
 //                      LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
                         TmrGanariteCrystalClr.StartOrRestart(TIME_MS2I(Random::Generate(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def)));
-//                        TmrGanariteHeadClr.StartOrRestart(TIME_MS2I(Random::Generate(Head_ProcTimeMin_def, Head_ProcTimeMax_def)));
-//                        TmrGanariteStaffClr.StartOrRestart(TIME_MS2I(Random::Generate(Staff_ProcTimeMin_def, Staff_ProcTimeMax_def)));
                         State = asLEDwork;
                         break;
 
@@ -266,7 +263,6 @@ void ITask() {
                 break;
 
             case evtIdButtons:
-//                Printf("Btn %u %u\r", Msg.BtnEvtInfo.BtnID, Msg.BtnEvtInfo.Type);
 //              BtnHandler((BtnsID_t)Msg.BtnEvtInfo.BtnID, Msg.BtnEvtInfo.Type);
                 BtnHandler(Msg.BtnEvtInfo.Type);
                 break;
@@ -337,12 +333,11 @@ void BtnHandler(BtnEvt_t Evt) {
             if (Evt == beClick) {
 //              LED_Processor.SetAllWhite(Bright_Val, ProcessTime_max_def);
                 Lumos.StartOrRestart(lsqBrightOn);
-//                HeadBacklight.SetColorForAll(clWhite);
                 State = asLEDbright;
             }
             if (Evt == beDoubleClick) {
-              LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
-              LED_Processor.ProfToggle();
+                LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+                LED_Processor.ProfToggle();
                 State = asLEDwork;
             }
             break;
@@ -352,12 +347,11 @@ void BtnHandler(BtnEvt_t Evt) {
 //              LED_Processor.SetAllWhite(MINintensity, ProcessTime_max_def);
 //              CrystalBacklight.GanariteDistributedColor();
                 Lumos.StartOrRestart(lsqBrightOff);
-//                HeadBacklight.SetColorForAll(clBlack);
                 State = asLEDwork;
             }
             if (Evt == beDoubleClick) {
-              LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
-              LED_Processor.ProfToggle();
+                LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+                LED_Processor.ProfToggle();
                 State = asLEDwork;
             }
             break;
@@ -367,8 +361,7 @@ void BtnHandler(BtnEvt_t Evt) {
 }
 
 void WakeUp() {
-   LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
-//    LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
+    LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
     LED_Processor.Start();
     Lumos.StartOrRestart(lsqStartFlash);
     Printf("Start\r");
@@ -415,15 +408,54 @@ void OnMeasurementDone() {
     VRef = VRef / AdcSetup.Oversampling;
     VBatAdc = VBatAdc / AdcSetup.Oversampling;
     VPwrAdc = VPwrAdc / AdcSetup.Oversampling;
+    VRand = VRand&0b111111;
     VBat = 2 * Adc.Adc2mV(VBatAdc, VRef); // *2 due to res divider
     VPwr = 3 * Adc.Adc2mV(VPwrAdc, VRef); // *3 due to res divider
-//    Printf("%u %u %u %u; %u %u %u\r",
-//            FBuf[0], FBuf[1], FBuf[2], FBuf[3],
-//            VRef, VBatAdc, VBat);
 //    Printf("VRef=%u VBat=%u|%u VPwr=%u|%u VRand=%u\r",
 //            VRef, VBatAdc, VBat, VPwrAdc, VPwr, VRand);
+    PowerMonitor();
 }
 #endif // ADC
+
+void PowerMonitor() {
+    static bool RandIsInit = false;
+    if (!RandIsInit) {
+        Random::Seed(VRand);
+        RandIsInit = true;
+        Printf("Rand<-%u\r", VRand);
+    }
+
+    // Fast Charging indication
+    if (IsCharging) {
+        if (VPwr > 8000 and !FastCharging) {
+            FastChgEnPin.SetHi();
+            ProcessLed.StartOrContinue(lbsqFastCharging);
+            CrystalBacklight.SetColorForAll(FastChargiringClr);
+            FastCharging = true;
+        } else if (VPwr < 6000 and FastCharging) {
+            FastChgEnPin.SetLo();
+            ProcessLed.StartOrContinue(lbsqCharging);
+            CrystalBacklight.SetColorForAll(SlowChargiringClr);
+            FastCharging = false;
+        }
+    }
+    // Battery level indication
+    uint8_t BattPercent = mV2PercentLiIon(VBat);
+    if (State == asUSB) {
+        if (BattPercent < 100 and !IsCharging)
+            IsCharging = true;
+        else if (BattPercent == 100 and IsCharging) {
+            ProcessLed.Stop();
+            CrystalBacklight.SetColorForAll(FullChargiringClr);
+            IsCharging = false;
+        }
+    } else { // is Working
+        if (BattPercent < 1)
+            Vibro.StartOrContinue(vsqBrrBrr);
+        else if (BattPercent < 10)
+                Vibro.StartOrContinue(vsqBrr);
+    }
+}
 
 // 5V Sens
 void ProcessUsbConnect(PinSnsState_t *PState, uint32_t Len) {
@@ -458,7 +490,6 @@ void OnCmd(Shell_t *PShell) {
     else if(PCmd->NameIs("SetLumos")) {
         uint32_t ALumos = 0;
         if (PCmd->GetNext<uint32_t>(&ALumos) == retvOk) {
-//            LumosPwm.SetTopValue(ALumos);
             Lumos.Set(ALumos);
             PShell->Ok();
         } else PShell->Print("BadParam\r");
@@ -550,8 +581,6 @@ void OnCmd(Shell_t *PShell) {
         }
     }
 #endif
-
-    else
-        Printf("CmdUnknown '%S'\r", PCmd->Name);
+    else Printf("CmdUnknown '%S'\r", PCmd->Name);
 }
 #endif
