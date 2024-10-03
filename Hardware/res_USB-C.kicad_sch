@@ -1427,7 +1427,7 @@
     )
     (pin "~" (uuid 5839a523-819d-45ba-bbb1-a3d0eee08830))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1455,7 +1455,7 @@
     )
     (pin "~" (uuid ec12f873-77da-4403-8903-c42c2632c493))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1490,7 +1490,7 @@
     (pin "1" (uuid 14eb10c5-458a-4783-8a49-7c599ffeeddc))
     (pin "2" (uuid 2dddfdcb-fd51-4a23-837c-6064ac8e80f0))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "R?") (unit 1)
         )
@@ -1518,7 +1518,7 @@
     )
     (pin "~" (uuid c6ba8037-3f25-4461-b972-77ebbf686a8f))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1546,7 +1546,7 @@
     )
     (pin "~" (uuid 2fbe90fa-2072-4833-b301-866f6aa0fb72))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1584,7 +1584,7 @@
     (pin "1" (uuid 4082f7e2-f87e-49a5-ab8d-5169a667bbcc))
     (pin "2" (uuid e65fc2b6-5e5d-4293-af09-8268be9ff7a3))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "C?") (unit 1)
         )
@@ -1633,7 +1633,7 @@
     (pin "B8" (uuid 471e5e83-eb92-4d27-9e46-7e0c47ce96e1))
     (pin "SHLD" (uuid 4e5a086f-0d64-4974-a123-613aef2fd316))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "XS?") (unit 1)
         )
@@ -1668,7 +1668,7 @@
     (pin "1" (uuid 5d65d93c-9b0e-4a0d-a067-9941b928b179))
     (pin "2" (uuid cf086d00-6788-49c6-ac73-a516612be90a))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "R?") (unit 1)
         )
@@ -1696,7 +1696,7 @@
     )
     (pin "~" (uuid bad0668a-26c0-464c-985e-f5f876363551))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1724,7 +1724,7 @@
     )
     (pin "~" (uuid 1a798917-7fce-43bf-8920-277122ee505a))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "#?") (unit 1)
         )
@@ -1776,7 +1776,7 @@
           (reference "R?") (unit 1)
         )
       )
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "R?") (unit 1)
         )
@@ -1821,7 +1821,7 @@
           (reference "L?") (unit 1)
         )
       )
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "L?") (unit 1)
         )
@@ -1849,7 +1849,7 @@
     )
     (pin "~" (uuid 4f1d41d8-4372-45c2-ab05-7a8331b4b5a5))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "#?") (unit 1)
         )
@@ -1901,7 +1901,7 @@
           (reference "R?") (unit 1)
         )
       )
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "R?") (unit 1)
         )
@@ -1944,7 +1944,7 @@
           (reference "C?") (unit 1)
         )
       )
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "C?") (unit 1)
         )
@@ -1972,7 +1972,7 @@
     )
     (pin "~" (uuid 82c9a87c-0623-4b25-85b7-f7f4a33f91ea))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -2000,7 +2000,7 @@
     )
     (pin "~" (uuid 40dac06b-5501-403f-85f4-4eb5b1e45bad))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -2033,7 +2033,7 @@
           (reference "#U?") (unit 1)
         )
       )
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "#U?") (unit 1)
         )
@@ -2066,7 +2066,7 @@
           (reference "#U?") (unit 1)
         )
       )
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "#U?") (unit 1)
         )
@@ -2104,7 +2104,7 @@
     (pin "1" (uuid 8e18f536-fe4b-427f-837e-42b4f0d36c63))
     (pin "2" (uuid 4f72ce01-1757-48bd-ae47-adf24410daf3))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "C?") (unit 1)
         )
@@ -2142,7 +2142,7 @@
     (pin "1" (uuid c4916197-6dc9-42cb-b226-0cd73207f2ac))
     (pin "2" (uuid f4fa9757-c033-4d09-9221-e995cf27fe76))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "C?") (unit 1)
         )
@@ -2170,7 +2170,7 @@
     )
     (pin "~" (uuid 4078321e-eed5-49a8-ad5e-79a0d48cdc09))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -2214,7 +2214,7 @@
     (pin "9" (uuid 1eaea156-7e66-4d2e-bcf1-6897e5307479))
     (pin "PAD" (uuid 744fce36-1247-4622-a593-912d217a4dd5))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "DD?") (unit 1)
         )
@@ -2242,7 +2242,7 @@
     )
     (pin "~" (uuid 200b47bc-cf76-45fa-8226-eddc3587f336))
     (instances
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -2284,7 +2284,7 @@
           (reference "VD?") (unit 1)
         )
       )
-      (project "WizardStaff"
+      (project "Torch"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "VD?") (unit 1)
         )
