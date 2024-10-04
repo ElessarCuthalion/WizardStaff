@@ -12,8 +12,8 @@
 #define APP_NAME            "Staff v.1"
 
 // Default Settings
-#define ON_delay_MS     2200
-#define OFF_delay_MS    2500
+#define ON_delay_MS     3000
+#define OFF_delay_MS    4000
 #define GestureTime_MS  700
 
 // Backup Registers
@@ -67,7 +67,7 @@
 // AT42QT1011
 #define TOUCH1_PIN      GPIOC, 14, pudPullDown
 #define TOUCH2_PIN      GPIOA, 15, pudPullDown
-#define TOUCH_RST_PIN   GPIOC, 15, omPushPull
+#define TOUCH1_RST_PIN  GPIOC, 15, omPushPull
 
 // LEDs
 #define CHG_LED_PIN     GPIOF, 0, omOpenDrain

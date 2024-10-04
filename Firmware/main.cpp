@@ -36,6 +36,7 @@ PinInput_t WKUP {COMMON_WKUP_PIN};
 PinInput_t Touch1_Pin {TOUCH1_PIN};
 PinOutput_t PowerEnPin {PERIPHY_EN_PIN};
 PinOutput_t FastChgEnPin {FAST_CHG_EN_PIN};
+PinOutput_t Touch1RstPin {TOUCH1_RST_PIN};
 
 TmrKL_t TmrOneS {TIME_MS2I(1000), evtIdEverySecond, tktPeriodic};
 TmrKL_t TmrON {TIME_MS2I(ON_delay_MS), evtIdOnTimeOut, tktOneShot};
@@ -60,6 +61,11 @@ static void BtnHandler(BtnEvt_t Evt);
 void WakeUp();
 void ShutDown();
 void PowerMonitor();
+void Touch1Rst() {
+    Touch1RstPin.SetHi();
+    chThdSleepMilliseconds(100);
+    Touch1RstPin.SetLo();
+}
 
 // Variables
 static bool FastCharging = false;
@@ -151,6 +157,7 @@ int main(void) {
 
     // Power pin
     FastChgEnPin.Init();
+    Touch1RstPin.Init();
     PowerEnPin.Init();
     PowerEnPin.SetLo();    // Peripheral 3V3 power ON
 #ifndef Debug
@@ -234,10 +241,10 @@ void ITask() {
                 break;
 
             case evtIdLedsEnd:
-                    Printf("LedsEnd\r");
+                Printf("LedsEnd\r");
                 break;
             case evtIdAllLedsDone: {
-                Printf("LedsDone\r");
+//                Printf("LedsDone\r");
                 switch(State) {
                     case asFlash:
 //                      LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
@@ -369,6 +376,8 @@ void WakeUp() {
 }
 void ShutDown() {
     Printf("Sleep\r");
+//    if (Touch1_Pin.IsHi())
+//        Touch1Rst();
     chThdSleepMilliseconds(500);
     chSysLock();
     BackupSpc::EnableAccess();
@@ -450,22 +459,23 @@ void PowerMonitor() {
             IsCharging = false;
         }
     } else { // is Working
-        if (BattPercent < 1)
+        if (BattPercent < 5)
             Vibro.StartOrContinue(vsqBrrBrr);
-        else if (BattPercent < 10)
+        else if (BattPercent <= 20)
                 Vibro.StartOrContinue(vsqBrr);
     }
+//    Printf("VBat=%u\r", BattPercent);
 }
 
 // 5V Sens
 void ProcessUsbConnect(PinSnsState_t *PState, uint32_t Len) {
 #if USB_REQUIRED
     static bool UsbIsConnected = false;
-    if((*PState == pssFalling or *PState == pssLo) and !UsbIsConnected) {
+    if((*PState == pssRising or *PState == pssHi) and !UsbIsConnected) {
         UsbIsConnected = true;
         EvtQMain.SendNowOrExit(EvtMsg_t(evtIdUsbConnect));
     }
-    else if((*PState == pssRising or *PState == pssHi) and UsbIsConnected) {
+    else if((*PState == pssFalling or *PState == pssLo) and UsbIsConnected) {
         UsbIsConnected = false;
         EvtQMain.SendNowOrExit(EvtMsg_t(evtIdUsbDisconnect));
     }
@@ -486,6 +496,10 @@ void OnCmd(Shell_t *PShell) {
         PShell->Ok();
     }
 
+    else if(PCmd->NameIs("Touch1Rst")) {
+        Touch1Rst();
+        PShell->Ok();
+    }
 
     else if(PCmd->NameIs("SetLumos")) {
         uint32_t ALumos = 0;
@@ -494,7 +508,7 @@ void OnCmd(Shell_t *PShell) {
             PShell->Ok();
         } else PShell->Print("BadParam\r");
     }
-
+#if 0
     else if(PCmd->NameIs("SetAllColor")) {
         Color_t Clr;
         uint16_t ProcessTime = 0;
@@ -519,6 +533,7 @@ void OnCmd(Shell_t *PShell) {
             PShell->Ok();
         } else PShell->Print("BadParam\r");
     }
+#endif
     else if(PCmd->NameIs("SetCrystalColor")) {
         Color_t Clr_min, Clr_max;
         uint8_t Result = retvOk;
