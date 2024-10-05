@@ -114,7 +114,7 @@ void LED_Processor_t::SetAllWhite(uint8_t ALuminance, uint16_t AProcessTime, uin
 
 // ================================ Inner use ==================================
 
-void LED_Processor_t::Init() {
+void LED_Processor_t::Init(uint8_t AEnabled_LEDs) {
     // ==== LEDs ====
     NpxLEDs.Init();
     NpxLEDs.SetCurrentColors();
@@ -123,6 +123,8 @@ void LED_Processor_t::Init() {
         Cluster[i].G.PCurrent_LUM = &NpxLEDs.ClrBuf[i].G;
         Cluster[i].B.PCurrent_LUM = &NpxLEDs.ClrBuf[i].B;
     }
+    Enabled_LEDs = AEnabled_LEDs;
+    Printf("Total Led Cnt %u\r", AEnabled_LEDs);
     // ==== GPIO init ====
     // ==== Events ====
     EvtQBacklight.Init();

@@ -21,7 +21,7 @@
 //#include "radio_lvl1.h"
 #include "LED_Processor.h"
 
-#define Debug
+//#define Debug
 
 
 #if 1 // ======================== Variables and defines ========================
@@ -34,6 +34,7 @@ CmdUart_t Uart{CmdUartParams};
 
 PinInput_t WKUP {COMMON_WKUP_PIN};
 PinInput_t Touch1_Pin {TOUCH1_PIN};
+PinInput_t UsbConn_Pin {USB_CONN_PIN};
 PinOutput_t PowerEnPin {PERIPHY_EN_PIN};
 PinOutput_t FastChgEnPin {FAST_CHG_EN_PIN};
 PinOutput_t Touch1RstPin {TOUCH1_RST_PIN};
@@ -58,7 +59,6 @@ void OnCmd(Shell_t *PShell);
 void ITask();
 static void BtnHandler(BtnEvt_t Evt);
 //static void BtnHandler(BtnsID_t Btn, BtnEvt_t Evt);
-void WakeUp();
 void ShutDown();
 void PowerMonitor();
 void Touch1Rst() {
@@ -73,10 +73,10 @@ static bool IsCharging = false;
 
 #if 1// State machine
 enum AppState_t {
-    asOff, asInitRand, asUSB, asFlash, asLEDwork, asLEDbright, asFading
+    asInit, asFlash, asWork, asBright, asFading, asUSB
 };
-AppState_t State = asOff;
-//static void SetState(AppState_t ANewState);
+AppState_t State = asInit;
+static void SetState(AppState_t ANewState);
 #endif
 
 void IIrqHandler() {
@@ -129,6 +129,8 @@ int main(void) {
 #endif
     // ==== Init Clock system ====
     Clk.EnablePrefetch();
+    Clk.SetupFlashLatency(48000000);
+    Clk.SwitchTo(csHSI48);
     Clk.UpdateFreqValues();
 
     // === Init OS ===
@@ -146,7 +148,21 @@ int main(void) {
 //    Crc::InitHWDMA();
 
     SimpleSensors::Init(); // Buttons
-
+    if(Sleep::WasInStandby()) {
+        Printf("WakeUp\r");
+        Sleep::DisableWakeup1Pin();
+        Sleep::DisableWakeup2Pin();
+        Sleep::ClearStandbyFlag();
+//        LED_Processor.SetProfile((LEDsProfile_t)BackupSpc::ReadRegister(LEDsProf_BKP));
+        BackupSpc::DisableAccess();
+    }
+    else Printf("PowerON\r");
+#ifndef Debug
+    if (Touch1_Pin.IsHi())
+        TmrON.StartOrRestart();
+    else if (!UsbConn_Pin.IsHi())
+        ShutDown();
+#endif
     TmrOneS.StartOrRestart();
 
     // Init ADC and start battery measurement
@@ -160,30 +176,12 @@ int main(void) {
     Touch1RstPin.Init();
     PowerEnPin.Init();
     PowerEnPin.SetLo();    // Peripheral 3V3 power ON
-#ifndef Debug
-    if (Touch1_Pin.IsHi())
-        TmrON.StartOrRestart();
-    else ShutDown();
-#endif
     chThdSleepMilliseconds(100);    // Let power to stabilize
 
     // LEDs
     Lumos.Init();
-    LED_Processor.Init();
-    if(Sleep::WasInStandby()) {
-        Printf("WakeUp\r");
-        Sleep::DisableWakeup1Pin();
-        Sleep::DisableWakeup2Pin();
-        Sleep::ClearStandbyFlag();
-        LED_Processor.SetProfile((LEDsProfile_t)BackupSpc::ReadRegister(LEDsProf_BKP));
-        BackupSpc::DisableAccess();
-    }
-    else {
-        Printf("PowerON\r");
-        LED_Processor.SetProfile(DEF_LEDsProf);
-    }
-    LED_Processor.SetLedsQuantity(Crystal_LedCnt); // Staff_LedCnt+Head_LedCnt+Crystal_LedCnt
-//    Printf("Total LED CNT %u\r", Staff_LedCnt+Head_LedCnt+Crystal_LedCnt);
+    LED_Processor.Init(Tota_LedCnt);
+    LED_Processor.Start();
 
 //    LoadLedSettings();
     CrystalBacklight.SetLEDsNumbers(0, Crystal_LedCnt);
@@ -196,7 +194,7 @@ int main(void) {
     UsbCDC.Init();
 #endif
 #ifdef Debug
-    WakeUp();
+    SetState(asFlash); // WakeUp
 #endif
     ITask(); // Main cycle
 }
@@ -213,20 +211,16 @@ void ITask() {
 			} break;
 
             case evtIdOnTimeOut:
-                WakeUp();
-                TmrOFF.StartOrRestart(); // на случай ложного срабатывания
+                SetState(asFlash);
+                TmrOFF.StartOrRestart(); // in case of accidentally turned on
                 break;
             case evtIdOffTimeOut:
-                State = asFading;
-                LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
-                Lumos.StartOrRestart(lsqBrightOff);
+                SetState(asFading);
                 break;
             case evtIdCrystalDone: {
 //                Printf("CrystalDone\r");
                 switch(State) {
-                    case asLEDwork:
-                    case asLEDbright:
-//                        CrystalBacklight.GenerateMinimumColor();
+                    case asWork:
                         CrystalBacklight.GanariteDistributedColor();
                         CrystalBacklight.GanariteDistributedColor();
                         CrystalBacklight.GanariteDistributedColor();
@@ -247,11 +241,8 @@ void ITask() {
 //                Printf("LedsDone\r");
                 switch(State) {
                     case asFlash:
-//                      LED_Processor.SetAllWhite(StartIntensity, StartProcessTime, StartPause);
-                        TmrGanariteCrystalClr.StartOrRestart(TIME_MS2I(Random::Generate(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def)));
-                        State = asLEDwork;
+                        SetState(asWork);
                         break;
-
                     case asFading:
                         ShutDown();
                         break;
@@ -279,27 +270,13 @@ void ITask() {
 #if USB_REQUIRED  // ======= USB =======
             case evtIdUsbConnect:
                 Printf("USB connect\r");
-                State = asUSB;
-                LED_Processor.Stop();
-                TmrON.Stop();
-                TmrOFF.Stop();
-                chThdSleepMilliseconds(100);
-                Clk.SetupFlashLatency(48000000);
-                Clk.SwitchTo(csHSI48);
-                Clk.UpdateFreqValues();
-
-                // Start Watchdog.
-//                Iwdg::InitAndStart(1500);
-//                Iwdg::DisableInDebug();
-//                TmrOneSecond.StartOrRestart();
-
+                SetState(asUSB);
                 Clk.EnableCRS();
                 Clk.SelectUSBClock_HSI48();
                 UsbCDC.Connect();
                 break;
             case evtIdUsbDisconnect:
                 Printf("USB disconnect\r");
-                State = asOff;
                 UsbCDC.Disconnect();
                 Clk.DisableCRS();
                 ShutDown();
@@ -321,7 +298,7 @@ void BtnHandler(BtnEvt_t Evt) {
     if(Evt == beClick)      Printf("Btn Click\r");
     if(Evt == beDoubleClick)Printf("Btn DoubleClick\r");
 
-    if (State != asUSB) {
+    if (ANY_OF_3(State, asFlash, asWork, asBright)) {
         if (Evt == beShortPress)
             TmrOFF.StartOrRestart();
         if (Evt == beRelease or Evt == beClick)
@@ -329,73 +306,72 @@ void BtnHandler(BtnEvt_t Evt) {
     }
 
     switch(State) {
-        case asOff:
+        case asInit:
             if (Evt == beRelease or Evt == beClick) {
                 TmrON.Stop();
                 ShutDown();
             }
             break;
-
-        case asLEDwork:
-            if (Evt == beClick) {
-//              LED_Processor.SetAllWhite(Bright_Val, ProcessTime_max_def);
-                Lumos.StartOrRestart(lsqBrightOn);
-                State = asLEDbright;
-            }
-            if (Evt == beDoubleClick) {
-                LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
-                LED_Processor.ProfToggle();
-                State = asLEDwork;
-            }
+        case asWork:
+            if (Evt == beClick)
+                SetState(asBright);
+//            else if (Evt == beDoubleClick) {
+//                LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+//                LED_Processor.ProfToggle();
+//            }
             break;
-
-        case asLEDbright:
-            if (Evt == beClick) {
-//              LED_Processor.SetAllWhite(MINintensity, ProcessTime_max_def);
-//              CrystalBacklight.GanariteDistributedColor();
-                Lumos.StartOrRestart(lsqBrightOff);
-                State = asLEDwork;
-            }
-            if (Evt == beDoubleClick) {
-                LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
-                LED_Processor.ProfToggle();
-                State = asLEDwork;
-            }
+        case asBright:
+            if (Evt == beClick)
+                SetState(asWork);
+//            else if (Evt == beDoubleClick) {
+//                LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+//                LED_Processor.ProfToggle();
+//                SetState(asWork);
+//            }
             break;
 
         default: break;
     } // switch
 }
-
-void WakeUp() {
-    LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
-    LED_Processor.Start();
-    Lumos.StartOrRestart(lsqStartFlash);
-    Printf("Start\r");
-    State = asFlash;
-}
-void ShutDown() {
-    Printf("Sleep\r");
-//    if (Touch1_Pin.IsHi())
-//        Touch1Rst();
-    chThdSleepMilliseconds(500);
-    chSysLock();
-    BackupSpc::EnableAccess();
-    BackupSpc::WriteRegister(LEDsProf_BKP, LED_Processor.GetProfile());
-    Sleep::EnableWakeup1Pin(); // USB
-    Sleep::EnableWakeup2Pin(); // ACC & TouchSens1
-    Sleep::EnterStandby();
-    chSysUnlock();
-}
-
-#if 0
+#if 1
 void SetState(AppState_t ANewState) {
     if (State != ANewState) {
         switch(ANewState) {
-//            case asWorking:
-//                Printf("  Set Working State\r");
-//                break;
+            case asUSB:
+                TmrON.Stop();
+                TmrOFF.Stop();
+                LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
+                // Start Watchdog
+//                Iwdg::InitAndStart(1500);
+//                Iwdg::DisableInDebug();
+//                TmrOneS.StartOrRestart();
+                break;
+
+            case asFlash: // WakeUp
+                LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
+                Lumos.StartOrRestart(lsqStartFlash);
+                Printf("Start\r");
+                break;
+            case asWork:
+                CrystalBacklight.GenerateMinimumColorForAll();
+                TmrGanariteCrystalClr.StartOrRestart(TIME_MS2I(Random::Generate(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def)));
+                break;
+            case asBright:
+                Lumos.StartOrRestart(lsqBrightOn);
+                CrystalBacklight.SetColorForAll(clBlack);
+                TmrGanariteCrystalClr.Stop();
+                break;
+            case asFading:
+                LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
+                Lumos.StartOrRestart(lsqBrightOff);
+                break;
             default: break;
+        }
+        switch(State) { // execute when exiting previous state:
+            case asBright:
+                Lumos.StartOrRestart(lsqBrightOff);
+            break;
+        default: break;
         }
         State = ANewState;
     }
@@ -434,25 +410,33 @@ void PowerMonitor() {
         Printf("Rand<-%u\r", VRand);
     }
 
+    Printf("VPwr=%u VBat=%u\r", VPwr, VBat);
     // Fast Charging indication
     if (IsCharging) {
+        Printf("Charging: VPwr=%u VBat=%u\r", VPwr, VBat);
         if (VPwr > 8000 and !FastCharging) {
             FastChgEnPin.SetHi();
             ProcessLed.StartOrContinue(lbsqFastCharging);
             CrystalBacklight.SetColorForAll(FastChargiringClr);
             FastCharging = true;
+            Printf("FastCharging\r");
         } else if (VPwr < 6000 and FastCharging) {
             FastChgEnPin.SetLo();
             ProcessLed.StartOrContinue(lbsqCharging);
             CrystalBacklight.SetColorForAll(SlowChargiringClr);
             FastCharging = false;
+            Printf("SlowCharging\r");
         }
     }
     // Battery level indication
     uint8_t BattPercent = mV2PercentLiIon(VBat);
     if (State == asUSB) {
-        if (BattPercent < 100 and !IsCharging)
+        if (BattPercent < 100 and !IsCharging) {
             IsCharging = true;
+            ProcessLed.StartOrContinue(lbsqCharging);
+            CrystalBacklight.SetColorForAll(SlowChargiringClr);
+            Printf("Charging\r");
+        }
         else if (BattPercent == 100 and IsCharging) {
             ProcessLed.Stop();
             CrystalBacklight.SetColorForAll(FullChargiringClr);
@@ -464,7 +448,6 @@ void PowerMonitor() {
         else if (BattPercent <= 20)
                 Vibro.StartOrContinue(vsqBrr);
     }
-//    Printf("VBat=%u\r", BattPercent);
 }
 
 // 5V Sens
@@ -482,6 +465,19 @@ void ProcessUsbConnect(PinSnsState_t *PState, uint32_t Len) {
 #endif
 }
 
+void ShutDown() {
+    Printf("Sleep\r");
+//    if (Touch1_Pin.IsHi())
+//        Touch1Rst();
+    chThdSleepMilliseconds(500);
+    chSysLock();
+    BackupSpc::EnableAccess();
+    BackupSpc::WriteRegister(LEDsProf_BKP, LED_Processor.GetProfile());
+    Sleep::EnableWakeup1Pin(); // USB
+    Sleep::EnableWakeup2Pin(); // ACC & TouchSens1
+    Sleep::EnterStandby();
+    chSysUnlock();
+}
 
 #if 1 // ======================= Command processing ============================
 void OnCmd(Shell_t *PShell) {
@@ -508,7 +504,7 @@ void OnCmd(Shell_t *PShell) {
             PShell->Ok();
         } else PShell->Print("BadParam\r");
     }
-#if 0
+#if 1
     else if(PCmd->NameIs("SetAllColor")) {
         Color_t Clr;
         uint16_t ProcessTime = 0;

@@ -12,8 +12,8 @@
 #define APP_NAME            "Staff v.1"
 
 // Default Settings
-#define ON_delay_MS     3000
-#define OFF_delay_MS    4000
+#define ON_delay_MS     2200
+#define OFF_delay_MS    2500
 #define GestureTime_MS  700
 
 // Backup Registers

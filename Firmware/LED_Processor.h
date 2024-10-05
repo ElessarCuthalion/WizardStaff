@@ -77,7 +77,7 @@ private:
     uint8_t Attenuation = 0;
     Color8_t CurrNum, PrevNum;  // Current Number & Previous Number
 //    uint32_t Pause = 0;
-    uint8_t Profile;
+    uint8_t Profile = prColor;
     bool IsEnabled = false;
     void IEndSequence() {
         EvtMsg_t Msg(evtIdAllLedsDone);
@@ -123,7 +123,6 @@ private:
     }
 
 public:
-    void SetLedsQuantity(uint8_t AEnabled_LEDs) { Enabled_LEDs = AEnabled_LEDs; }
     void Start() { IsEnabled = true; }
     void Stop();
 
@@ -146,7 +145,7 @@ public:
     void SetAllColor(Color_t AColor, uint16_t AProcessTime, uint32_t APause = 0);
 
     // Inner use
-    void Init();
+    void Init(uint8_t AEnabled_LEDs);
     void ITask();
 //    void NpxLedTickI();
 };
@@ -290,6 +289,3 @@ public:
             GenerateProcessTimeByNumber(i);
     }
 };
-
-
-
