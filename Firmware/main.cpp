@@ -182,6 +182,7 @@ int main(void) {
     Lumos.Init();
     LED_Processor.Init(Tota_LedCnt);
     LED_Processor.Start();
+    ProcessLed.Init();
 
 //    LoadLedSettings();
     CrystalBacklight.SetLEDsNumbers(0, Crystal_LedCnt);
@@ -268,6 +269,11 @@ void ITask() {
             case evtIdAdcRslt: OnMeasurementDone(); break;
 #endif // ADC
 #if USB_REQUIRED  // ======= USB =======
+            case evtIdUsbCmdRcvd:
+//                Printf("USB CmdRcvd\r");
+                OnCmd((Shell_t*)&UsbCDC);
+                UsbCDC.SignalCmdProcessed();
+                break;
             case evtIdUsbConnect:
                 Printf("USB connect\r");
                 SetState(asUSB);
@@ -341,6 +347,7 @@ void SetState(AppState_t ANewState) {
                 TmrON.Stop();
                 TmrOFF.Stop();
                 LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
+                CrystalBacklight.SetColorForAll(FullChargiringClr);
                 // Start Watchdog
 //                Iwdg::InitAndStart(1500);
 //                Iwdg::DisableInDebug();
@@ -410,22 +417,24 @@ void PowerMonitor() {
         Printf("Rand<-%u\r", VRand);
     }
 
-    Printf("VPwr=%u VBat=%u\r", VPwr, VBat);
-    // Fast Charging indication
-    if (IsCharging) {
+    if (IsCharging)
         Printf("Charging: VPwr=%u VBat=%u\r", VPwr, VBat);
-        if (VPwr > 8000 and !FastCharging) {
-            FastChgEnPin.SetHi();
+    // Fast Charging indication
+    if (VPwr > 8000 and !FastCharging) {
+        FastChgEnPin.SetHi();
+        FastCharging = true;
+        Printf("FastCharging\r");
+        if (IsCharging) {
             ProcessLed.StartOrContinue(lbsqFastCharging);
             CrystalBacklight.SetColorForAll(FastChargiringClr);
-            FastCharging = true;
-            Printf("FastCharging\r");
-        } else if (VPwr < 6000 and FastCharging) {
-            FastChgEnPin.SetLo();
+        }
+    } else if (VPwr < 6000 and FastCharging) {
+        FastChgEnPin.SetLo();
+        FastCharging = false;
+        Printf("SlowCharging\r");
+        if (IsCharging) {
             ProcessLed.StartOrContinue(lbsqCharging);
             CrystalBacklight.SetColorForAll(SlowChargiringClr);
-            FastCharging = false;
-            Printf("SlowCharging\r");
         }
     }
     // Battery level indication

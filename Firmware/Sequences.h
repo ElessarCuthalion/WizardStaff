@@ -272,13 +272,13 @@ const BaseChunk_t lbsqCharging[] = {
         {csSetup, 1},
         {csWait, 1000},
         {csSetup, 0},
-        {csWait, 300},
+        {csWait, 500},
         {csGoto, 0}
 };
 
 const BaseChunk_t lbsqFastCharging[] = {
         {csSetup, 1},
-        {csWait, 500},
+        {csWait, 300},
         {csSetup, 0},
         {csWait, 150},
         {csGoto, 0}

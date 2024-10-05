@@ -24,7 +24,7 @@
 
 #define FastChargiringClr       ((Color_t){40, 0, 0})
 #define SlowChargiringClr       ((Color_t){30, 20, 0})
-#define FullChargiringClr       ((Color_t){40, 00, 0})
+#define FullChargiringClr       ((Color_t){0, 40, 0})
 
 #if 0
 #define Head_ColorMin_def   ((Color_t){80, 80, 150})
@@ -43,7 +43,7 @@
 #define ProcessTime_max_def 1600
 // начльная вспышка
 #define FlashIntensity      50//255
-#define FlashProcessTime    500
+#define FlashProcessTime    1000
 #define FlashPause          100
 // затухание вспышки, переход в рабочий режим
 #define StartIntensity      15
