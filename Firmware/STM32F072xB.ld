@@ -15,8 +15,8 @@
 */
 
  /* Put it here instead of Makefile */
-__main_stack_size__     = 0x0200; 
-__process_stack_size__  = 0x0200;
+__main_stack_size__     = 0x0300; 
+__process_stack_size__  = 0x0300;
 
 /*
  * STM32F072xB memory setup.

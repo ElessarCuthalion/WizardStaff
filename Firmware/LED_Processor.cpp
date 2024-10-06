@@ -52,7 +52,7 @@ uint32_t ExcludingRandom(uint32_t ALowInclusive, uint32_t AHighInclusive, uint32
 }
 
 // =========================== Implementation ==================================
-static THD_WORKING_AREA(waBacklightThread, 512);
+static THD_WORKING_AREA(waBacklightThread, 1000);
 __noreturn
 static void BacklightThread(void *arg) {
     chRegSetThreadName("Backlight");

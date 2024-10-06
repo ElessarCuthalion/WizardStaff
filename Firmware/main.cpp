@@ -124,6 +124,9 @@ const AdcSetup_t AdcSetup = {
 
 
 int main(void) {
+    // Start Watchdog
+    Iwdg::InitAndStart(4500);
+    Iwdg::DisableInDebug();
 #if FROM_BOOT
     MoveVectorTable();
 #endif
@@ -346,10 +349,6 @@ void SetState(AppState_t ANewState) {
                 TmrOFF.Stop();
                 LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
                 CrystalBacklight.SetColorForAll(FullChargiringClr);
-                // Start Watchdog
-//                Iwdg::InitAndStart(1500);
-//                Iwdg::DisableInDebug();
-//                TmrOneS.StartOrRestart();
                 break;
 
             case asFlash: // WakeUp
