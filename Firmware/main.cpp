@@ -506,6 +506,11 @@ void OnCmd(Shell_t *PShell) {
         PShell->Ok();
     }
 
+    else if(PCmd->NameIs("VibroTest")) {
+        Vibro.StartOrContinue(vsqBrrBrr);
+        PShell->Ok();
+    }
+
     else if(PCmd->NameIs("SetLumos")) {
         uint32_t ALumos = 0;
         if (PCmd->GetNext<uint32_t>(&ALumos) == retvOk) {
@@ -559,6 +564,9 @@ void OnCmd(Shell_t *PShell) {
             CrystalBacklight.SetProcessTime(ProcessTime_min, ProcessTime_max);
             PShell->Ok();
         } else PShell->Print("BadParam\r");
+    }
+    else if(PCmd->NameIs("GetLedsCnt")) {
+        Printf("Total LEDs Cnt %u\r", Tota_LedCnt);
     }
 
 #if 0 // ==== FW Update ====
