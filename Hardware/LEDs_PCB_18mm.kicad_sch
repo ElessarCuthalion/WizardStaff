@@ -2446,6 +2446,10 @@
     (uuid fff13efa-83a5-458b-8121-05f04caae9e8)
   )
 
+  (text "40g at 400mA in 4-layer PCB" (at 38.1 95.25 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid b1cabced-d3ab-42b5-a3b8-3e750e37f0c4)
+  )
   (text "LEDs PCB 18mm" (at 181.61 175.26 0)
     (effects (font (size 5.0038 5.0038)) (justify left bottom))
     (uuid dd94a9cc-686c-4eec-bc27-fd619c60b721)
