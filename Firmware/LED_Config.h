@@ -17,10 +17,10 @@
 #define Staff_LedCnt    1
 #define Tota_LedCnt     Crystal_LedCnt//+Staff_LedCnt+Head_LedCnt
 
-#define Crystal_ColorMin_def    ((Color_t){15, 15, 15})
+#define Crystal_ColorMin_def    ((Color_t){100, 100, 100})
 #define Crystal_ColorMax_def    ((Color_t){255, 255, 255})
-#define Crystal_ProcTimeMin_def 300
-#define Crystal_ProcTimeMax_def 2000
+#define Crystal_ProcTimeMin_def 700
+#define Crystal_ProcTimeMax_def 2500
 
 #define FastChargiringClr       ((Color_t){40, 0, 0})
 #define SlowChargiringClr       ((Color_t){30, 20, 0})
@@ -42,7 +42,7 @@
 #define ProcessTime_min_def 500
 #define ProcessTime_max_def 1600
 // начльная вспышка
-#define FlashIntensity      50//255
+#define FlashIntensity      100//255
 #define FlashProcessTime    1000
 #define FlashPause          100
 // затухание вспышки, переход в рабочий режим

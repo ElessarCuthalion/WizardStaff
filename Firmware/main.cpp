@@ -222,9 +222,7 @@ void ITask() {
 //                Printf("CrystalDone\r");
                 switch(State) {
                     case asWork:
-                        CrystalBacklight.GanariteDistributedColor();
-                        CrystalBacklight.GanariteDistributedColor();
-                        CrystalBacklight.GanariteDistributedColor();
+                        CrystalBacklight.GanarateDistributedColor();
                         CrystalBacklight.GenerateProcessTimes();
                         uint16_t ProcessTime_min, ProcessTime_max;
                         CrystalBacklight.GetProcessTime(&ProcessTime_min, &ProcessTime_max);
@@ -360,7 +358,7 @@ void SetState(AppState_t ANewState) {
                 Printf("Start\r");
                 break;
             case asWork:
-                CrystalBacklight.GenerateMinimumColorForAll();
+                CrystalBacklight.GanarateDistributedColor();
                 TmrGanariteCrystalClr.StartOrRestart(TIME_MS2I(Random::Generate(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def)));
                 break;
             case asBright:
@@ -375,6 +373,9 @@ void SetState(AppState_t ANewState) {
             default: break;
         }
         switch(State) { // execute when exiting previous state:
+            case asFlash:
+                CrystalBacklight.SetColorForAll(clBlack);
+            break;
             case asBright:
                 Lumos.StartOrRestart(lsqBrightOff);
             break;

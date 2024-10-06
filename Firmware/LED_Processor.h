@@ -76,7 +76,6 @@ private:
     uint8_t Enabled_LEDs = NPX_LED_CNT;
     uint8_t Attenuation = 0;
     Color8_t CurrNum, PrevNum;  // Current Number & Previous Number
-//    uint32_t Pause = 0;
     uint8_t Profile = prColor;
     bool IsEnabled = false;
     void IEndSequence() {
@@ -245,7 +244,7 @@ public:
 //        GenerateProcessTimeByNumber(CurrNum);
 //
 //    }
-    void GanariteDistributedColor() {
+    void GanarateDistributedColor() {
         if (!SettingsIncorrect) {
             static Color8_t CurrNum;  // Current Number & Previous Number
             Color8_t PrevNum = CurrNum;
@@ -253,9 +252,9 @@ public:
             CurrNum.G = ExcludingRandom(SartNumber, EndNumber-1, PrevNum.G);
             CurrNum.B = ExcludingRandom(SartNumber, EndNumber-1, PrevNum.B);
 
-            LED_Processor.Cluster[PrevNum.R].R.Desired_LUM = Attenuations(Random::Generate(0, Color_min.R), LED_Processor.Attenuation);
-            LED_Processor.Cluster[PrevNum.G].G.Desired_LUM = Attenuations(Random::Generate(0, Color_min.G), LED_Processor.Attenuation);
-            LED_Processor.Cluster[PrevNum.B].B.Desired_LUM = Attenuations(Random::Generate(0, Color_min.B), LED_Processor.Attenuation);
+            LED_Processor.Cluster[PrevNum.R].R.Desired_LUM = 0;
+            LED_Processor.Cluster[PrevNum.G].G.Desired_LUM = 0;
+            LED_Processor.Cluster[PrevNum.B].B.Desired_LUM = 0;
 
             LED_Processor.Cluster[CurrNum.R].R.Desired_LUM = Attenuations(Random::Generate(Color_min.R, Color_max.R), LED_Processor.Attenuation);
             LED_Processor.Cluster[CurrNum.G].G.Desired_LUM = Attenuations(Random::Generate(Color_min.G, Color_max.G), LED_Processor.Attenuation);
@@ -268,10 +267,6 @@ public:
 //            Printf("DesiredClr R%u G%u B%u\r", LED_Processor.Cluster[CurrNum.R].R.Desired_LUM, LED_Processor.Cluster[CurrNum.G].G.Desired_LUM, LED_Processor.Cluster[CurrNum.B].B.Desired_LUM);
 //                Uart.PrintfNow("StepIntensity R%u G%u B%u\r", StepIntensity[CurrNum.R].R, StepIntensity[CurrNum.G].G, StepIntensity[CurrNum.B].B);
 //                Uart.PrintfNow("  IntensProcT R%u G%u B%u\r", StepIntensity[CurrNum.R].R*DesiredClr[CurrNum.R].R, StepIntensity[CurrNum.G].G*DesiredClr[CurrNum.G].G, StepIntensity[CurrNum.B].B*DesiredClr[CurrNum.B].B);
-
-    //        PauseCounter[CurrNum.R].R = Random::Generate(MINpause, MAXpause);
-    //        PauseCounter[CurrNum.G].G = Random::Generate(MINpause, MAXpause);
-    //        PauseCounter[CurrNum.B].B = Random::Generate(MINpause, MAXpause);
         }
     }
 

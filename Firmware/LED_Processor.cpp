@@ -124,7 +124,7 @@ void LED_Processor_t::Init(uint8_t AEnabled_LEDs) {
         Cluster[i].B.PCurrent_LUM = &NpxLEDs.ClrBuf[i].B;
     }
     Enabled_LEDs = AEnabled_LEDs;
-    Printf("Total Led Cnt %u\r", AEnabled_LEDs);
+    Printf("Total LEDs Cnt %u\r", AEnabled_LEDs);
     // ==== GPIO init ====
     // ==== Events ====
     EvtQBacklight.Init();
