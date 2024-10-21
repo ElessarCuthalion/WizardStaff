@@ -88,14 +88,6 @@ void LED_Processor_t::ITask() {
     chThdSleepMilliseconds(1);
 }
 
-void LED_Processor_t::Stop() {
-    chVTReset(&TmrSemdLedData);
-    for (uint8_t i=0; i<Enabled_LEDs; i++)
-        NpxLEDs.ClrBuf[i] = clBlack;
-    NpxLEDs.SetCurrentColors();
-//        chThdSleepMilliseconds(100);
-}
-
 void LED_Processor_t::SetClusterByNumber(uint8_t AClusterNumber, Color_t AColor, uint16_t AProcessTime) {
     SetByNumber(AClusterNumber, AColor, AProcessTime);
 }
@@ -109,6 +101,22 @@ void LED_Processor_t::SetAllColor(Color_t AColor, uint16_t AProcessTime, uint32_
 void LED_Processor_t::SetAllWhite(uint8_t ALuminance, uint16_t AProcessTime, uint32_t APause) {
     for (uint8_t i=0; i<Enabled_LEDs; i++)
         SetByNumber(i, Color_t{ALuminance, ALuminance, ALuminance}, AProcessTime);
+}
+
+void LED_Processor_t::Stop() {
+    IsEnabled = false;
+    chVTReset(&TmrSemdLedData);
+    for (uint8_t i=0; i<Enabled_LEDs; i++)
+        NpxLEDs.ClrBuf[i] = clBlack;
+    NpxLEDs.SetCurrentColors();
+    while(!NpxLEDs.TransmitDone);
+}
+void LED_Processor_t::Reinit() {
+    NpxParams.ISpi.Disable();
+    NpxParams.ISpi.Setup(boMSB, cpolIdleLow, cphaFirstEdge, NPX_SPI_BITRATE, NPX_SPI_BITNUMBER);
+    NpxParams.ISpi.Enable();
+    NpxParams.ISpi.EnableTxDma();
+    Start();
 }
 
 

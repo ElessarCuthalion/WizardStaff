@@ -124,6 +124,7 @@ private:
 public:
     void Start() { IsEnabled = true; }
     void Stop();
+    void Reinit();
 
     void SetProfile(LEDsProfile_t AProfile) { Profile = AProfile; }
     uint8_t GetProfile() { return Profile; }

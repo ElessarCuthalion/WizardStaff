@@ -26,6 +26,7 @@
 extern void ProcessButtons(PinSnsState_t *PState, uint32_t Len);
 // Sensors handler
 extern void ProcessUsbConnect(PinSnsState_t *PState, uint32_t Len);
+extern void ProcessCharging(PinSnsState_t *PState, uint32_t Len);
 
 #define BUTTONS_CNT     1
 
@@ -40,6 +41,8 @@ const PinSns_t PinSns[] = {
 //        {TOUCH2_PIN, ProcessButtons},
         // USB
         {USB_CONN_PIN, ProcessUsbConnect},
+        // Charging
+        {IS_CHARGING_PIN, ProcessCharging}
 };
 #define PIN_SNS_CNT     countof(PinSns)
 

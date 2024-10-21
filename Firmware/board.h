@@ -64,13 +64,13 @@
 
 // Sensors
 #define USER_PIN        GPIOA, 8, pudPullDown   // and CC_GDO2
+#define IS_CHARGING_PIN GPIOF, 0, pudPullUp//pudNone
 // AT42QT1011
 #define TOUCH1_PIN      GPIOC, 14, pudPullDown
 #define TOUCH2_PIN      GPIOA, 15, pudPullDown
 #define TOUCH1_RST_PIN  GPIOC, 15, omPushPull
 
 // LEDs
-#define CHG_LED_PIN     GPIOF, 0, omOpenDrain
 #define READY_LED_PIN	GPIOF, 1, omPushPull
 #define LUMOS_PWM_PIN   { GPIOA, 15, TIM2, 1, invNotInverted, omPushPull, 255 } // { GPIOB, 8, TIM16, 1, invInverted, omPushPull, 255 }
 

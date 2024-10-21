@@ -24,6 +24,7 @@
 
 #define FastChargiringClr       ((Color_t){40, 0, 0})
 #define SlowChargiringClr       ((Color_t){30, 20, 0})
+#define HighChargiringClr       ((Color_t){10, 30, 0})
 #define FullChargiringClr       ((Color_t){0, 40, 0})
 
 #if 0

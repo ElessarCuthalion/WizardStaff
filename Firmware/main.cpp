@@ -35,6 +35,7 @@ CmdUart_t Uart{CmdUartParams};
 PinInput_t WKUP {COMMON_WKUP_PIN};
 PinInput_t Touch1_Pin {TOUCH1_PIN};
 PinInput_t UsbConn_Pin {USB_CONN_PIN};
+PinInput_t Is_Pin {IS_CHARGING_PIN};
 PinOutput_t PowerEnPin {PERIPHY_EN_PIN};
 PinOutput_t FastChgEnPin {FAST_CHG_EN_PIN};
 PinOutput_t Touch1RstPin {TOUCH1_RST_PIN};
@@ -70,6 +71,10 @@ void Touch1Rst() {
 // Variables
 static bool FastCharging = false;
 static bool IsCharging = false;
+enum ChargeLevelStatus_t {
+    clUnknown, clLow, clHigh, clFull //+clMiddle
+};
+ChargeLevelStatus_t ChgLvlStatus = clUnknown;
 
 #if 1// State machine
 enum AppState_t {
@@ -125,15 +130,13 @@ const AdcSetup_t AdcSetup = {
 
 int main(void) {
     // Start Watchdog
-    Iwdg::InitAndStart(4500);
-    Iwdg::DisableInDebug();
+//    Iwdg::InitAndStart(4500);
+//    Iwdg::DisableInDebug();
 #if FROM_BOOT
     MoveVectorTable();
 #endif
     // ==== Init Clock system ====
     Clk.EnablePrefetch();
-    Clk.SetupFlashLatency(48000000);
-    Clk.SwitchTo(csHSI48);
     Clk.UpdateFreqValues();
 
     // === Init OS ===
@@ -277,10 +280,15 @@ void ITask() {
                 break;
             case evtIdUsbConnect:
                 Printf("USB connect\r");
-                SetState(asUSB);
+                LED_Processor.Stop();
+                Clk.SetupFlashLatency(48000000);
+                Clk.SwitchTo(csHSI48);
+                Clk.UpdateFreqValues();
                 Clk.EnableCRS();
                 Clk.SelectUSBClock_HSI48();
                 UsbCDC.Connect();
+                LED_Processor.Reinit();
+                SetState(asUSB);
                 break;
             case evtIdUsbDisconnect:
                 Printf("USB disconnect\r");
@@ -419,39 +427,34 @@ void PowerMonitor() {
 
     if (IsCharging)
         Printf("Charging: VPwr=%u VBat=%u\r", VPwr, VBat);
-    // Fast Charging indication
-    if (VPwr > 8000 and !FastCharging) {
-        FastChgEnPin.SetHi();
-        FastCharging = true;
-        Printf("FastCharging\r");
-        if (IsCharging) {
-            ProcessLed.StartOrContinue(lbsqFastCharging);
-            CrystalBacklight.SetColorForAll(FastChargiringClr);
-        }
-    } else if (VPwr < 6000 and FastCharging) {
-        FastChgEnPin.SetLo();
-        FastCharging = false;
-        Printf("SlowCharging\r");
-        if (IsCharging) {
-            ProcessLed.StartOrContinue(lbsqCharging);
-            CrystalBacklight.SetColorForAll(SlowChargiringClr);
-        }
-    }
     // Battery level indication
     uint8_t BattPercent = mV2PercentLiIon(VBat);
-    if (State == asUSB) {
-        if (BattPercent < 100 and !IsCharging) {
-            IsCharging = true;
-            ProcessLed.StartOrContinue(lbsqCharging);
-            CrystalBacklight.SetColorForAll(SlowChargiringClr);
-            Printf("Charging\r");
+    if (IsCharging) {
+        if (BattPercent < 100 and ChgLvlStatus != clLow) {
+            ChgLvlStatus = clLow;
+
+            // Fast Charging indication
+            if (VPwr > 8000) {
+                Printf("FastCharging\r");
+                FastChgEnPin.SetHi();
+                FastCharging = true;
+                ProcessLed.StartOrContinue(lbsqFastCharging);
+                CrystalBacklight.SetColorForAll(FastChargiringClr);
+            } else if (VPwr < 6000) {
+                Printf("SlowCharging\r");
+                FastChgEnPin.SetLo();
+                FastCharging = false;
+                ProcessLed.StartOrContinue(lbsqCharging);
+                CrystalBacklight.SetColorForAll(SlowChargiringClr);
+            }
         }
-        else if (BattPercent == 100 and IsCharging) {
-            ProcessLed.Stop();
-            CrystalBacklight.SetColorForAll(FullChargiringClr);
-            IsCharging = false;
+        else if (BattPercent == 100 and ChgLvlStatus != clHigh) {
+            ChgLvlStatus = clHigh;
+            CrystalBacklight.SetColorForAll(HighChargiringClr);
         }
-    } else { // is Working
+    }
+
+   if (State != asUSB) { // is Working
         if (BattPercent < 5)
             Vibro.StartOrContinue(vsqBrrBrr);
         else if (BattPercent <= 20)
@@ -472,6 +475,18 @@ void ProcessUsbConnect(PinSnsState_t *PState, uint32_t Len) {
         EvtQMain.SendNowOrExit(EvtMsg_t(evtIdUsbDisconnect));
     }
 #endif
+}
+void ProcessCharging(PinSnsState_t *PState, uint32_t Len) {
+    if((*PState == pssFalling or *PState == pssLo) and !IsCharging) {
+        IsCharging = true;
+        Printf("Charging\r");
+    }
+    else if((*PState == pssRising or *PState == pssHi) and IsCharging) {
+        IsCharging = false;
+        ChgLvlStatus = clFull;
+        ProcessLed.Stop();
+        CrystalBacklight.SetColorForAll(FullChargiringClr);
+    }
 }
 
 void ShutDown() {
