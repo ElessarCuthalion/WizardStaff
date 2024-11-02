@@ -5,7 +5,8 @@
  *      Author: Eless
  */
 
-#pragma once
+#ifndef BOARD_H_
+#define BOARD_H_
 
 // ==== General ====
 #define BOARD_NAME          "WizardStaff"
@@ -30,13 +31,13 @@
 #define STM32_ST_USE_TIMER      14//2 // 32 bit
 #define SYS_TIM_CLK             (Clk.APBFreqHz)
 
-#define SIMPLESENSORS_ENABLED   TRUE
-#define BUTTONS_ENABLED         TRUE
-#define ADC_REQUIRED            TRUE
-#define I2C1_ENABLED            TRUE
-#define I2C2_ENABLED            FALSE
-#define I2C_USE_SEMAPHORE       FALSE
-#define USB_REQUIRED            TRUE
+#define SIMPLESENSORS_ENABLED   true
+#define BUTTONS_ENABLED         true
+#define ADC_REQUIRED            true
+#define I2C1_ENABLED            true
+#define I2C2_ENABLED            false
+#define I2C_USE_SEMAPHORE       false
+#define USB_REQUIRED            true
 
 // Flash
 #define FLASH_START_ADDR        0x08000000UL
@@ -59,7 +60,7 @@
 #define FAST_CHG_EN_PIN GPIOB, 13, omPushPull
 
 // Vibro
-#define VIBRO_TOP       22
+#define VIBRO_TOP       100
 #define VIBRO_PIN       { GPIOB, 14, TIM15, 1, invNotInverted, omPushPull, VIBRO_TOP }
 
 // Sensors
@@ -207,3 +208,5 @@
     uartclkHSI // independent clock
 
 #endif
+
+#endif // BOARD_H_

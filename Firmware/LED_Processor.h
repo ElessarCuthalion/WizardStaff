@@ -5,7 +5,8 @@
  *      Author: Elessar
  */
 
-#pragma once
+#ifndef LED_PROCESSOR_H_
+#define LED_PROCESSOR_H_
 
 #include "LED_Config.h"
 #include "MsgQ.h"
@@ -285,3 +286,5 @@ public:
             GenerateProcessTimeByNumber(i);
     }
 };
+
+#endif // LED_PROCESSOR_H_

@@ -298,8 +298,12 @@ const BaseChunk_t lbsqProcessEnd[] = {
 #if 1 // =========================== LED Smooth ================================
 #define LED_TOP_BRIGHTNESS  255
 
-const LedSmoothChunk_t lsqBrightOn[] = {
+const LedSmoothChunk_t lsqBrightHigh[] = {
         {csSetup, 800, 200},
+        {csEnd}
+};
+const LedSmoothChunk_t lsqBrightLow[] = {
+        {csSetup, 800, 100},
         {csEnd}
 };
 const LedSmoothChunk_t lsqBrightOff[] = {
@@ -486,7 +490,7 @@ const BeepChunk_t bsqBeepPillBad[] = {
 #endif // beeper
 
 #if 1 // ============================== Vibro ==================================
-#define VIBRO_VOLUME        100
+#define VIBRO_VOLUME        100 // max is VIBRO_TOP
 
 #define VIBRO_SHORT_MS      99
 
@@ -507,6 +511,13 @@ const BaseChunk_t vsqBrrBrr[] = {
         {csWait, VIBRO_SHORT_MS},
         {csSetup, 0},
         {csWait, 1000},
+        {csEnd}
+};
+
+const BaseChunk_t vsqBrrrr[] = {
+        {csSetup, VIBRO_VOLUME},
+        {csWait, 3000},
+        {csSetup, 0},
         {csEnd}
 };
 

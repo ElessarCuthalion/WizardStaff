@@ -106,10 +106,11 @@ void LED_Processor_t::SetAllWhite(uint8_t ALuminance, uint16_t AProcessTime, uin
 void LED_Processor_t::Stop() {
     IsEnabled = false;
     chVTReset(&TmrSemdLedData);
+    while(!NpxLEDs.TransmitDone) chThdSleepMilliseconds(10);
     for (uint8_t i=0; i<Enabled_LEDs; i++)
         NpxLEDs.ClrBuf[i] = clBlack;
     NpxLEDs.SetCurrentColors();
-    while(!NpxLEDs.TransmitDone);
+    while(!NpxLEDs.TransmitDone) chThdSleepMilliseconds(10);
 }
 void LED_Processor_t::Reinit() {
     NpxParams.ISpi.Disable();
