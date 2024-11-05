@@ -516,7 +516,7 @@ const BaseChunk_t vsqBrrBrr[] = {
 
 const BaseChunk_t vsqBrrrr[] = {
         {csSetup, VIBRO_VOLUME},
-        {csWait, 3000},
+        {csWait, 2000},
         {csSetup, 0},
         {csEnd}
 };

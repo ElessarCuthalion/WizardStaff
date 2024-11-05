@@ -65,10 +65,10 @@
 
 // Sensors
 #define USER_PIN        GPIOA, 8, pudPullDown   // and CC_GDO2
-#define IS_CHARGING_PIN GPIOF, 0, pudPullUp//pudNone
+#define IS_CHARGING_PIN GPIOF, 0, pudPullUp
 // AT42QT1011
-#define TOUCH1_PIN      GPIOC, 14, pudPullDown
-#define TOUCH2_PIN      GPIOA, 15, pudPullDown
+#define TOUCH1_PIN      GPIOC, 14, pudNone
+#define TOUCH2_PIN      GPIOA, 15, pudNone
 #define TOUCH1_RST_PIN  GPIOC, 15, omPushPull
 
 // LEDs
