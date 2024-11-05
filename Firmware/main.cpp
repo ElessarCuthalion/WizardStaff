@@ -71,14 +71,14 @@ void Touch1Rst() {
 // Variables
 static bool IsCharging = false;
 static bool LowPowerMode = false;
-enum ChargeLevelStatus_t {
-    clUnknown, clLow, clHigh, clFull //+clMiddle
-};
-ChargeLevelStatus_t ChgLvlStatus = clUnknown;
+//enum ChargeLevelStatus_t {
+//    clUnknown, clLow, clHigh, clFull //+clMiddle
+//};
+//ChargeLevelStatus_t ChgLvlStatus = clUnknown;
 enum ChargeMode_t {
-    cmUnknown, cmSlow, cmFast
+    cmNoCharge, cmSlow, cmFast
 };
-ChargeMode_t ChargeMode = cmUnknown;
+ChargeMode_t ChargeMode = cmNoCharge;
 
 #if 1// State machine
 enum AppState_t {
@@ -447,15 +447,15 @@ void PowerMonitor() {
                 ProcessLed.StartOrContinue(lbsqCharging);
                 CrystalBacklight.SetColorForAll(SlowChargiringClr);
             }
-            if (ChargeMode == cmSlow) {
-                if (BattPercent < 100 and ChgLvlStatus != clLow) {
-                    ChgLvlStatus = clLow;
-                }
-                else if (BattPercent == 100 and ChgLvlStatus != clHigh) {
-                    ChgLvlStatus = clHigh;
-                    CrystalBacklight.SetColorForAll(HighChargiringClr);
-                }
-            }
+//            if (ChargeMode == cmSlow) {
+//                if (BattPercent < 100 and ChgLvlStatus != clLow) {
+//                    ChgLvlStatus = clLow;
+//                }
+//                else if (BattPercent == 100 and ChgLvlStatus != clHigh) {
+//                    ChgLvlStatus = clHigh;
+//                    CrystalBacklight.SetColorForAll(HighChargiringClr);
+//                }
+//            }
         }
         if (BattPercent < 5 and !LowPowerMode) { // Low Power Mode
             LowPowerMode = true;
@@ -466,7 +466,7 @@ void PowerMonitor() {
         if (ANY_OF_2 (State, asWork, asBright)) { // is Working
             if (BattPercent < 5)
                 Vibro.StartOrContinue(vsqBrrBrr);
-            else if (BattPercent <= 20)
+            else if (BattPercent < 10)
                     Vibro.StartOrContinue(vsqBrr);
         }
         if (BattPercent == 0 and State != asUSB) // Low batt -> turn off
@@ -500,8 +500,8 @@ void ProcessCharging(PinSnsState_t *PState, uint32_t Len) {
     }
     else if((*PState == pssRising or *PState == pssHi) and IsCharging) {
         IsCharging = false;
-        ChargeMode = cmUnknown;
-        ChgLvlStatus = clFull;
+        ChargeMode = cmNoCharge;
+//        ChgLvlStatus = clFull;
         ProcessLed.Stop();
         CrystalBacklight.SetColorForAll(FullChargiringClr);
     }
