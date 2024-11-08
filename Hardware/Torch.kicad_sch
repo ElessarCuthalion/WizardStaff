@@ -15270,7 +15270,7 @@
     (property "Reference" "R11" (at 128.27 198.12 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Value" "1k" (at 135.89 198.12 0)
+    (property "Value" "2.2k" (at 135.89 198.12 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Footprint" "Resistors:RES0603" (at 132.08 205.74 0)

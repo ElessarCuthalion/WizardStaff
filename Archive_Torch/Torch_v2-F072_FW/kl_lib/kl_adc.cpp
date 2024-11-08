@@ -1,7 +1,7 @@
 /*
  * adc_f2.cpp
  *
- *  Created on: 25 àâã. 2013 ã.
+ *  Created on: 25 ï¿½ï¿½ï¿½. 2013 ï¿½.
  *      Author: kreyl
  */
 
@@ -64,7 +64,7 @@ void Adc_t::Init() {
 }
 
 void Adc_t::StartMeasurement() {
-    while(BitIsSet(ADC1->CR, ADC_CR_ADSTP));        // Wait until stop is completed
+    while(BitIsSet(ADC1->CR, ADC_CR_ADSTP)){};        // Wait until stop is completed
     // DMA
     dmaStreamSetMemory0(ADC_DMA, IBuf);
     dmaStreamSetTransactionSize(ADC_DMA, ADC_SEQ_LEN);
