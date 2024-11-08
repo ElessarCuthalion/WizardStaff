@@ -39,7 +39,7 @@
 #define BTN_COMBO                   FALSE    // Allow combo
 #define BTN_LONG_COMBO              FALSE    // Allow longpress combo
 #define BTN_CLICK                   TRUE
-#define BTN_DOUBLE_CLICK            FALSE
+#define BTN_DOUBLE_CLICK            TRUE
 #define BTN_GETSTATE_REQUIRED       FALSE
 
 #define BTN_REPEAT_PERIOD_MS        180

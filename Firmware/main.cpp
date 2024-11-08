@@ -71,6 +71,7 @@ void Touch1Rst() {
 // Variables
 static bool IsCharging = false;
 static bool LowPowerMode = false;
+static bool LowBattSignal = false;
 //enum ChargeLevelStatus_t {
 //    clUnknown, clLow, clHigh, clFull //+clMiddle
 //};
@@ -334,19 +335,27 @@ void BtnHandler(BtnEvt_t Evt) {
         case asWork:
             if (Evt == beClick)
                 SetState(asBright);
-//            else if (Evt == beDoubleClick) {
-//                LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
-//                LED_Processor.ProfToggle();
-//            }
+            else if (Evt == beDoubleClick) {
+                if (LowBattSignal)
+                    LowBattSignal = false;
+//                else {
+//                    LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+//                    LED_Processor.ProfToggle();
+//                }
+            }
             break;
         case asBright:
             if (Evt == beClick)
                 SetState(asWork);
-//            else if (Evt == beDoubleClick) {
-//                LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
-//                LED_Processor.ProfToggle();
-//                SetState(asWork);
-//            }
+            else if (Evt == beDoubleClick) {
+                if (LowBattSignal)
+                    LowBattSignal = false;
+//                else {
+//                    LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+//                    LED_Processor.ProfToggle();
+//                    SetState(asWork);
+//                }
+            }
             break;
 
         default: break;
@@ -384,7 +393,6 @@ void SetState(AppState_t ANewState) {
                 LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
                 Lumos.StartOrRestart(lsqBrightOff);
                 Lumos.SetupSeqEndEvt(evtIdAllLedsDone);
-                Vibro.StartOrContinue(vsqBrrrr);
                 break;
             default: break;
         }
@@ -394,6 +402,11 @@ void SetState(AppState_t ANewState) {
             break;
             case asBright:
                 Lumos.StartOrRestart(lsqBrightOff);
+            break;
+            case asUSB:
+                ProcessLed.Stop();
+                ProcessLed.Off();
+                CrystalBacklight.SetColorForAll(clBlack);
             break;
         default: break;
         }
@@ -457,20 +470,23 @@ void PowerMonitor() {
 //                }
 //            }
         }
-        if (BattPercent < 5 and !LowPowerMode) { // Low Power Mode
+        if (BattPercent == 1 and !LowPowerMode) { // Low Power Mode
             LowPowerMode = true;
+            LowBattSignal = true;
             Printf("Low Power Mode\r");
             if (State == asBright)
                 Lumos.StartOrRestart(lsqBrightLow);
         }
         if (ANY_OF_2 (State, asWork, asBright)) { // is Working
-            if (BattPercent < 5)
+            if (BattPercent == 1 and LowBattSignal)
                 Vibro.StartOrContinue(vsqBrrBrr);
-            else if (BattPercent < 10)
-                    Vibro.StartOrContinue(vsqBrr);
+//            else if (BattPercent < 10 and State != asBright)
+//                    Vibro.StartOrContinue(vsqBrr);
         }
-        if (BattPercent == 0 and State != asUSB) // Low batt -> turn off
+        if (BattPercent == 0 and State != asUSB) { // Low batt -> turn off
             SetState(asFading);
+            Vibro.StartOrContinue(vsqBrrrr);
+        }
 
     } else {
         FirstConversion = false;
@@ -503,6 +519,7 @@ void ProcessCharging(PinSnsState_t *PState, uint32_t Len) {
         ChargeMode = cmNoCharge;
 //        ChgLvlStatus = clFull;
         ProcessLed.Stop();
+        ProcessLed.On();
         CrystalBacklight.SetColorForAll(FullChargiringClr);
     }
 }

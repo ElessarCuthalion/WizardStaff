@@ -91,7 +91,7 @@ void ProcessButtons(PinSnsState_t *BtnState, uint32_t Len) {
 #endif
 #if BTN_DOUBLE_CLICK
             // Check if same button pressed within timeframe
-            if(IsWaitingSecondClick and FirstClickID == i and chVTTimeElapsedSinceX(DoubleClickTimer) < (MS2ST(BTN_DOUBLECLICK_DELAY_MS))) {
+            if(IsWaitingSecondClick and FirstClickID == i and chVTTimeElapsedSinceX(DoubleClickTimer) < (TIME_MS2I(BTN_DOUBLECLICK_DELAY_MS))) {
                 AddEvtToQueue(beDoubleClick, i);
                 IsWaitingSecondClick = false;
             }
