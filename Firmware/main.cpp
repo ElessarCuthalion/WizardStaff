@@ -20,6 +20,7 @@
 //#include "lis3mdl.h"
 //#include "radio_lvl1.h"
 #include "LED_Processor.h"
+#include "Settings.h"
 
 //#define Debug
 
@@ -45,6 +46,7 @@ TmrKL_t TmrON {TIME_MS2I(ON_delay_MS), evtIdOnTimeOut, tktOneShot};
 TmrKL_t TmrOFF {TIME_MS2I(OFF_delay_MS), evtIdOffTimeOut, tktOneShot};
 TmrKL_t TmrGanariteCrystalClr   {evtIdCrystalDone, tktOneShot};
 
+Settings_t Settings;
 LedSmooth_t Lumos {LUMOS_PWM_PIN, 500};
 LedBlinker_t ProcessLed{READY_LED_PIN};
 LED_Processor_t LED_Processor;
@@ -159,13 +161,17 @@ int main(void) {
 //    Crc::InitHWDMA();
 
     SimpleSensors::Init(); // Buttons
+
+    BackupSpc::EnableAccess();
+    Rtc::EnableClk();
+    Rtc::DisableWriteProtection();
     if(Sleep::WasInStandby()) {
         Printf("WakeUp\r");
         Sleep::DisableWakeup1Pin();
         Sleep::DisableWakeup2Pin();
         Sleep::ClearStandbyFlag();
 //        LED_Processor.SetProfile((LEDsProfile_t)BackupSpc::ReadRegister(LEDsProf_BKP));
-        BackupSpc::DisableAccess();
+//        BackupSpc::DisableAccess();
     }
     else Printf("PowerON\r");
 #ifndef Debug
@@ -195,10 +201,9 @@ int main(void) {
     LED_Processor.Start();
     ProcessLed.Init();
 
-//    LoadLedSettings();
+    Settings.Load();
     CrystalBacklight.SetLEDsNumbers(0, Crystal_LedCnt);
-    CrystalBacklight.SetColorInterval(Crystal_ColorMin_def, Crystal_ColorMax_def);
-    CrystalBacklight.SetProcessTime(Crystal_ProcTimeMin_def, Crystal_ProcTimeMax_def);
+    CrystalBacklight.SetSettings(Settings.GetCurrent());
 
     Vibro.Init();
 
@@ -530,8 +535,7 @@ void ShutDown() {
 //        Touch1Rst();
     chThdSleepMilliseconds(100);
     chSysLock();
-    BackupSpc::EnableAccess();
-    BackupSpc::WriteRegister(LEDsProf_BKP, LED_Processor.GetProfile());
+//    BackupSpc::WriteRegister(LEDsProf_BKP, LED_Processor.GetProfile());
     Sleep::EnableWakeup1Pin(); // USB
     Sleep::EnableWakeup2Pin(); // ACC & TouchSens1
     Sleep::EnterStandby();
@@ -539,6 +543,25 @@ void ShutDown() {
 }
 
 #if 1 // ======================= Command processing ============================
+uint8_t GetSetup(Cmd_t *PCmd, StaffSettings_t &FSett) {
+    if(     PCmd->GetNextU8(&FSett.ClrMin.R) == retvOk and
+            PCmd->GetNextU8(&FSett.ClrMin.G) == retvOk and
+            PCmd->GetNextU8(&FSett.ClrMin.B) == retvOk and
+            PCmd->GetNextU8(&FSett.ClrMax.R) == retvOk and
+            PCmd->GetNextU8(&FSett.ClrMax.G) == retvOk and
+            PCmd->GetNextU8(&FSett.ClrMax.B) == retvOk and
+            PCmd->GetNextU16(&FSett.ProcTimeMin) == retvOk and
+            PCmd->GetNextU16(&FSett.ProcTimeMax) == retvOk
+        ) return retvOk;
+    else return retvFail;
+}
+void PrintSetup(Shell_t *PShell, StaffSettings_t &Stp) {
+    PShell->Print("%u %u %u   %u %u %u   %u %u\r",
+        Stp.ClrMin.R, Stp.ClrMin.G, Stp.ClrMin.B,
+        Stp.ClrMax.R, Stp.ClrMax.G, Stp.ClrMax.B,
+        Stp.ProcTimeMin, Stp.ProcTimeMax
+        );
+}
 void OnCmd(Shell_t *PShell) {
     Cmd_t *PCmd = &PShell->Cmd;
     // Handle command
@@ -599,6 +622,37 @@ void OnCmd(Shell_t *PShell) {
         } else PShell->Print("BadParam\r");
     }
 #endif
+
+    else if(PCmd->NameIs("NextSetup")) {
+        PrintSetup(PShell, Settings.GetNext());
+    }
+    else if(PCmd->NameIs("PrevSetup")) {
+        PrintSetup(PShell, Settings.GetPrev());
+    }
+    else if(PCmd->NameIs("AddSetup")) {
+        StaffSettings_t FSett;
+        if(GetSetup(PCmd, FSett) == retvOk and FSett.IsOk()) {
+            if(Settings.Add(FSett) == retvOk) PShell->Ok();
+            else PShell->Overflow();
+        }
+        else PShell->BadParam();
+    }
+    else if(PCmd->NameIs("ClearSetups")) {
+        Settings.Clear();
+        PShell->Ok();
+    }
+    else if(PCmd->NameIs("GetSetups")) {
+        uint32_t Cnt = Settings.Cnt();
+        for(uint32_t i=0; i<Cnt; i++) {
+            StaffSettings_t &Stp = Settings[i];
+            PrintSetup(PShell, Stp);
+        }
+    }
+    else if(PCmd->NameIs("SaveSetups")) {
+        if(Settings.Save() == retvOk) PShell->Ok();
+        else PShell->Failure();
+    }
+
     else if(PCmd->NameIs("SetCrystalColor")) {
         Color_t Clr_min, Clr_max;
         uint8_t Result = retvOk;
@@ -626,6 +680,7 @@ void OnCmd(Shell_t *PShell) {
 
 #if 0 // ==== FW Update ====
     else if(PCmd->NameIs("UpdateFwRestart")) {
+        Flames.StopNow();
         FwUpdater.Restart();
         PShell->Ok();
     }
