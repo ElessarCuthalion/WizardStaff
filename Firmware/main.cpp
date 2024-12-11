@@ -566,7 +566,7 @@ void OnCmd(Shell_t *PShell) {
     Cmd_t *PCmd = &PShell->Cmd;
     // Handle command
     if(PCmd->NameIs("Ping")) PShell->Ok();
-    else if(PCmd->NameIs("Version")) PShell->Print("Version: %S %S\r\n", APP_NAME, XSTRINGIFY(BUILD_TIME));
+    else if(PCmd->NameIs("Version")) PShell->Print("%S %S\r\n", APP_NAME, XSTRINGIFY(BUILD_TIME));
     else if(PCmd->NameIs("mem")) PrintMemoryInfo();
 
     else if(PCmd->NameIs("ScanI2C")) {
@@ -585,8 +585,7 @@ void OnCmd(Shell_t *PShell) {
     }
 
     else if(PCmd->NameIs("PrintVoltage")) {
-        Printf("VPwr=%u VBat=%u(%up)\r", VPwr, VBat, mV2PercentLiIon(VBat));
-        PShell->Ok();
+        PShell->Print("VPwr=%u VBat=%u(%up)\r", VPwr, VBat, mV2PercentLiIon(VBat));
     }
 
     else if(PCmd->NameIs("SetLumos")) {
@@ -675,7 +674,7 @@ void OnCmd(Shell_t *PShell) {
         } else PShell->Print("BadParam\r");
     }
     else if(PCmd->NameIs("GetLedsCnt")) {
-        Printf("Total LEDs Cnt %u\r", Tota_LedCnt);
+        PShell->Print("Total LEDs Cnt %u\r", Tota_LedCnt);
     }
 
 #if 0 // ==== FW Update ====
@@ -719,6 +718,6 @@ void OnCmd(Shell_t *PShell) {
         }
     }
 #endif
-    else Printf("CmdUnknown '%S'\r", PCmd->Name);
+    else PShell->Print("CmdUnknown '%S'\r", PCmd->Name);
 }
 #endif

@@ -184,7 +184,6 @@ public:
         ProcessTime_min = ASettings.ProcTimeMin;
         ProcessTime_max = ASettings.ProcTimeMax;
         chSysUnlock();
-        Printf("LED ProcessTime: Min=%u > Max=%u\r", ProcessTime_min, ProcessTime_max);
     }
     void SetColorInterval(Color_t AColor_min, Color_t AColor_max) {
         if (AColor_min.R <= AColor_max.R and AColor_min.G <= AColor_max.G and AColor_min.B <= AColor_max.B) {
