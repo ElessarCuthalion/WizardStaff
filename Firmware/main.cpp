@@ -36,7 +36,6 @@ CmdUart_t Uart{CmdUartParams};
 PinInput_t WKUP {COMMON_WKUP_PIN};
 PinInput_t Touch1_Pin {TOUCH1_PIN};
 PinInput_t UsbConn_Pin {USB_CONN_PIN};
-PinInput_t Is_Pin {IS_CHARGING_PIN};
 PinOutput_t PowerEnPin {PERIPHY_EN_PIN};
 PinOutput_t FastChgEnPin {FAST_CHG_EN_PIN};
 PinOutput_t Touch1RstPin {TOUCH1_RST_PIN};
