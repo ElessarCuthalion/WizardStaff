@@ -5,7 +5,8 @@
  *      Author: kreyl
  */
 
-#pragma once
+#ifndef ADC_F072_H_
+#define ADC_F072_H_
 
 #include "kl_lib.h"
 #include "board.h"
@@ -84,3 +85,5 @@ extern Adc_t Adc;
 extern const AdcSetup_t AdcSetup;
 
 #endif // ADC_REQUIRED
+
+#endif // ADC_F072_H_

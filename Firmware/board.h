@@ -18,7 +18,7 @@
 #define GestureTime_MS  700
 
 // Backup Registers
-#define LEDsProf_BKP    0
+#define CurrSetupNum_BKP    0
 
 // MCU type as defined in the ST header.
 #define STM32F072xB     // no matter, 8 or B

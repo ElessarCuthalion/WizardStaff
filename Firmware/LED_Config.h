@@ -17,10 +17,11 @@
 #define Staff_LedCnt    1
 #define Tota_LedCnt     Crystal_LedCnt//+Staff_LedCnt+Head_LedCnt
 
-#define Crystal_ColorMin_def    ((Color_t){100, 100, 100})
-#define Crystal_ColorMax_def    ((Color_t){255, 255, 255})
+#define Crystal_ColorMin_def    100, 100, 100
+#define Crystal_ColorMax_def    255, 255, 255
 #define Crystal_ProcTimeMin_def 700
 #define Crystal_ProcTimeMax_def 2500
+#define Crystal_ProcTimeLim     10000
 
 #define FastChargiringClr       ((Color_t){40, 0, 0})
 #define SlowChargiringClr       ((Color_t){30, 20, 0})

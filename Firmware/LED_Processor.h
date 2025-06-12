@@ -12,6 +12,7 @@
 #include "MsgQ.h"
 #include "ws2812b.h"
 #include "board.h"
+#include "Settings.h"
 
 #define Attenuations_EN true
 //#define LED_TASK_POLLING_MS    10
@@ -170,6 +171,19 @@ public:
             SettingsIncorrect = true;
             Printf("LED Number error (Led​Cnt=0)\r");
         }
+    }
+    void SetSettings(StaffSettings_t &ASettings) {
+        chSysLock();
+        SettingsIncorrect = false;
+        Color_min.R = ASettings.ClrMin.R;
+        Color_min.G = ASettings.ClrMin.G;
+        Color_min.B = ASettings.ClrMin.B;
+        Color_max.R = ASettings.ClrMax.R;
+        Color_max.G = ASettings.ClrMax.G;
+        Color_max.B = ASettings.ClrMax.B;
+        ProcessTime_min = ASettings.ProcTimeMin;
+        ProcessTime_max = ASettings.ProcTimeMax;
+        chSysUnlock();
     }
     void SetColorInterval(Color_t AColor_min, Color_t AColor_max) {
         if (AColor_min.R <= AColor_max.R and AColor_min.G <= AColor_max.G and AColor_min.B <= AColor_max.B) {
