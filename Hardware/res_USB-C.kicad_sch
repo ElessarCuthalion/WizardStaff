@@ -1033,6 +1033,81 @@
         )
       )
     )
+    (symbol "Protection:PESD3V3U1UB" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
+      (property "Reference" "VD" (at 10.16 7.62 0)
+        (effects (font (size 1.524 1.524)))
+      )
+      (property "Value" "PESD3V3U1UB" (at 10.16 5.08 0)
+        (effects (font (size 1.524 1.524)))
+      )
+      (property "Footprint" "SOD523" (at 10.16 2.54 0)
+        (effects (font (size 1.524 1.524)) hide)
+      )
+      (property "Datasheet" "" (at 0 -7.62 90)
+        (effects (font (size 1.524 1.524)))
+      )
+      (property "SolderPoints" "2" (at 1.27 7.62 0)
+        (effects (font (size 1.524 1.524)) hide)
+      )
+      (property "SolderPoints_DIP" "0" (at 1.27 5.08 0)
+        (effects (font (size 1.524 1.524)) hide)
+      )
+      (property "ki_keywords" "ESD_protect, Uni, TVS" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_description" "TVS diode, 1-line, Vrwm 3.3V, Vesd 9kV, Cd 2.6pF" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_fp_filters" "SOD523 SOD323+523" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (symbol "PESD3V3U1UB_0_1"
+        (polyline
+          (pts
+            (xy -2.4892 1.9812)
+            (xy 2.4892 1.9812)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 0 -2.54)
+            (xy 0 2.54)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 2.4892 0.4572)
+            (xy 2.4892 1.9812)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 0 1.9812)
+            (xy 2.4892 -1.9812)
+            (xy -2.4892 -1.9812)
+            (xy 0 1.9812)
+          )
+          (stroke (width 0) (type solid))
+          (fill (type none))
+        )
+      )
+      (symbol "PESD3V3U1UB_1_1"
+        (pin passive line (at 0 -7.62 90) (length 5.08)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "A" (effects (font (size 1.27 1.27))))
+        )
+        (pin passive line (at 0 7.62 270) (length 5.08)
+          (name "C" (effects (font (size 1.27 1.27))))
+          (number "C" (effects (font (size 1.27 1.27))))
+        )
+      )
+    )
     (symbol "Resistors:R_0603" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
       (property "Reference" "R" (at 0 6.35 0)
         (effects (font (size 1.524 1.524)))
@@ -1149,24 +1224,38 @@
   (junction (at 52.07 41.91) (diameter 0) (color 0 0 0 0)
     (uuid 7716ae33-30fa-4a11-b0d0-8c13818e6774)
   )
-  (junction (at 228.6 36.83) (diameter 0) (color 0 0 0 0)
+  (junction (at 215.9 60.96) (diameter 0) (color 0 0 0 0)
+    (uuid a2dfd824-48a5-42b4-8189-08adf403bede)
+  )
+  (junction (at 227.33 60.96) (diameter 0) (color 0 0 0 0)
     (uuid baf54f21-9e81-4d5a-ad94-5166e9d6f243)
   )
-  (junction (at 199.39 36.83) (diameter 0) (color 0 0 0 0)
+  (junction (at 227.33 26.67) (diameter 0) (color 0 0 0 0)
     (uuid d7038b9f-6e22-43a9-a2b3-d88f81b6c543)
+  )
+  (junction (at 215.9 26.67) (diameter 0) (color 0 0 0 0)
+    (uuid e18098eb-4a59-4d8c-9f65-ff906538149b)
   )
 
   (no_connect (at 120.65 48.26) (uuid 2484ea7a-6dc8-463f-bb84-21785753e94d))
 
-  (wire (pts (xy 228.6 36.83) (xy 228.6 38.1))
+  (wire (pts (xy 227.33 60.96) (xy 227.33 62.23))
     (stroke (width 0) (type default))
     (uuid 00644fdd-92e1-45d5-9d29-9837cd381fec)
+  )
+  (wire (pts (xy 215.9 82.55) (xy 215.9 78.74))
+    (stroke (width 0) (type default))
+    (uuid 01f60a8a-84a3-4eec-bacd-b12951ec727a)
+  )
+  (wire (pts (xy 215.9 48.26) (xy 215.9 44.45))
+    (stroke (width 0) (type default))
+    (uuid 08df0930-c02a-4f87-bcae-6b8349cd3714)
   )
   (wire (pts (xy 67.31 125.73) (xy 73.66 125.73))
     (stroke (width 0) (type default))
     (uuid 0bf0bfb9-9e66-4f78-b03b-d06f1c7fd24f)
   )
-  (wire (pts (xy 199.39 36.83) (xy 199.39 38.1))
+  (wire (pts (xy 227.33 26.67) (xy 227.33 27.94))
     (stroke (width 0) (type default))
     (uuid 0e4c410b-f90f-418d-879b-1c0570d4112e)
   )
@@ -1182,7 +1271,7 @@
     (stroke (width 0) (type default))
     (uuid 1c70e75b-2283-47db-a5d2-97ed12e9732b)
   )
-  (wire (pts (xy 215.9 36.83) (xy 228.6 36.83))
+  (wire (pts (xy 205.74 60.96) (xy 215.9 60.96))
     (stroke (width 0) (type default))
     (uuid 23cb9186-cd58-4555-9491-1d577f6d6aa6)
   )
@@ -1206,7 +1295,7 @@
     (stroke (width 0) (type default))
     (uuid 448e2e68-f248-4a52-bf0d-bd7ad9855676)
   )
-  (wire (pts (xy 207.01 36.83) (xy 199.39 36.83))
+  (wire (pts (xy 234.95 26.67) (xy 227.33 26.67))
     (stroke (width 0) (type default))
     (uuid 4eafe39f-a73d-496a-a7d0-029b605cc6ae)
   )
@@ -1226,13 +1315,21 @@
     (stroke (width 0) (type default))
     (uuid 59da9573-c55f-4c23-89ad-81f8f8776378)
   )
-  (wire (pts (xy 207.01 58.42) (xy 207.01 54.61))
+  (wire (pts (xy 215.9 29.21) (xy 215.9 26.67))
+    (stroke (width 0) (type default))
+    (uuid 5f9f46cc-0518-4bda-8f39-effbbaebf506)
+  )
+  (wire (pts (xy 234.95 48.26) (xy 234.95 44.45))
     (stroke (width 0) (type default))
     (uuid 68195cab-0ea8-4862-b777-5060a57f64e6)
   )
-  (wire (pts (xy 186.69 36.83) (xy 199.39 36.83))
+  (wire (pts (xy 205.74 26.67) (xy 215.9 26.67))
     (stroke (width 0) (type default))
     (uuid 6ccafac1-7ace-474a-b343-78f971637083)
+  )
+  (wire (pts (xy 215.9 26.67) (xy 227.33 26.67))
+    (stroke (width 0) (type default))
+    (uuid 6e0dc99c-0748-47e3-86b1-0ccac3686446)
   )
   (wire (pts (xy 44.45 125.73) (xy 30.48 125.73))
     (stroke (width 0) (type default))
@@ -1254,7 +1351,7 @@
     (stroke (width 0) (type default))
     (uuid 7bc455e0-bece-4c3b-b5d8-d475653c7a06)
   )
-  (wire (pts (xy 236.22 41.91) (xy 236.22 36.83))
+  (wire (pts (xy 234.95 66.04) (xy 234.95 60.96))
     (stroke (width 0) (type default))
     (uuid 7ebf121e-cc6a-4b74-8e84-166af8b67a7d)
   )
@@ -1274,11 +1371,15 @@
     (stroke (width 0) (type default))
     (uuid 925969f2-0a11-4f43-be50-f93d4785ed8c)
   )
+  (wire (pts (xy 215.9 60.96) (xy 227.33 60.96))
+    (stroke (width 0) (type default))
+    (uuid 9ad1ea13-7cad-4a19-9fad-7ce8868619c5)
+  )
   (wire (pts (xy 52.07 60.96) (xy 54.61 60.96))
     (stroke (width 0) (type default))
     (uuid 9baa7805-1ff5-447e-894e-6fd72cd87037)
   )
-  (wire (pts (xy 207.01 41.91) (xy 207.01 36.83))
+  (wire (pts (xy 234.95 31.75) (xy 234.95 26.67))
     (stroke (width 0) (type default))
     (uuid a90aab86-d4ec-4bcd-b755-02778e3a9393)
   )
@@ -1314,11 +1415,15 @@
     (stroke (width 0) (type default))
     (uuid d789f733-63a2-434f-b617-b80a86694435)
   )
-  (wire (pts (xy 236.22 36.83) (xy 228.6 36.83))
+  (wire (pts (xy 215.9 63.5) (xy 215.9 60.96))
+    (stroke (width 0) (type default))
+    (uuid df079ef3-e67a-4ac5-8c4d-0a91c7e8688b)
+  )
+  (wire (pts (xy 234.95 60.96) (xy 227.33 60.96))
     (stroke (width 0) (type default))
     (uuid e5ee91ee-0cf3-4e21-b12d-64d59f3b6960)
   )
-  (wire (pts (xy 236.22 58.42) (xy 236.22 54.61))
+  (wire (pts (xy 234.95 82.55) (xy 234.95 78.74))
     (stroke (width 0) (type default))
     (uuid e8bb4dd8-9939-429e-99a5-c137bb29a854)
   )
@@ -1344,7 +1449,7 @@
     (uuid 9a88a716-6ab4-498d-b86c-b173b1473427)
   )
 
-  (label "USB_CC1" (at 186.69 36.83 0) (fields_autoplaced)
+  (label "USB_CC1" (at 205.74 26.67 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 134be025-8155-4047-b506-1521c1bb9e0c)
   )
@@ -1352,7 +1457,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 1af741f7-a355-4dc5-b956-ed0a1e79f40f)
   )
-  (label "USB_CC2" (at 215.9 36.83 0) (fields_autoplaced)
+  (label "USB_CC2" (at 205.74 60.96 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 2d0400bc-ad4d-4ae4-9024-1065e2b196f8)
   )
@@ -1427,7 +1532,7 @@
     )
     (pin "~" (uuid 5839a523-819d-45ba-bbb1-a3d0eee08830))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1455,7 +1560,7 @@
     )
     (pin "~" (uuid ec12f873-77da-4403-8903-c42c2632c493))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1490,7 +1595,7 @@
     (pin "1" (uuid 14eb10c5-458a-4783-8a49-7c599ffeeddc))
     (pin "2" (uuid 2dddfdcb-fd51-4a23-837c-6064ac8e80f0))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "R?") (unit 1)
         )
@@ -1518,7 +1623,7 @@
     )
     (pin "~" (uuid c6ba8037-3f25-4461-b972-77ebbf686a8f))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1546,7 +1651,7 @@
     )
     (pin "~" (uuid 2fbe90fa-2072-4833-b301-866f6aa0fb72))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1584,7 +1689,7 @@
     (pin "1" (uuid 4082f7e2-f87e-49a5-ab8d-5169a667bbcc))
     (pin "2" (uuid e65fc2b6-5e5d-4293-af09-8268be9ff7a3))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "C?") (unit 1)
         )
@@ -1633,7 +1738,7 @@
     (pin "B8" (uuid 471e5e83-eb92-4d27-9e46-7e0c47ce96e1))
     (pin "SHLD" (uuid 4e5a086f-0d64-4974-a123-613aef2fd316))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "XS?") (unit 1)
         )
@@ -1668,7 +1773,7 @@
     (pin "1" (uuid 5d65d93c-9b0e-4a0d-a067-9941b928b179))
     (pin "2" (uuid cf086d00-6788-49c6-ac73-a516612be90a))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "R?") (unit 1)
         )
@@ -1696,7 +1801,7 @@
     )
     (pin "~" (uuid bad0668a-26c0-464c-985e-f5f876363551))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -1707,24 +1812,24 @@
     )
   )
 
-  (symbol (lib_id "Power:GND") (at 236.22 58.42 0) (unit 1)
+  (symbol (lib_id "Power:GND") (at 234.95 82.55 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 4bcd5d12-dedc-4b20-8312-d099b8e5ab19)
-    (property "Reference" "#?" (at 234.95 59.69 90)
+    (property "Reference" "#?" (at 233.68 83.82 90)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Value" "GND" (at 237.49 59.69 90)
+    (property "Value" "GND" (at 236.22 83.82 90)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Footprint" "" (at 236.22 58.42 0)
+    (property "Footprint" "" (at 234.95 82.55 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Datasheet" "" (at 236.22 58.42 0)
+    (property "Datasheet" "" (at 234.95 82.55 0)
       (effects (font (size 1.524 1.524)))
     )
     (pin "~" (uuid 1a798917-7fce-43bf-8920-277122ee505a))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "#?") (unit 1)
         )
@@ -1735,37 +1840,74 @@
     )
   )
 
-  (symbol (lib_id "Resistors:R_0603") (at 199.39 48.26 90) (mirror x) (unit 1)
+  (symbol (lib_id "Protection:PESD3V3U1UB") (at 215.9 71.12 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
-    (uuid 4fb0cc11-8d9a-4754-bcb5-ef3876769c7b)
-    (property "Reference" "R?" (at 194.31 45.72 90)
-      (effects (font (size 1.524 1.524)))
+    (uuid 4bf2f4a7-abf2-46f1-bf7d-9e083f93242f)
+    (property "Reference" "VD3" (at 204.47 64.77 0)
+      (effects (font (size 1.524 1.524)) (justify left))
     )
-    (property "Value" "5.1k" (at 194.31 48.26 90)
-      (effects (font (size 1.524 1.524)))
+    (property "Value" "PESD3V3x1UB" (at 199.39 67.31 0)
+      (effects (font (size 1.524 1.524)) (justify left))
     )
-    (property "Footprint" "Resistors:RES0603" (at 203.2 48.26 0)
+    (property "Footprint" "Diodes:SOD523" (at 226.06 68.58 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Datasheet" "" (at 199.39 38.1 0)
+    (property "Datasheet" "" (at 215.9 78.74 90)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Comment" "" (at 452.12 -273.05 0)
+    (property "SolderPoints" "2" (at 217.17 63.5 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "SolderPoints_DIP" "0" (at 217.17 66.04 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "A" (uuid 53046128-6146-4daa-a378-b1c4d69b1bc8))
+    (pin "C" (uuid 8ec16bfc-4b60-4ce6-bf79-ac061ea2a590))
+    (instances
+      (project "MusicBox3"
+        (path "/5e2f406b-b573-4eab-8aa6-d81e92e0f794"
+          (reference "VD3") (unit 1)
+        )
+      )
+      (project "WizardStaff"
+        (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/a59da063-5bf2-4796-8af2-db6dfd2b6c06"
+          (reference "VD12") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Resistors:R_0603") (at 227.33 38.1 90) (mirror x) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 4fb0cc11-8d9a-4754-bcb5-ef3876769c7b)
+    (property "Reference" "R?" (at 222.25 35.56 90)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "Value" "5.1k" (at 222.25 38.1 90)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "Footprint" "Resistors:RES0603" (at 231.14 38.1 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "Datasheet" "" (at 227.33 27.94 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "Comment" "" (at 480.06 -283.21 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Size" "" (at 452.12 -273.05 0)
+    (property "Size" "" (at 480.06 -283.21 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "SolderPoints" "2" (at 452.12 -273.05 0)
+    (property "SolderPoints" "2" (at 480.06 -283.21 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "SolderPoints_DIP" "0" (at 452.12 -273.05 0)
+    (property "SolderPoints_DIP" "0" (at 480.06 -283.21 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Type" "" (at 452.12 -273.05 0)
+    (property "Type" "" (at 480.06 -283.21 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Case" "0603" (at 199.39 48.26 0)
+    (property "Case" "0603" (at 227.33 38.1 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (pin "1" (uuid 9059cf1d-3028-48fa-b8b6-64e6a447ac37))
@@ -1776,7 +1918,7 @@
           (reference "R?") (unit 1)
         )
       )
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "R?") (unit 1)
         )
@@ -1821,7 +1963,7 @@
           (reference "L?") (unit 1)
         )
       )
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "L?") (unit 1)
         )
@@ -1832,24 +1974,54 @@
     )
   )
 
-  (symbol (lib_id "Power:GND") (at 207.01 58.42 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
-    (uuid 5f1e1c84-e703-4991-929b-63e79bc43a1e)
-    (property "Reference" "#?" (at 205.74 59.69 90)
+  (symbol (lib_id "Power:GND") (at 215.9 82.55 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 5d594529-54f3-4ba7-914d-49e87518fc75)
+    (property "Reference" "#U018" (at 217.17 81.28 90)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Value" "GND" (at 208.28 59.69 90)
+    (property "Value" "GND" (at 217.17 83.82 90)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Footprint" "" (at 207.01 58.42 0)
+    (property "Footprint" "" (at 215.9 82.55 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Datasheet" "" (at 207.01 58.42 0)
+    (property "Datasheet" "" (at 215.9 82.55 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (pin "~" (uuid 9da7923c-8fbd-4760-981a-064566a26d20))
+    (instances
+      (project "MusicBox3"
+        (path "/5e2f406b-b573-4eab-8aa6-d81e92e0f794"
+          (reference "#U018") (unit 1)
+        )
+      )
+      (project "WizardStaff"
+        (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/a59da063-5bf2-4796-8af2-db6dfd2b6c06"
+          (reference "#U076") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Power:GND") (at 234.95 48.26 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (uuid 5f1e1c84-e703-4991-929b-63e79bc43a1e)
+    (property "Reference" "#?" (at 233.68 49.53 90)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "Value" "GND" (at 236.22 49.53 90)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "Footprint" "" (at 234.95 48.26 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "Datasheet" "" (at 234.95 48.26 0)
       (effects (font (size 1.524 1.524)))
     )
     (pin "~" (uuid 4f1d41d8-4372-45c2-ab05-7a8331b4b5a5))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "#?") (unit 1)
         )
@@ -1860,37 +2032,37 @@
     )
   )
 
-  (symbol (lib_id "Resistors:R_0603") (at 228.6 48.26 90) (mirror x) (unit 1)
+  (symbol (lib_id "Resistors:R_0603") (at 227.33 72.39 90) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 5f32a6fe-5672-45e3-b385-3bbb197f1389)
-    (property "Reference" "R?" (at 223.52 45.72 90)
+    (property "Reference" "R?" (at 222.25 69.85 90)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Value" "5.1k" (at 223.52 48.26 90)
+    (property "Value" "5.1k" (at 222.25 72.39 90)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Footprint" "Resistors:RES0603" (at 232.41 48.26 0)
+    (property "Footprint" "Resistors:RES0603" (at 231.14 72.39 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Datasheet" "" (at 228.6 38.1 0)
+    (property "Datasheet" "" (at 227.33 62.23 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Comment" "" (at 481.33 -273.05 0)
+    (property "Comment" "" (at 480.06 -248.92 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Size" "" (at 481.33 -273.05 0)
+    (property "Size" "" (at 480.06 -248.92 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "SolderPoints" "2" (at 481.33 -273.05 0)
+    (property "SolderPoints" "2" (at 480.06 -248.92 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "SolderPoints_DIP" "0" (at 481.33 -273.05 0)
+    (property "SolderPoints_DIP" "0" (at 480.06 -248.92 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Type" "" (at 481.33 -273.05 0)
+    (property "Type" "" (at 480.06 -248.92 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Case" "0603" (at 228.6 48.26 0)
+    (property "Case" "0603" (at 227.33 72.39 0)
       (effects (font (size 1.524 1.524)) hide)
     )
     (pin "1" (uuid e4fb52e4-17e6-4750-9a62-b30c0dba39c2))
@@ -1901,7 +2073,7 @@
           (reference "R?") (unit 1)
         )
       )
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "R?") (unit 1)
         )
@@ -1944,7 +2116,7 @@
           (reference "C?") (unit 1)
         )
       )
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "C?") (unit 1)
         )
@@ -1972,7 +2144,7 @@
     )
     (pin "~" (uuid 82c9a87c-0623-4b25-85b7-f7f4a33f91ea))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -2000,7 +2172,7 @@
     )
     (pin "~" (uuid 40dac06b-5501-403f-85f4-4eb5b1e45bad))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -2011,19 +2183,19 @@
     )
   )
 
-  (symbol (lib_id "Power:GND") (at 228.6 58.42 0) (unit 1)
+  (symbol (lib_id "Power:GND") (at 227.33 82.55 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 6c82ab40-3b2a-4244-88fe-2d12ee214d61)
-    (property "Reference" "#U?" (at 229.87 57.15 90)
+    (property "Reference" "#U?" (at 228.6 81.28 90)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Value" "GND" (at 229.87 59.69 90)
+    (property "Value" "GND" (at 228.6 83.82 90)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Footprint" "" (at 228.6 58.42 0)
+    (property "Footprint" "" (at 227.33 82.55 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Datasheet" "" (at 228.6 58.42 0)
+    (property "Datasheet" "" (at 227.33 82.55 0)
       (effects (font (size 1.524 1.524)))
     )
     (pin "~" (uuid 90a32005-fbd5-4bdf-af82-ecf4a0a58ec9))
@@ -2033,7 +2205,7 @@
           (reference "#U?") (unit 1)
         )
       )
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "#U?") (unit 1)
         )
@@ -2044,19 +2216,19 @@
     )
   )
 
-  (symbol (lib_id "Power:GND") (at 199.39 58.42 0) (unit 1)
+  (symbol (lib_id "Power:GND") (at 227.33 48.26 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 8ad03860-e02b-446b-a4db-b600db463eb9)
-    (property "Reference" "#U?" (at 200.66 57.15 90)
+    (property "Reference" "#U?" (at 228.6 46.99 90)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Value" "GND" (at 200.66 59.69 90)
+    (property "Value" "GND" (at 228.6 49.53 90)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Footprint" "" (at 199.39 58.42 0)
+    (property "Footprint" "" (at 227.33 48.26 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Datasheet" "" (at 199.39 58.42 0)
+    (property "Datasheet" "" (at 227.33 48.26 0)
       (effects (font (size 1.524 1.524)))
     )
     (pin "~" (uuid ed3c5142-2986-4603-9aae-abfc9f0bd265))
@@ -2066,7 +2238,7 @@
           (reference "#U?") (unit 1)
         )
       )
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "#U?") (unit 1)
         )
@@ -2077,34 +2249,34 @@
     )
   )
 
-  (symbol (lib_id "Capacitors:C_0603") (at 236.22 48.26 0) (unit 1)
+  (symbol (lib_id "Capacitors:C_0603") (at 234.95 72.39 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 94f61d60-f5ff-4e48-bd14-5ca229c5d738)
-    (property "Reference" "C?" (at 240.03 43.18 0)
+    (property "Reference" "C?" (at 238.76 67.31 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Value" "100p" (at 240.03 45.72 0)
+    (property "Value" "100p" (at 238.76 69.85 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Footprint" "Capacitors:CAP0603" (at 241.3 50.8 0)
+    (property "Footprint" "Capacitors:CAP0603" (at 240.03 74.93 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Datasheet" "" (at 236.22 41.91 0)
+    (property "Datasheet" "" (at 234.95 66.04 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "SolderPoints" "2" (at 233.68 43.18 0)
+    (property "SolderPoints" "2" (at 232.41 67.31 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "SolderPoints_DIP" "0" (at 233.68 45.72 0)
+    (property "SolderPoints_DIP" "0" (at 232.41 69.85 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Size" "0603" (at 237.49 53.34 90)
+    (property "Size" "0603" (at 236.22 77.47 90)
       (effects (font (size 1.524 1.524)) hide)
     )
     (pin "1" (uuid 8e18f536-fe4b-427f-837e-42b4f0d36c63))
     (pin "2" (uuid 4f72ce01-1757-48bd-ae47-adf24410daf3))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "C?") (unit 1)
         )
@@ -2115,34 +2287,71 @@
     )
   )
 
-  (symbol (lib_id "Capacitors:C_0603") (at 207.01 48.26 0) (unit 1)
+  (symbol (lib_id "Protection:PESD3V3U1UB") (at 215.9 36.83 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid a74c4f00-9ec9-45ab-bc0c-f928d08eea73)
+    (property "Reference" "VD3" (at 204.47 30.48 0)
+      (effects (font (size 1.524 1.524)) (justify left))
+    )
+    (property "Value" "PESD3V3x1UB" (at 199.39 33.02 0)
+      (effects (font (size 1.524 1.524)) (justify left))
+    )
+    (property "Footprint" "Diodes:SOD523" (at 226.06 34.29 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "Datasheet" "" (at 215.9 44.45 90)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "SolderPoints" "2" (at 217.17 29.21 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "SolderPoints_DIP" "0" (at 217.17 31.75 0)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (pin "A" (uuid ac41cf8f-7e9f-4e04-bf36-bc1975bc91c1))
+    (pin "C" (uuid d7943306-2ae6-4a7a-a87e-020a9b6335e5))
+    (instances
+      (project "MusicBox3"
+        (path "/5e2f406b-b573-4eab-8aa6-d81e92e0f794"
+          (reference "VD3") (unit 1)
+        )
+      )
+      (project "WizardStaff"
+        (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/a59da063-5bf2-4796-8af2-db6dfd2b6c06"
+          (reference "VD13") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Capacitors:C_0603") (at 234.95 38.1 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid c4ff3dcc-d4a7-4575-a41e-cacab8565283)
-    (property "Reference" "C?" (at 210.82 43.18 0)
+    (property "Reference" "C?" (at 238.76 33.02 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Value" "100p" (at 210.82 45.72 0)
+    (property "Value" "100p" (at 238.76 35.56 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Footprint" "Capacitors:CAP0603" (at 212.09 50.8 0)
+    (property "Footprint" "Capacitors:CAP0603" (at 240.03 40.64 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Datasheet" "" (at 207.01 41.91 0)
+    (property "Datasheet" "" (at 234.95 31.75 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "SolderPoints" "2" (at 204.47 43.18 0)
+    (property "SolderPoints" "2" (at 232.41 33.02 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "SolderPoints_DIP" "0" (at 204.47 45.72 0)
+    (property "SolderPoints_DIP" "0" (at 232.41 35.56 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (property "Size" "0603" (at 208.28 53.34 90)
+    (property "Size" "0603" (at 236.22 43.18 90)
       (effects (font (size 1.524 1.524)) hide)
     )
     (pin "1" (uuid c4916197-6dc9-42cb-b226-0cd73207f2ac))
     (pin "2" (uuid f4fa9757-c033-4d09-9221-e995cf27fe76))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "C?") (unit 1)
         )
@@ -2170,7 +2379,7 @@
     )
     (pin "~" (uuid 4078321e-eed5-49a8-ad5e-79a0d48cdc09))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -2214,7 +2423,7 @@
     (pin "9" (uuid 1eaea156-7e66-4d2e-bcf1-6897e5307479))
     (pin "PAD" (uuid 744fce36-1247-4622-a593-912d217a4dd5))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "DD?") (unit 1)
         )
@@ -2242,7 +2451,7 @@
     )
     (pin "~" (uuid 200b47bc-cf76-45fa-8226-eddc3587f336))
     (instances
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "?") (unit 1)
         )
@@ -2284,12 +2493,42 @@
           (reference "VD?") (unit 1)
         )
       )
-      (project "Torch"
+      (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc"
           (reference "VD?") (unit 1)
         )
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/a59da063-5bf2-4796-8af2-db6dfd2b6c06"
           (reference "VD10") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Power:GND") (at 215.9 48.26 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid edb2f5d3-5971-49ee-a403-a23e24f202e2)
+    (property "Reference" "#U018" (at 217.17 46.99 90)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "Value" "GND" (at 217.17 49.53 90)
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "Footprint" "" (at 215.9 48.26 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (property "Datasheet" "" (at 215.9 48.26 0)
+      (effects (font (size 1.524 1.524)))
+    )
+    (pin "~" (uuid 240f5893-7880-4022-8154-3c3974e4b6a4))
+    (instances
+      (project "MusicBox3"
+        (path "/5e2f406b-b573-4eab-8aa6-d81e92e0f794"
+          (reference "#U018") (unit 1)
+        )
+      )
+      (project "WizardStaff"
+        (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/a59da063-5bf2-4796-8af2-db6dfd2b6c06"
+          (reference "#U078") (unit 1)
         )
       )
     )
