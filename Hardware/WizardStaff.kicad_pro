@@ -552,6 +552,10 @@
     [
       "a59da063-5bf2-4796-8af2-db6dfd2b6c06",
       "USB-C PCB"
+    ],
+    [
+      "1a164853-134f-4c09-841d-af0886232ac2",
+      "LED PCB1"
     ]
   ],
   "text_variables": {}
