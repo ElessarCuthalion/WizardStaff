@@ -555,7 +555,11 @@
     ],
     [
       "1a164853-134f-4c09-841d-af0886232ac2",
-      "LED PCB1"
+      "LED PCB-top"
+    ],
+    [
+      "52bc221c-32dd-45e9-97d6-a9b7bffb45ca",
+      "LED PCB-bottom"
     ]
   ],
   "text_variables": {}
