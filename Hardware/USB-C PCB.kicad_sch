@@ -3680,7 +3680,7 @@
   (symbol (lib_id "Interface:HUSB238_00xDD") (at 144.78 67.31 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 48ff88d3-0c7a-4a33-8e36-a7e4620f8655)
-    (property "Reference" "DD7" (at 144.78 53.34 0)
+    (property "Reference" "DD5" (at 144.78 53.34 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "HUSB238_002DD" (at 144.78 55.88 0)
@@ -3712,7 +3712,7 @@
     (instances
       (project "WizardStaff"
         (path "/a0de7ff8-1129-4693-aab0-ccc516b15afc/a59da063-5bf2-4796-8af2-db6dfd2b6c06"
-          (reference "DD7") (unit 1)
+          (reference "DD5") (unit 1)
         )
       )
     )
