@@ -483,7 +483,27 @@
       },
       {
         "netclass": "wide",
+        "pattern": "*GNDP*"
+      },
+      {
+        "netclass": "wide",
         "pattern": "*+*"
+      },
+      {
+        "netclass": "wide",
+        "pattern": "*/-*"
+      },
+      {
+        "netclass": "wide",
+        "pattern": "*PadRA*"
+      },
+      {
+        "netclass": "wide",
+        "pattern": "*PadGA*"
+      },
+      {
+        "netclass": "wide",
+        "pattern": "*PadBA*"
       },
       {
         "netclass": "wide",
@@ -491,7 +511,7 @@
       },
       {
         "netclass": "wide",
-        "pattern": "*/-*"
+        "pattern": "*UV*"
       }
     ]
   },
