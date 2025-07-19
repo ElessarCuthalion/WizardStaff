@@ -162,7 +162,7 @@
         )
       )
     )
-    (symbol "Graphics:Eldalim" (pin_names (offset 1.016)) (in_bom no) (on_board yes)
+    (symbol "Graphics:Eldalim_partner" (pin_names (offset 1.016)) (in_bom no) (on_board no)
       (property "Reference" "Logo" (at 0 13.97 0)
         (effects (font (size 1.524 1.524)) hide)
       )
@@ -178,13 +178,10 @@
       (property "Sim.Enable" "0" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_keywords" "Logo" (at 0 0 0)
+      (property "ki_keywords" "LogoPartner" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_fp_filters" "Eldalim*" (at 0 0 0)
-        (effects (font (size 1.27 1.27)) hide)
-      )
-      (symbol "Eldalim_0_0"
+      (symbol "Eldalim_partner_0_0"
         (polyline
           (pts
             (xy 6.477 0.2794)
@@ -2178,8 +2175,8 @@
     )
   )
 
-  (symbol (lib_id "Graphics:Eldalim") (at 162.56 185.42 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no)
+  (symbol (lib_id "Graphics:Eldalim_partner") (at 162.56 185.42 0) (unit 1)
+    (in_bom no) (on_board no) (dnp no)
     (uuid 4c4cfcfe-c304-47a9-be6e-3eb66ce9d67b)
     (property "Reference" "Logo?" (at 162.56 171.45 0)
       (effects (font (size 1.524 1.524)) hide)
@@ -2191,7 +2188,10 @@
       (effects (font (size 1.524 1.524)) hide)
     )
     (property "Datasheet" "" (at 162.56 185.42 0)
-      (effects (font (size 1.524 1.524)))
+      (effects (font (size 1.524 1.524)) hide)
+    )
+    (property "Sim.Enable" "0" (at 162.56 185.42 0)
+      (effects (font (size 1.27 1.27)) hide)
     )
     (instances
       (project "WizardStaff"
