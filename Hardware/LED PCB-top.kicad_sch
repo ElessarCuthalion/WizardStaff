@@ -1926,7 +1926,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 53dc9751-e064-45d0-91a8-c55822a81a25)
   )
-  (text "Vf at If 350mA for GT-3535RGB-3BC0-SA26M | Rlim at Vmax 4.2V\nR: 2.1V | 6r\nG: 3.1V | 3r\nB: 3.1V | 3r\n\nIf 200mA (on graph)\nR: 2.35V | 9.3r\nG: 3.25V | 4.75r\nB: 3.25V | 4.75r"
+  (text "Vf at If 350mA for GT-3535RGB-3BC0-SA26M | Rlim at Vmax 4.2V\nR: 2.1V | 6r\nG: 3.1V | 3r\nB: 3.1V | 3r (0.37W)\n\nIf 200mA (on graph)\nR: 2.35V | 9.3r\nG: 3.25V | 4.75r\nB: 3.25V | 4.75r (0.18W)"
     (at 63.5 156.21 0)
     (effects (font (size 1.5 1.5)) (justify left bottom))
     (uuid bcd29b49-c5bd-4d41-8816-8978605af645)
