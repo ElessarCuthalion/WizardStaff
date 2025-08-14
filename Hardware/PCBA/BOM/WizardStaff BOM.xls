@@ -122,7 +122,7 @@
    </Row>
    <Row ss:AutoFitHeight="0">
     <Cell ss:StyleID="s22"><Data ss:Type="String">C3-C5, C7, C14, C16, C24, C25, C27, C29-C31, C36, C37, C39, C40, C42, C44, C45, C48, C54, C60-C66</Data></Cell>
-    <Cell ss:StyleID="s28"><Data ss:Type="String">CC0603KRX7R6BB104</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">CC0402KRX7R6BB104</Data></Cell>
     <Cell ss:StyleID="s26"><Data ss:Type="Number">28</Data></Cell>
     <Cell ss:StyleID="s22"><Data ss:Type="String">0.1uF</Data></Cell>
     <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0402</Data></Cell>
@@ -177,7 +177,7 @@
    </Row>
    <Row ss:AutoFitHeight="0">
     <Cell ss:StyleID="s22"><Data ss:Type="String">C15</Data></Cell>
-    <Cell ss:StyleID="s28"><Data ss:Type="String">CC0603KRX7R6BB154</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">CC0402KRX7R6BB154</Data></Cell>
     <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="s22"><Data ss:Type="String">0.15uF</Data></Cell>
     <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0402</Data></Cell>
@@ -235,7 +235,7 @@
    </Row>
    <Row ss:AutoFitHeight="0">
     <Cell><Data ss:Type="String">C57, C58</Data></Cell>
-    <Cell ss:StyleID="s28"><Data ss:Type="String">CC0603GRNPO9BN331</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">CC0402GRNPO9BN331</Data></Cell>
     <Cell ss:StyleID="s26"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="s22"><Data ss:Type="String">330pF</Data></Cell>
     <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0402</Data></Cell>
@@ -527,7 +527,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">R22, R28</Data></Cell>
-    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-0720RL</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0805FR-0720RL</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">20r</Data></Cell>
     <Cell><Data ss:Type="String">RES0805</Data></Cell>
@@ -543,7 +543,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">R24, R27, R41</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0603FR-07100KL</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-07100KL</Data></Cell>
     <Cell><Data ss:Type="Number">3</Data></Cell>
     <Cell><Data ss:Type="String">100k</Data></Cell>
     <Cell><Data ss:Type="String">RES0402</Data></Cell>
@@ -631,7 +631,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">R45</Data></Cell>
-    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0603FR-07180KL</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-07180KL</Data></Cell>
     <Cell><Data ss:Type="Number">1</Data></Cell>
     <Cell><Data ss:Type="String">180k</Data></Cell>
     <Cell><Data ss:Type="String">RES0402</Data></Cell>
@@ -770,8 +770,8 @@
    <Panes>
     <Pane>
      <Number>3</Number>
-     <ActiveRow>59</ActiveRow>
-     <ActiveCol>4</ActiveCol>
+     <ActiveRow>45</ActiveRow>
+     <ActiveCol>1</ActiveCol>
     </Pane>
    </Panes>
    <ProtectObjects>False</ProtectObjects>
