@@ -65,7 +65,7 @@
       36,
       40
     ],
-    "visible_layers": "0001110_80000001",
+    "visible_layers": "0001120_80000001",
     "zone_display_mode": 0
   },
   "meta": {
@@ -74,6 +74,18 @@
   },
   "project": {
     "files": [
+      {
+        "name": "WizardStaff.kicad_sch",
+        "open": false,
+        "window": {
+          "display": 1,
+          "maximized": true,
+          "pos_x": 1592,
+          "pos_y": -8,
+          "size_x": 1936,
+          "size_y": 1056
+        }
+      },
       {
         "name": "WizardStaff.kicad_pcb",
         "open": false,

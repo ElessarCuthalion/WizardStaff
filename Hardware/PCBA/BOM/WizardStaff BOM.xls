@@ -471,19 +471,19 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">R4, R5</Data></Cell>
-    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-07470RL</Data></Cell>
-    <Cell><Data ss:Type="Number">2</Data></Cell>
-    <Cell><Data ss:Type="String">470r</Data></Cell>
-    <Cell><Data ss:Type="String">RES0402</Data></Cell>
-    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
-   </Row>
-   <Row>
-    <Cell><Data ss:Type="String">R39, R40</Data></Cell>
     <Cell><Data ss:Type="String">DNP</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">470r</Data></Cell>
     <Cell><Data ss:Type="String">RES0402</Data></Cell>
     <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R39, R40</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-07470RL</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">470r</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">R6, R7</Data></Cell>
@@ -770,8 +770,8 @@
    <Panes>
     <Pane>
      <Number>3</Number>
-     <ActiveRow>45</ActiveRow>
-     <ActiveCol>1</ActiveCol>
+     <ActiveRow>43</ActiveRow>
+     <ActiveCol>3</ActiveCol>
     </Pane>
    </Panes>
    <ProtectObjects>False</ProtectObjects>
