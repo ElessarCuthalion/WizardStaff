@@ -413,7 +413,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.2,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -423,14 +423,14 @@
         "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
+        "track_width": 0.2,
         "via_diameter": 0.7,
         "via_drill": 0.3,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.2,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -483,10 +483,6 @@
       },
       {
         "netclass": "wide",
-        "pattern": "*GNDP*"
-      },
-      {
-        "netclass": "wide",
         "pattern": "*+*"
       },
       {
@@ -495,23 +491,11 @@
       },
       {
         "netclass": "wide",
-        "pattern": "*PadRA*"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "*PadGA*"
-      },
-      {
-        "netclass": "wide",
-        "pattern": "*PadBA*"
-      },
-      {
-        "netclass": "wide",
         "pattern": "*GND*"
       },
       {
         "netclass": "wide",
-        "pattern": "*UV*"
+        "pattern": "*_OUT*"
       }
     ]
   },
@@ -520,7 +504,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "Armlet.net",
-      "specctra_dsn": "WizardStaff.dsn",
+      "specctra_dsn": "LED large PCB-bottom.dsn",
       "step": "",
       "vrml": ""
     },
