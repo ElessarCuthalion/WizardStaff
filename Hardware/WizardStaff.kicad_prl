@@ -90,12 +90,12 @@
         "name": "WizardStaff.kicad_pcb",
         "open": false,
         "window": {
-          "display": 0,
+          "display": 1,
           "maximized": true,
-          "pos_x": -8,
+          "pos_x": 1592,
           "pos_y": -8,
-          "size_x": 1616,
-          "size_y": 876
+          "size_x": 1600,
+          "size_y": 794
         }
       }
     ]
