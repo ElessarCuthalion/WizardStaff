@@ -3002,6 +3002,11 @@
     (effects (font (size 6 6)) (justify left bottom))
     (uuid d94b7677-ea81-4db7-99c9-083847e5b6f0)
   )
+  (text "адаптировать под светодиоды \"Epistar\" GRB\n\nпорядок посылки в WS2811F RGB -> поменять местами R и G"
+    (at 152.4 223.52 0)
+    (effects (font (size 5 5)) (justify left bottom))
+    (uuid f774d99c-fe9b-4642-9bd7-247f5ebae53c)
+  )
 
   (label "G_PWM5" (at 128.27 36.83 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -4707,10 +4712,10 @@
     )
     (pin "2" (uuid 155befbf-461a-44cf-ae4e-3ee3498c5858))
     (pin "6" (uuid d6f71860-6df6-4d30-8a0e-daa81ce83e57))
-    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e064))
+    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e065))
     (pin "1" (uuid bddcd925-bc1f-42bc-8544-294ae7c93a51))
-    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba6b))
-    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57d9))
+    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba6c))
+    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57da))
     (instances
       (project "LED large PCB-bottom"
         (path "/77cec188-e835-4e89-82e5-6b0c5e6b412b"
@@ -5020,10 +5025,10 @@
     )
     (pin "2" (uuid ac8b69a1-c9cb-4190-b2e4-52c322e441e4))
     (pin "6" (uuid 01f2ef7a-ab4e-40c7-8047-61761d9575bc))
-    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e065))
+    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e066))
     (pin "1" (uuid 07f49e40-d14b-4f28-8d44-449e4b9e93d4))
-    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba6c))
-    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57da))
+    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba6d))
+    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57db))
     (instances
       (project "LED large PCB-bottom"
         (path "/77cec188-e835-4e89-82e5-6b0c5e6b412b"
@@ -5242,10 +5247,10 @@
     )
     (pin "2" (uuid c1ffa75b-9db4-42e3-bbbf-c72e35882624))
     (pin "6" (uuid 089013ba-acfd-4aaa-9f6d-e41107725e71))
-    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e066))
+    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e067))
     (pin "1" (uuid 8bf7dfd9-91ed-4e66-96a3-d9125f24661a))
-    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba6d))
-    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57db))
+    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba6e))
+    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57dc))
     (instances
       (project "LED large PCB-bottom"
         (path "/77cec188-e835-4e89-82e5-6b0c5e6b412b"
@@ -5610,10 +5615,10 @@
     (property "SolderPoints_DIP" "0" (at 370.84 115.57 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e56249))
-    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc324530143))
+    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e5624d))
+    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc324530147))
     (pin "4" (uuid bdebc530-335b-4e20-b7d8-1ef1a3407401))
-    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7aef))
+    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af3))
     (pin "3" (uuid 138b0eec-ccad-4d0b-a4fa-b9ebafc79b8f))
     (pin "5" (uuid 34995617-b33f-45c0-bdba-549319fdaf24))
     (instances
@@ -5728,10 +5733,10 @@
     (property "SolderPoints_DIP" "0" (at 307.34 161.29 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e5624c))
-    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc324530146))
+    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e5624e))
+    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc324530148))
     (pin "4" (uuid 12379024-55e3-4207-8ded-e10284ac4373))
-    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af2))
+    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af4))
     (pin "3" (uuid e83d9acf-c629-42e1-9629-30896766ae10))
     (pin "5" (uuid ee7b02f0-d169-4e3e-b6d1-972fd8d2cc04))
     (instances
@@ -6107,10 +6112,10 @@
     (property "SolderPoints_DIP" "0" (at 243.84 115.57 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e5624d))
-    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc324530147))
+    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e5624f))
+    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc324530149))
     (pin "4" (uuid 1e8fc688-b2fe-45b5-9de8-6a71d2dbfb76))
-    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af3))
+    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af5))
     (pin "3" (uuid 799ffa0b-f472-49a9-9aa3-2eb1a5555bfc))
     (pin "5" (uuid b39724f2-a7cd-45d4-8f7a-47aadfa68d52))
     (instances
@@ -6264,10 +6269,10 @@
     )
     (pin "2" (uuid f35a8dc8-ba6c-4c18-892d-688f1c69b0d3))
     (pin "6" (uuid b3d3aeef-202f-41ac-b2fc-6a2e34bdce9e))
-    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e067))
+    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e069))
     (pin "1" (uuid 9cb33f8d-eda7-495d-bc78-37dde8036141))
-    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba6e))
-    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57dc))
+    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba70))
+    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57de))
     (instances
       (project "LED large PCB-bottom"
         (path "/77cec188-e835-4e89-82e5-6b0c5e6b412b"
@@ -6426,10 +6431,10 @@
     (property "SolderPoints_DIP" "0" (at 243.84 161.29 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e5624e))
-    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc324530148))
+    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e56251))
+    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc32453014b))
     (pin "4" (uuid 196ccc07-0d57-484f-b357-abff6d13739f))
-    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af4))
+    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af7))
     (pin "3" (uuid c619355c-3970-47f8-8081-e36cd1de7fa8))
     (pin "5" (uuid d1118a3b-8e9c-4c7e-9966-d3d3c975a092))
     (instances
@@ -6514,10 +6519,10 @@
     )
     (pin "2" (uuid 9fd2650d-0007-4a08-9e75-fd2e6b2302b4))
     (pin "6" (uuid cfb1102b-bca6-45be-a910-0c04bde2625a))
-    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e068))
+    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e06a))
     (pin "1" (uuid b61c7750-65bb-4f7e-8bea-9b335a9a0cc0))
-    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba6f))
-    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57dd))
+    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba71))
+    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57df))
     (instances
       (project "LED large PCB-bottom"
         (path "/77cec188-e835-4e89-82e5-6b0c5e6b412b"
@@ -6692,10 +6697,10 @@
     (property "SolderPoints_DIP" "0" (at 180.34 161.29 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e5624f))
-    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc324530149))
+    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e56252))
+    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc32453014c))
     (pin "4" (uuid 1b005fc2-5e12-4147-ab6c-e367b49c3662))
-    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af5))
+    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af8))
     (pin "3" (uuid 7a20ee36-6bdc-4daa-8205-e1f1cec130c5))
     (pin "5" (uuid e7915338-c162-4d7b-9126-00d5d3a5d5ed))
     (instances
@@ -6758,10 +6763,10 @@
     (property "SolderPoints_DIP" "0" (at 307.34 62.23 0)
       (effects (font (size 1.524 1.524)) hide)
     )
-    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e56250))
-    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc32453014a))
+    (pin "2" (uuid be01fa30-ba91-4c44-ad05-ddcf76e56253))
+    (pin "6" (uuid 08085152-7350-45da-aa3d-0dc32453014d))
     (pin "4" (uuid 44640689-af3b-48ce-997b-ba6dfe60c198))
-    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af6))
+    (pin "1" (uuid dfbb7f48-b4e1-4476-bcaf-c23b84af7af9))
     (pin "3" (uuid 77f956b8-0c23-43af-93d2-0c7f33fda4ca))
     (pin "5" (uuid 0e0b5adf-9ad9-4667-b8b6-f234dafcc22b))
     (instances
@@ -7054,10 +7059,10 @@
     )
     (pin "2" (uuid 8819ab51-1f32-4d9d-885f-2636c0727e45))
     (pin "6" (uuid d13c9e7e-f340-4f33-aced-7aea9273088a))
-    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e069))
+    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e06b))
     (pin "1" (uuid 5a369331-e546-47ca-830e-c828554b02de))
-    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba70))
-    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57de))
+    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba72))
+    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57e0))
     (instances
       (project "LED large PCB-bottom"
         (path "/77cec188-e835-4e89-82e5-6b0c5e6b412b"
@@ -7185,10 +7190,10 @@
     )
     (pin "2" (uuid a2e2de6c-ea95-48d7-a591-33b1a45ce65b))
     (pin "6" (uuid 5c056faf-535d-4b1b-9870-330f00c976e6))
-    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e065))
+    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e06c))
     (pin "1" (uuid 5ffcd0b8-8d90-430a-b03d-32007638e192))
-    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba6c))
-    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57da))
+    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba73))
+    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57e1))
     (instances
       (project "LED large PCB-bottom"
         (path "/77cec188-e835-4e89-82e5-6b0c5e6b412b"
@@ -7314,10 +7319,10 @@
     )
     (pin "2" (uuid 13f411b6-a495-432b-97f5-98eef10266ee))
     (pin "6" (uuid 7cdb655b-494c-4c1b-884d-1f6bc2467b86))
-    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e06a))
+    (pin "4" (uuid 273043ea-a37e-4bef-830c-d0136a51e06d))
     (pin "1" (uuid 7c517a28-45ec-4477-bdb4-9694bcbf73ab))
-    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba71))
-    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57df))
+    (pin "3" (uuid 39f98f13-be21-44ab-8354-c8912d85ba74))
+    (pin "5" (uuid 2bc9bd13-25ae-4356-87aa-773f973b57e2))
     (instances
       (project "LED large PCB-bottom"
         (path "/77cec188-e835-4e89-82e5-6b0c5e6b412b"
