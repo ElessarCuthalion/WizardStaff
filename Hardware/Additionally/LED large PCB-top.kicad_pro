@@ -423,7 +423,7 @@
         "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.5,
         "via_diameter": 0.7,
         "via_drill": 0.3,
         "wire_width": 6
@@ -457,7 +457,7 @@
         "name": "wide wide",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 1.0,
+        "track_width": 0.8,
         "via_diameter": 0.7,
         "via_drill": 0.3,
         "wire_width": 6
@@ -479,7 +479,7 @@
       },
       {
         "netclass": "wide wide",
-        "pattern": "*VCCin*"
+        "pattern": "*UV*"
       },
       {
         "netclass": "wide",
@@ -500,7 +500,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "Armlet.net",
-      "specctra_dsn": "RadioModule.dsn",
+      "specctra_dsn": "LED large PCB-top.dsn",
       "step": "",
       "vrml": ""
     },
