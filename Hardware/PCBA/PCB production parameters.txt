@@ -1,0 +1,11 @@
+﻿Project name "WizardStaff"
+
+PCB Base Material: FR-4
+Layers: 4 Layers
+PCB Dimensions: 165.5x18 mm
+PCB Thickness: 1.6 mm
+Copper Thickness: 35 um (1oz)
+PCB Color (Solder Mask): Green
+Silkscreen legend color: White
+Surface Finishing: HASL
+Testing: Fly Probe Testing (E-test)

@@ -1,0 +1,781 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>Elessar Cuthalion</LastAuthor>
+  <Created>2018-01-18T18:57:57Z</Created>
+  <LastSaved>2025-07-20T23:00:48Z</LastSaved>
+  <Version>11.9999</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>10875</WindowHeight>
+  <WindowWidth>20865</WindowWidth>
+  <WindowTopX>2415</WindowTopX>
+  <WindowTopY>435</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s21" ss:Name="Гиперссылка">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" ss:Color="#0000FF"
+    ss:Underline="Single"/>
+  </Style>
+  <Style ss:ID="s22">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s23">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s24">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s25">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s26">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+  </Style>
+  <Style ss:ID="s27">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s28">
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s29">
+   <Borders/>
+  </Style>
+  <Style ss:ID="s30">
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s32" ss:Parent="s21">
+   <Borders/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s33">
+   <Borders/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s34">
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s37">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="BOM">
+  <Table ss:ExpandedColumnCount="7" ss:ExpandedRowCount="79" x:FullColumns="1"
+   x:FullRows="1" ss:DefaultColumnWidth="45.75">
+   <Column ss:AutoFitWidth="0" ss:Width="158.25"/>
+   <Column ss:StyleID="s22" ss:AutoFitWidth="0" ss:Width="160.5"/>
+   <Column ss:StyleID="s23" ss:AutoFitWidth="0" ss:Width="44.25"/>
+   <Column ss:AutoFitWidth="0" ss:Width="120.75"/>
+   <Column ss:AutoFitWidth="0" ss:Width="170.25"/>
+   <Column ss:StyleID="s22" ss:AutoFitWidth="0" ss:Width="349.5"/>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s24"><Data ss:Type="String">Designator</Data></Cell>
+    <Cell ss:StyleID="s24"><Data ss:Type="String">Manufacturer Part Number</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">Quantity</Data></Cell>
+    <Cell ss:StyleID="s24"><Data ss:Type="String">Value</Data></Cell>
+    <Cell ss:StyleID="s24"><Data ss:Type="String">Case</Data></Cell>
+    <Cell ss:StyleID="s24"><Data ss:Type="String">Comment</Data></Cell>
+    <Cell ss:StyleID="s24"><Data ss:Type="String">Link</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C1, C2</Data></Cell>
+    <Cell><Data ss:Type="String">CC0603KRX7R9BB473</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">47nF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0603</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any capacitor 0603 EIA case, x7r or np0 isolator</Data></Cell>
+    <Cell ss:StyleID="s28"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C3-C5, C7, C14, C16, C24, C25, C27, C29-C31, C36, C37, C39, C40, C42, C44, C45, C48, C54, C60-C66</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">CC0402KRX7R6BB104</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">28</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">0.1uF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any capacitor 0402 EIA case, x7r isolator</Data></Cell>
+    <Cell ss:StyleID="s22"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C6, C10</Data></Cell>
+    <Cell><Data ss:Type="String">CC0805KKX5R7BB106</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s29"><Data ss:Type="String">10uF 16V</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0805</Data></Cell>
+    <Cell><Data ss:Type="String">any capacitor 0805 EIA case, x5r or x7r isolator, voltage 16V or more</Data></Cell>
+    <Cell ss:StyleID="s22"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C8, C9, C18, C28, C33, C35, C43, C47, C50</Data></Cell>
+    <Cell ss:HRef="https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_YAGEO-CC0603KRX5R6BB106_C326057.html"><Data
+      ss:Type="String">CC0603KRX5R6BB106</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">9</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">10uF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0603</Data></Cell>
+    <Cell><Data ss:Type="String">any capacitor 0603 EIA case, x5r or x7r isolator, voltage 6.3V or more</Data></Cell>
+    <Cell ss:StyleID="s22"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C11, C32, C52</Data></Cell>
+    <Cell><Data ss:Type="String">CC0402KRX7R9BB103</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="String">10nF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0402</Data></Cell>
+    <Cell><Data ss:Type="String">any capacitor 0402 EIA case, np0 or c0g isolator</Data></Cell>
+    <Cell ss:StyleID="s22"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C12</Data></Cell>
+    <Cell><Data ss:Type="String">CC0805KKX5R7BB105</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">1uF 16V</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0805</Data></Cell>
+    <Cell><Data ss:Type="String">any capacitor 0805 EIA case, x5r or x7r isolator, voltage 16V or more</Data></Cell>
+    <Cell ss:StyleID="s22"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C13, C26, C41, C46, C49, C59</Data></Cell>
+    <Cell><Data ss:Type="String">CC0402KRX5R6BB105</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">1uF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0402</Data></Cell>
+    <Cell><Data ss:Type="String">any capacitor 0402 EIA case, x5r or x7r or np0 isolator</Data></Cell>
+    <Cell ss:StyleID="s22"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C15</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">CC0402KRX7R6BB154</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">0.15uF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any capacitor 0402 EIA case, x7r isolator</Data></Cell>
+    <Cell ss:StyleID="s22"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C17, C19</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">DNP</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s29"><Data ss:Type="String">0.1uF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0603</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+    <Cell ss:StyleID="s22"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C20, C23, C51</Data></Cell>
+    <Cell><Data ss:Type="String">CC0805MKX5R6BB226</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">22uF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0805</Data></Cell>
+    <Cell><Data ss:Type="String">any capacitor 0805 EIA case, x5r or x7r isolator, voltage 6.3V or more</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C21</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">DNP</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">1uF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0603</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C22, C38</Data></Cell>
+    <Cell><Data ss:Type="String">CC0402KRX5R6BB475</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">4.7uF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any capacitor 0402 EIA case, x5r or x7r isolator, voltage 6.3V or more</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s22"><Data ss:Type="String">C34</Data></Cell>
+    <Cell><Data ss:Type="String">CC1206MKX5R6BB476</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">47uF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP1206</Data></Cell>
+    <Cell><Data ss:Type="String">any capacitor 1206 EIA case, x5r or x7r isolator, voltage 6.3V or more</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">C53, C55</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">DNP</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">18pF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0603</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">C57, C58</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">CC0402GRNPO9BN331</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">330pF</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">CAP0402</Data></Cell>
+    <Cell><Data ss:Type="String">any capacitor 0402 EIA case, np0 or c0g isolator</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DA1</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">AT42QT1011-TSHR</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">AT42QT1011</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">SOT23-6</Data></Cell>
+    <Cell ss:StyleID="s28"/>
+    <Cell ss:StyleID="s32" ss:HRef="https://lcsc.com/product-detail/Touch-Sensors_MICROCHIP-AT42QT1011-TSHR_C112956.html"><Data
+      ss:Type="String">https://lcsc.com/product-detail/Touch-Sensors_MICROCHIP-AT42QT1011-TSHR_C112956.html</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DA2</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">DNP</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">AT42QT1011</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">SOT23-6</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DA3</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">MP2617BGL</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">MP2617B</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">FCQFN20</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">MP2617BGL-P or MP2617BGL-Z</Data></Cell>
+    <Cell ss:StyleID="s32" ss:HRef="https://eu.mouser.com/ProductDetail/Monolithic-Power-Systems-MPS/MP2617BGL-P?qs=IW9Tsl75qsVicCXRSj7%2FvQ%3D%3D"><Data
+      ss:Type="String">https://eu.mouser.com/ProductDetail/Monolithic-Power-Systems-MPS/MP2617BGL-P?qs=IW9Tsl75qsVicCXRSj7%2FvQ%3D%3D</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DA4</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">M74VHC1GT125DT1G</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">M74VHC1GT125</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">SOT23-5</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">or MC74VHC1GT125DT1</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DA5</Data></Cell>
+    <Cell ss:StyleID="s34"><Data ss:Type="String">PAM2804AAB010</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">PAM2804</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">SOT23-5</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">or PAM2804AAB010(MS) or TPAM2804AAB010</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DA6</Data></Cell>
+    <Cell ss:StyleID="s34"><Data ss:Type="String">MCP1700T-3302E</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">MCP1700</Data></Cell>
+    <Cell><Data ss:Type="String">SOT23-3</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">or MCP1700T-3302E/TT</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DA7-DA12</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">WS2811F</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">WS2811F</Data></Cell>
+    <Cell><Data ss:Type="String">FSOP8</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">or WS2811F-W</Data></Cell>
+    <Cell ss:StyleID="s21" ss:HRef="https://lcsc.com/product-detail/LED-Drivers_Worldsemi-WS2811F_C5446692.html"><Data
+      ss:Type="String">https://lcsc.com/product-detail/LED-Drivers_Worldsemi-WS2811F_C5446692.html</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DD1</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">LIS3DHTR</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">LIS3DH</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">LGA16_3x3_5.3</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">or LIS3DHHTR</Data></Cell>
+    <Cell ss:StyleID="s32" ss:HRef="https://lcsc.com/product-detail/Accelerometers_ST-LIS3DHTR_C15134.html"><Data
+      ss:Type="String">https://lcsc.com/product-detail/Accelerometers_ST-LIS3DHTR_C15134.html</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DD2</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">LSM6DS3</Data></Cell>
+    <Cell><Data ss:Type="String">LGA14_3x2.5</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DD3</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">LIS3MDLTR</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">LIS3MDL</Data></Cell>
+    <Cell><Data ss:Type="String">LGA12_2x2</Data></Cell>
+    <Cell ss:StyleID="s28"/>
+    <Cell ss:StyleID="s32" ss:HRef="https://lcsc.com/product-detail/3D-Magnetic-Sensors_ST-LIS3MDLTR_C478483.html"><Data
+      ss:Type="String">https://lcsc.com/product-detail/3D-Magnetic-Sensors_ST-LIS3MDLTR_C478483.html</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DD4</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">STM32F072CBT6</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">STM32F072CxTx</Data></Cell>
+    <Cell><Data ss:Type="String">LQFP48</Data></Cell>
+    <Cell ss:StyleID="s28"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">DD5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">HUSB238_002DD</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">HUSB238</Data></Cell>
+    <Cell><Data ss:Type="String">DFN10</Data></Cell>
+    <Cell ss:StyleID="s30"/>
+    <Cell ss:StyleID="s32" ss:HRef="https://lcsc.com/product-detail/USB-Converters_Hynetek-HUSB238_002DD_C7471904.html"><Data
+      ss:Type="String">https://lcsc.com/product-detail/USB-Converters_Hynetek-HUSB238_002DD_C7471904.html</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">fus2, fus4, fus6-fus8</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="String">0r</Data></Cell>
+    <Cell><Data ss:Type="String">FuseSolder</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">fus1, fus3, fus5, fus9, fus10</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">RC0402FR-070RL</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="String">0r</Data></Cell>
+    <Cell><Data ss:Type="String">FuseSolder</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">HL1</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">RED</Data></Cell>
+    <Cell><Data ss:Type="String">LED0603</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">HL2</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">GREEN</Data></Cell>
+    <Cell><Data ss:Type="String">LED0603</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">HL3</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">KPT-1608SURCK</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">RED</Data></Cell>
+    <Cell><Data ss:Type="String">LED0603</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">any red LED 0603 EIA case, 60-120 mcd at If 20 mA and Vf 1.8-2.5V</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">HL4</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">KPT-1608LVZGCK</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">GREEN</Data></Cell>
+    <Cell><Data ss:Type="String">LED0603</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">any green LED 0603 EIA case, 60-120 mcd at If 20 mA and Vf 1.8-2.5V</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">HL5-HL10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">GT-3535RGB-3BC0-SA26M</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">YLL-TCT35RGB</Data></Cell>
+    <Cell><Data ss:Type="String">HRGB_3535-6_BGR+PAD</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">or YLL-TCT35RGB or GT-3535AT1-3020-SA26M or GT-3535AT1-3020-OSL20M</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">HL11</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">XL-TD3838UVA1-A4</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">GD-3535P365</Data></Cell>
+    <Cell><Data ss:Type="String">HLED_3535_XP-L+PAD</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">or GD-3535P365-1CC0-S1E5PB or JH-3535V6G45-T8A-370 or JH-3535V12G45-365</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">L1</Data></Cell>
+    <Cell><Data ss:Type="String">DLW21SN900</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">DLW21SN900</Data></Cell>
+    <Cell><Data ss:Type="String">Choke_DLW21SN</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">or DLW21SN900SQ2</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">L2</Data></Cell>
+    <Cell><Data ss:Type="String">PBY321611T-601Y-N</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">0.6k 2A at 100MHz</Data></Cell>
+    <Cell ss:StyleID="s29"><Data ss:Type="String">Bead_1206</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">or MH3261-601Y (600r at 100 MHz) or BLM31PG601SN1 (600r at 100 MHz) or CBM321609U102T (1k 2A at 100MHz)</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">L3, L5, L6</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">BLM15AG102SN1D</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">1k 0.2A at 1kHz</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">Bead_0402</Data></Cell>
+    <Cell ss:StyleID="s28"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">L4</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">NR6045-2R2MTSX01</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">2.2uH</Data></Cell>
+    <Cell><Data ss:Type="String">IND_6.7x6.7_6D28</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">or SMNR6045-2R2MT or SNR6045-2R2MT or SNR6045-2R2MT</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">L7</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">SWPA5020S4R7MT</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">4.7uH</Data></Cell>
+    <Cell><Data ss:Type="String">IND_4.7x4.7_4D28</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">or MWSA0402S-4R7MT or YPRH4D28-4R7M or XRRH4D28-4R7M or YPRH4D28-4R7M</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">R1, R2</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0603FR-072K2L</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">2.2k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0603</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0603 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="String">R3, R8, R13, R14, R16-R21, R30, R33</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0402FR-0710KL</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="String">10k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R4, R5</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">470r</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R39, R40</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-07470RL</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">470r</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R6, R7</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0402FR-0751RL</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">51r</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R9</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-07750RL</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">750r</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R10, R11</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0402FR-074K7L</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">4.7k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R12</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0402FR-0716KL</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">16k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R15</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0402FR-0720KL</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">20k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R22, R28</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0805FR-0720RL</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">20r</Data></Cell>
+    <Cell><Data ss:Type="String">RES0805</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0805 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R23, R29, R32, R46-R64</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0402FR-071KL</Data></Cell>
+    <Cell><Data ss:Type="Number">22</Data></Cell>
+    <Cell><Data ss:Type="String">1k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R24, R27, R41</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-07100KL</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="String">100k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R25</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">100k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R26</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0402FR-0730RL</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">30r</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R31</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RL0805FR-070R2L</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">200mR</Data></Cell>
+    <Cell><Data ss:Type="String">RES0805</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0805 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R34</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">1k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0603</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R35, R36</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">5.1k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R37</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0402FR-0710RL</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">10r</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R38</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">1.5k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R42</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-076K2L</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">6.2k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R43</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">RC0402FR-0722KL</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">22k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R44</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-07220KL</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">220k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">R45</Data></Cell>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">RC0402FR-07180KL</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">180k</Data></Cell>
+    <Cell><Data ss:Type="String">RES0402</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">any resistor 0402 EIA case size 1% tolerance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VD1, VD2, VD5, VD6, VD14, VD15</Data></Cell>
+    <Cell><Data ss:Type="String">PESD3V3U1UB,115</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">PESD3V3U1UB</Data></Cell>
+    <Cell><Data ss:Type="String">SOD523</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VD3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">TPCM1213A-02SR</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">CM1213A−02SR</Data></Cell>
+    <Cell><Data ss:Type="String">SOT143</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">or CM1213A−02SR or SZCM1213A−02SR or D1213A-02SR-7TCT or PRTR5V0U2X.215</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VD4</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">PESD12VS1UB.115</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">PESD12VS1UB</Data></Cell>
+    <Cell><Data ss:Type="String">SOD523</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VD7, VD8</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">PESD3V3U1UB</Data></Cell>
+    <Cell><Data ss:Type="String">SOD523</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VD9</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">PESD5V0x1UB</Data></Cell>
+    <Cell><Data ss:Type="String">SOD523</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VD10, VD12, VD13</Data></Cell>
+    <Cell><Data ss:Type="String">BAT54WS-7-F</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="String">BAT54WS</Data></Cell>
+    <Cell><Data ss:Type="String">SOD323</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VD11</Data></Cell>
+    <Cell><Data ss:Type="String">BAT54C-TP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">BAT54C</Data></Cell>
+    <Cell><Data ss:Type="String">SOT23-3</Data></Cell>
+    <Cell ss:StyleID="s34"><Data ss:Type="String">or BAT54C,215 or BAT54C</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VT1, VT2</Data></Cell>
+    <Cell><Data ss:Type="String">IRLML6402TRPBF</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">IRLML6402</Data></Cell>
+    <Cell><Data ss:Type="String">SOT23-3</Data></Cell>
+    <Cell><Data ss:Type="String">or IRLML6402GTRPBF or IRLML6402</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VT3, VT7, VT8</Data></Cell>
+    <Cell><Data ss:Type="String">IRLML0030TRPBF</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="String">IRLML0030</Data></Cell>
+    <Cell><Data ss:Type="String">SOT23-3</Data></Cell>
+    <Cell><Data ss:Type="String">or IRLML0030</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VT4, VT9</Data></Cell>
+    <Cell><Data ss:Type="String">AO3415A</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">AO3415A</Data></Cell>
+    <Cell><Data ss:Type="String">SOT23A</Data></Cell>
+    <Cell><Data ss:Type="String">or AO3407A</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VT5, VT10-VT18</Data></Cell>
+    <Cell><Data ss:Type="String">DMG1023UV-7</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">DMG1023UV</Data></Cell>
+    <Cell><Data ss:Type="String">SOT563</Data></Cell>
+    <Cell><Data ss:Type="String">or DMP2004VK-7</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">VT6</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">WMQ55P02T1</Data></Cell>
+    <Cell><Data ss:Type="String">HMLP8_3x3</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">XP1, XP9</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">IDC2-10R</Data></Cell>
+    <Cell><Data ss:Type="String">FDC2-10</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">XS3</Data></Cell>
+    <Cell><Data ss:Type="String">USB3.1 TYPE-C 16PF-015</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">USBC 16PF-015</Data></Cell>
+    <Cell><Data ss:Type="String">USB-C_16pin_16PF-015</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ZQ1</Data></Cell>
+    <Cell><Data ss:Type="String">DNP</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">12.0MHz</Data></Cell>
+    <Cell><Data ss:Type="String">Crystal_3225</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">dot no point</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+   </Print>
+   <Selected/>
+   <TopRowVisible>33</TopRowVisible>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>43</ActiveRow>
+     <ActiveCol>3</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>
