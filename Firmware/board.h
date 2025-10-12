@@ -10,7 +10,7 @@
 
 // ==== General ====
 #define BOARD_NAME          "WizardStaff"
-#define APP_NAME            "Staff v.1"
+#define APP_NAME            "Staff v.3"
 
 // Default Settings
 #define ON_delay_MS     2200
@@ -28,7 +28,7 @@
 
 // Ch timer
 #define STM32_ST_IRQ_PRIORITY   2
-#define STM32_ST_USE_TIMER      14//2 // 32 bit
+#define STM32_ST_USE_TIMER      2 //TIM2 (32 bit) or TIM14 (16 bit)
 #define SYS_TIM_CLK             (Clk.APBFreqHz)
 
 #define SIMPLESENSORS_ENABLED   true
@@ -58,22 +58,31 @@
 // Peripheral control
 #define PERIPHY_EN_PIN  GPIOB, 12, omOpenDrain
 #define FAST_CHG_EN_PIN GPIOB, 13, omPushPull
+#define BATT_MEAS_EN_PIN GPIOB, 11, omOpenDrain
 
 // Vibro
 #define VIBRO_TOP       100
 #define VIBRO_PIN       { GPIOB, 14, TIM15, 1, invNotInverted, omPushPull, VIBRO_TOP }
 
+// Fan
+#define FAN_TOP         1000
+#define FAN_PIN         { GPIOA, 3, TIM15, 2, invNotInverted, omPushPull, FAN_TOP }
+
+// Heater
+#define HEATER_TOP      1000
+#define HEATER_PIN      { GPIOB, 8, TIM16, 1, invNotInverted, omPushPull, HEATER_TOP }
+
 // Sensors
-#define USER_PIN        GPIOA, 8, pudPullDown   // and CC_GDO2
+#define USER_PIN        GPIOB, 1, pudNone //pudPullDown
 #define IS_CHARGING_PIN GPIOF, 0, pudPullUp
 // AT42QT1011
 #define TOUCH1_PIN      GPIOC, 14, pudNone
-#define TOUCH2_PIN      GPIOA, 15, pudNone
+#define TOUCH2_PIN      GPIOB, 10, pudNone
 #define TOUCH1_RST_PIN  GPIOC, 15, omPushPull
 
 // LEDs
 #define READY_LED_PIN	GPIOF, 1, omPushPull
-#define LUMOS_PWM_PIN   { GPIOA, 15, TIM2, 1, invNotInverted, omPushPull, 255 } // { GPIOB, 8, TIM16, 1, invInverted, omPushPull, 255 }
+#define LUMOS_PWM_PIN   { GPIOA, 8, TIM1, 1, invNotInverted, omPushPull, 255 }
 
 // WS2812 Neopixel LEDs
 #define NPX_LED_CNT     50
@@ -81,25 +90,22 @@
 #define NPX_DATA_PIN    GPIOB, 15, AF0
 
 // Radio: SPI, PGpio, Sck, Miso, Mosi, Cs, Gdo0
-#define CC_Setup        SPI1, GPIOB, 3,4,5, GPIOB,7, GPIOB,2
+#define CC_Setup        SPI1, GPIOB, 3,4,5, GPIOB,9, GPIOA,15
 //#define CC_Channel      0
 
 // Accelerometer
 #define LIS3D_i2C       i2c1
-#define ACC_INT_PIN     GPIOA, 12, pudPullDown // and ACG_INT
+#define ACC_INT_PIN     GPIOA, 2, pudPullDown // and ACG_INT
 // Magnetometer
 #define LIS3M_i2C       i2c1
-#define MAGN_INT_PIN    GPIOB, 0, pudPullDown
+#define MAGN_INT_PIN    GPIOB, 2, pudPullDown
 // ACG
-//#define ACG_IRQ_PIN     GPIOA, 12
-#define ACG_CS_PIN      GPIOA, 14
-#define ACG_SCK_PIN     GPIOA, 15, omPushPull, pudNone, AF0
-#define ACG_MISO_PIN    GPIOA, 16, omPushPull, pudNone, AF0
-#define ACG_MOSI_PIN    GPIOA, 17, omPushPull, pudNone, AF0
+#define ACG_IRQ_PIN     ACC_INT_PIN
+#define ACG_CS_PIN      GPIOA, 4
+#define ACG_SCK_PIN     GPIOA, 5, omPushPull, pudNone, AF0
+#define ACG_MISO_PIN    GPIOA, 6, omPushPull, pudNone, AF0
+#define ACG_MOSI_PIN    GPIOA, 7, omPushPull, pudNone, AF0
 #define ACG_SPI         SPI1
-
-// EEPROM
-#define EE_I2C          i2c2
 
 // Debug UART
 #define UART_GPIO       GPIOA
@@ -109,23 +115,20 @@
 
 // I2C
 #define I2C1_GPIO       GPIOB
-#define I2C1_SCL        8
-#define I2C1_SDA        9
-#define I2C2_GPIO       GPIOB
-#define I2C2_SCL        10
-#define I2C2_SDA        11
+#define I2C1_SCL        6
+#define I2C1_SDA        7
 // I2C Alternate Function
 #define I2C_AF          AF1
 
 // USB
 #define USB_DM          GPIOA, 11
 #define USB_DP          GPIOA, 12
-#define USB_CONN_PIN    GPIOA, 0, pudPullDown
+#define USB_CONN_PIN    USB_WKUP_PIN
 
 #endif // GPIO
 
 #if 1 // ========================== Timer ======================================
-#define ADC_TIM         TIM1
+#define ADC_TIM         TIM3 // Supported: TIM1, TIM2, TIM3
 #endif // Timer
 
 #if 1 // ========================== I2C ========================================
@@ -142,7 +145,7 @@
 #if ADC_REQUIRED // ======================= Inner ADC ==========================
 // ADC channels (GPIO, Pin, Channel)
 #define ADC_BATT_PIN        GPIOA, 1, 1    // Battery measurement
-#define ADC_PWR_PIN         GPIOA, 3, 3    // Power measurement
+#define ADC_PWR_PIN         GPIOB, 0, 8    // Power measurement
 #define ADC_RAND_PIN        GPIOB, 1, 9    // Antenna for Random generation
 #endif
 
@@ -159,8 +162,8 @@
 #if 1 // ========================== DMA ========================================
 #define STM32_DMA_REQUIRED  TRUE
 // ==== UART ====
-#define UART_DMA_TX     STM32_DMA_STREAM_ID(1, 2)//4
-#define UART_DMA_RX     STM32_DMA_STREAM_ID(1, 3)//5
+#define UART_DMA_TX     STM32_DMA_STREAM_ID(1, 2) // 2 or 4
+#define UART_DMA_RX     STM32_DMA_STREAM_ID(1, 3) // 3 or 5
 #define UART_DMA_CHNL   0   // Dummy
 #define UART_DMA_TX_MODE(Chnl) (STM32_DMA_CR_CHSEL(Chnl) | DMA_PRIORITY_LOW | STM32_DMA_CR_MSIZE_BYTE | STM32_DMA_CR_PSIZE_BYTE | STM32_DMA_CR_MINC | STM32_DMA_CR_DIR_M2P | STM32_DMA_CR_TCIE)
 #define UART_DMA_RX_MODE(Chnl) (STM32_DMA_CR_CHSEL(Chnl) | DMA_PRIORITY_MEDIUM | STM32_DMA_CR_MSIZE_BYTE | STM32_DMA_CR_PSIZE_BYTE | STM32_DMA_CR_MINC | STM32_DMA_CR_DIR_P2M | STM32_DMA_CR_CIRC)
