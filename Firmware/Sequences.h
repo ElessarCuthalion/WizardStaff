@@ -299,7 +299,7 @@ const BaseChunk_t lbsqProcessEnd[] = {
 #define LED_TOP_BRIGHTNESS  255
 
 const LedSmoothChunk_t lsqBrightHigh[] = {
-        {csSetup, 800, 200},
+        {csSetup, 800, 140},
         {csEnd}
 };
 const LedSmoothChunk_t lsqBrightLow[] = {

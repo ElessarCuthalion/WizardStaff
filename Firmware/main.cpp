@@ -86,6 +86,7 @@ enum AppState_t {
     asInit, asFlash, asWork, asBright, asFading, asUSB
 };
 AppState_t State = asInit;
+AppState_t PrevState = asInit;
 static void SetState(AppState_t ANewState);
 #endif
 
@@ -367,6 +368,23 @@ void BtnHandler(BtnEvt_t Evt) {
 #if 1
 void SetState(AppState_t ANewState) {
     if (State != ANewState) {
+        // execute when exiting previous state:
+        switch(State) {
+            case asFlash:
+                CrystalBacklight.SetColorForAll(clBlack);
+            break;
+            case asBright:
+//                Lumos.StartOrRestart(lsqBrightOff);
+            break;
+            case asUSB:
+                ProcessLed.Stop();
+                ProcessLed.Off();
+                CrystalBacklight.SetColorForAll(clBlack);
+            break;
+        default: break;
+        }
+        PrevState = State;
+        // execute when entering a new state:
         switch(ANewState) {
             case asUSB:
                 TmrON.Stop();
@@ -377,7 +395,7 @@ void SetState(AppState_t ANewState) {
 
             case asFlash: // WakeUp
                 LED_Processor.SetAllWhite(FlashIntensity, FlashProcessTime, FlashPause);
-                Lumos.StartOrRestart(lsqStartFlash);
+//                Lumos.StartOrRestart(lsqStartFlash);
                 Printf("Start\r");
                 break;
             case asWork:
@@ -386,32 +404,18 @@ void SetState(AppState_t ANewState) {
                 break;
             case asBright:
                 TmrGanariteCrystalClr.Stop();
-                CrystalBacklight.SetColorForAll(clBlack);
-                if (LowPowerMode)
-                    Lumos.StartOrRestart(lsqBrightLow);
-                else
-                    Lumos.StartOrRestart(lsqBrightHigh);
+                CrystalBacklight.SetColorForAll(Crystal_BrightClr);
+//                if (LowPowerMode)
+//                    Lumos.StartOrRestart(lsqBrightLow);
+//                else
+//                    Lumos.StartOrRestart(lsqBrightHigh);
                 break;
             case asFading:
                 LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
-                Lumos.StartOrRestart(lsqBrightOff);
-                Lumos.SetupSeqEndEvt(evtIdAllLedsDone);
+//                Lumos.StartOrRestart(lsqBrightOff);
+//                Lumos.SetupSeqEndEvt(evtIdAllLedsDone);
                 break;
             default: break;
-        }
-        switch(State) { // execute when exiting previous state:
-            case asFlash:
-                CrystalBacklight.SetColorForAll(clBlack);
-            break;
-            case asBright:
-                Lumos.StartOrRestart(lsqBrightOff);
-            break;
-            case asUSB:
-                ProcessLed.Stop();
-                ProcessLed.Off();
-                CrystalBacklight.SetColorForAll(clBlack);
-            break;
-        default: break;
         }
         State = ANewState;
     }
@@ -477,8 +481,8 @@ void PowerMonitor() {
             LowPowerMode = true;
             LowBattSignal = true;
             Printf("Low Power Mode\r");
-            if (State == asBright)
-                Lumos.StartOrRestart(lsqBrightLow);
+//            if (State == asBright)
+//                Lumos.StartOrRestart(lsqBrightLow);
         }
         if (ANY_OF_2 (State, asWork, asBright)) { // is Working
             if (BattPercent == 1 and LowBattSignal)
@@ -601,6 +605,7 @@ void OnCmd(Shell_t *PShell) {
         Result |= PCmd->GetClrRGB(&Clr);
         PCmd->GetNext<uint16_t>(&ProcessTime);
         if (Result == retvOk) {
+            TmrGanariteCrystalClr.Stop();
             LED_Processor.SetAllColor(Clr, ProcessTime);
             PShell->Ok();
         } else PShell->Print("BadParam\r");

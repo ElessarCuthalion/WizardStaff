@@ -23,6 +23,8 @@
 #define Crystal_ProcTimeMax_def 2500
 #define Crystal_ProcTimeLim     10000
 
+#define Crystal_BrightClr       ((Color_t){20, 20, 20})
+
 #define FastChargiringClr       ((Color_t){40, 0, 0})
 #define SlowChargiringClr       ((Color_t){30, 20, 0})
 #define HighChargiringClr       ((Color_t){20, 20, 0})
@@ -44,7 +46,7 @@
 #define ProcessTime_min_def 500
 #define ProcessTime_max_def 1600
 // начльная вспышка
-#define FlashIntensity      100//255
+#define FlashIntensity      200
 #define FlashProcessTime    1000
 #define FlashPause          100
 // затухание вспышки, переход в рабочий режим
