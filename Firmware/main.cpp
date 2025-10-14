@@ -13,7 +13,6 @@
 #include "led.h"
 #include "vibro.h"
 #include "FwUpdateF072.h"
-#include "ee_i2c.h"
 #include "usb_cdc.h"
 #include "board.h"
 //#include "lis3dh.h"
@@ -22,7 +21,7 @@
 #include "LED_Processor.h"
 #include "Settings.h"
 
-//#define Debug
+#define Debug
 
 
 #if 1 // ======================== Variables and defines ========================

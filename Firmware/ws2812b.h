@@ -6,8 +6,8 @@
  * higher level software.
  * There are different timings for V2 and V5. Wir verachten sie.
  */
-//#define WS2812B_V2    TRUE
-#define WS2812B_V5    TRUE  // (and SK6812SIDE)
+#define WS2812B_V2    TRUE
+//#define WS2812B_V5    TRUE  // (and SK6812SIDE)
 
 /*
  * WS2812 V2 requires timings, ns: (400 + 850) +- 150 each.
