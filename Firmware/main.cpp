@@ -131,6 +131,7 @@ const AdcSetup_t AdcSetup = {
         #define ADC_CHANNEL_CNT     4
         #define ADC_MEAS_FREQ_Hz    2
 };
+PinOutput_t BattMeasEnPin {BATT_MEAS_EN_PIN};
 #endif
 
 
@@ -184,7 +185,11 @@ int main(void) {
     // Init ADC and start battery measurement
 #if ADC_REQUIRED
     Adc.Init();
+#ifdef ADC_TIM
     Adc.StartPeriodicMeasurement(ADC_MEAS_FREQ_Hz);
+#endif
+    BattMeasEnPin.Init();
+    BattMeasEnPin.SetLo();
 #endif // ADC
 
     // Power pin
@@ -440,8 +445,8 @@ void OnMeasurementDone() {
     VRand = VRand&0b111111;
     VBat = 2 * Adc.Adc2mV(VBatAdc, VRef); // *2 due to res divider
     VPwr = 3 * Adc.Adc2mV(VPwrAdc, VRef); // *3 due to res divider
-//    Printf("VRef=%u VBat=%u|%u VPwr=%u|%u VRand=%u\r",
-//            VRef, VBatAdc, VBat, VPwrAdc, VPwr, VRand);
+    Printf("VRef=%u VBat=%u|%u VPwr=%u|%u VRand=%u\r",
+            VRef, VBatAdc, VBat, VPwrAdc, VPwr, VRand);
     PowerMonitor();
 }
 #endif // ADC

@@ -64,7 +64,7 @@
       36,
       40
     ],
-    "visible_layers": "0001160_00000001",
+    "visible_layers": "0001150_80000000",
     "zone_display_mode": 0
   },
   "meta": {
@@ -83,18 +83,6 @@
           "pos_y": 0,
           "size_x": 1936,
           "size_y": 1056
-        }
-      },
-      {
-        "name": "WizardStaff.kicad_sch",
-        "open": false,
-        "window": {
-          "display": 0,
-          "maximized": true,
-          "pos_x": -8,
-          "pos_y": -8,
-          "size_x": 1616,
-          "size_y": 876
         }
       }
     ]

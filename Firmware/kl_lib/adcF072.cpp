@@ -131,7 +131,14 @@ void Adc_t::StartPeriodicMeasurement(uint32_t FSmpHz) {
     DisableCalibrateEnableSetDMA();
     // Enable trigger
     ADC1->CFGR1 &= ~(0b111UL << ADC_CFGR1_EXTSEL_Pos); // Clear it
-    ADC1->CFGR1 |=  (0b000UL << ADC_CFGR1_EXTSEL_Pos); // 000 = TRG0 = TIM6_TRGO
+    if (ADC_TIM == TIM1)
+        ADC1->CFGR1 |=  (0b000UL << ADC_CFGR1_EXTSEL_Pos); // 000 = TRG0 = TIM1_TRGO
+    else if (ADC_TIM == TIM2)
+        ADC1->CFGR1 |=  (0b010UL << ADC_CFGR1_EXTSEL_Pos); // 010 = TRG2 = TIM2_TRGO
+    else if (ADC_TIM == TIM3)
+        ADC1->CFGR1 |=  (0b011UL << ADC_CFGR1_EXTSEL_Pos); // 011 = TRG3 = TIM3_TRGO
+    else if (ADC_TIM == TIM15)
+        ADC1->CFGR1 |=  (0b100UL << ADC_CFGR1_EXTSEL_Pos); // 100 = TRG4 = TIM15_TRGO
     ADC1->CFGR1 |=  (0b01UL  << ADC_CFGR1_EXTEN_Pos);  // trigger detection on the rising edge
     Periodic = true;
     StartConversion();
