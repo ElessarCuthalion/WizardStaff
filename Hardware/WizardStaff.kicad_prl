@@ -74,13 +74,13 @@
   "project": {
     "files": [
       {
-        "name": "WizardStaff.kicad_pcb",
+        "name": "WizardStaff.kicad_sch",
         "open": false,
         "window": {
           "display": 1,
-          "maximized": false,
-          "pos_x": 1615,
-          "pos_y": 0,
+          "maximized": true,
+          "pos_x": 1592,
+          "pos_y": -8,
           "size_x": 1936,
           "size_y": 1056
         }

@@ -1926,8 +1926,13 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 53dc9751-e064-45d0-91a8-c55822a81a25)
   )
-  (text "Vf at If 350mA for GT-3535RGB-3BC0-SA26M | Rlim at Vmax 4.2V\nR: 2.1V | 6r\nG: 3.1V | 3r\nB: 3.1V | 3r (0.37W)\nИзмерен общийток на светодиод: ~510мА; сильно греется\n\nIf 200mA (on graph)\nR: 2.35V | 9.3r\nG: 3.25V | 4.75r\nB: 3.25V | 4.75r (0.18W)\nИзмерен общийток на светодиод: ~350мА (плата была тёплой), спустя 30 минут ток возрос до ~400мА, а плата стала горячей.\n\nIf 50mA (on measurement)\nR: 44r\nG: 34r\nB: 28r (0.07W)\n\nIf 25mA (on measurement)\nR: 90r\nG: 71r\nB: 60r"
-    (at 44.45 185.42 0)
+  (text "Vf at If 100mA (on measurement)\nПлавное изменение яркости после 7 из 255\nR: 18.5r\nG: 13r\nB: 10.5r (0.105W)\n\nIf 75mA (on measurement)\nПлавное изменение яркости после 6 из 255\nR: 26.4r\nG: 19.4r\nB: 15.8r (0,0889W)\n\nIf 50mA (on measurement)\nПлавное изменение яркости после 6 из 255\nR: 44r\nG: 34r\nB: 28r (0.07W)\n\nIf 25mA (on measurement)\nПлавное изменение яркости после 6 из 255\nR: 90r\nG: 71r\nB: 60r (0.0375W)"
+    (at 21.59 191.77 0)
+    (effects (font (size 1.5 1.5)) (justify left bottom))
+    (uuid b6926f00-e692-4479-aa62-05999b60fb9c)
+  )
+  (text "Vf at If 350mA for GT-3535RGB-3BC0-SA26M | Rlim at Vmax 4.2V\nR: 2.1V | 6r\nG: 3.1V | 3r\nB: 3.1V | 3r (0.37W)\nИзмерен общийток на светодиод: ~510мА; сильно греется\n\nIf 200mA (on graph)\nR: 2.35V | 9.3r\nG: 3.25V | 4.75r\nB: 3.25V | 4.75r (0.18W)\nИзмерен общийток на светодиод: ~350мА (плата была тёплой).\nСпустя 30 минут ток возрос до ~400мА, а плата стала горячей.\n"
+    (at 91.44 165.1 0)
     (effects (font (size 1.5 1.5)) (justify left bottom))
     (uuid bcd29b49-c5bd-4d41-8816-8978605af645)
   )

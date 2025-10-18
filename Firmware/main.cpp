@@ -72,10 +72,10 @@ void Touch1Rst() {
 static bool IsCharging = false;
 static bool LowPowerMode = false;
 static bool LowBattSignal = false;
-//enum ChargeLevelStatus_t {
-//    clUnknown, clLow, clHigh, clFull //+clMiddle
-//};
-//ChargeLevelStatus_t ChgLvlStatus = clUnknown;
+enum ChargeLevelStatus_t {
+    clUnknown, clLow, clHigh, clFull //+clMiddle
+};
+ChargeLevelStatus_t ChgLvlStatus = clUnknown;
 enum ChargeMode_t {
     cmNoCharge, cmSlow, cmFast
 };
@@ -395,7 +395,7 @@ void SetState(AppState_t ANewState) {
                 TmrON.Stop();
                 TmrOFF.Stop();
                 LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
-                CrystalBacklight.SetColorForAll(FullChargiringClr);
+//                CrystalBacklight.SetColorForAll(FullChargiringClr);
                 break;
 
             case asFlash: // WakeUp
@@ -445,8 +445,8 @@ void OnMeasurementDone() {
     VRand = VRand&0b111111;
     VBat = 2 * Adc.Adc2mV(VBatAdc, VRef); // *2 due to res divider
     VPwr = 3 * Adc.Adc2mV(VPwrAdc, VRef); // *3 due to res divider
-    Printf("VRef=%u VBat=%u|%u VPwr=%u|%u VRand=%u\r",
-            VRef, VBatAdc, VBat, VPwrAdc, VPwr, VRand);
+//    Printf("VRef=%u VBat=%u|%u VPwr=%u|%u VRand=%u\r",
+//            VRef, VBatAdc, VBat, VPwrAdc, VPwr, VRand);
     PowerMonitor();
 }
 #endif // ADC
@@ -457,50 +457,53 @@ void PowerMonitor() {
         // Battery level indication
         uint8_t BattPercent = mV2PercentLiIon(VBat);
         if (IsCharging) {
-            Printf("Charging: VPwr=%u VBat=%u\r", VPwr, VBat);
+//            Printf("Charging: VPwr=%u VBat=%u\r", VPwr, VBat);
             // Fast Charging indication
             if (VPwr > 7000 and ChargeMode != cmFast) {
                 Printf("Fast Charging\r");
                 FastChgEnPin.SetHi();
                 ChargeMode = cmFast;
                 ProcessLed.StartOrContinue(lbsqFastCharging);
-                CrystalBacklight.SetColorForAll(FastChargiringClr);
+//                CrystalBacklight.SetColorForAll(FastChargiringClr);
             } else if (VPwr < 6000 and ChargeMode != cmSlow) {
                 Printf("Slow Charging\r");
                 FastChgEnPin.SetLo();
                 ChargeMode = cmSlow;
                 ProcessLed.StartOrContinue(lbsqCharging);
-                CrystalBacklight.SetColorForAll(SlowChargiringClr);
+//                CrystalBacklight.SetColorForAll(SlowChargiringClr);
             }
 //            if (ChargeMode == cmSlow) {
-//                if (BattPercent < 100 and ChgLvlStatus != clLow) {
-//                    ChgLvlStatus = clLow;
-//                }
-//                else if (BattPercent == 100 and ChgLvlStatus != clHigh) {
-//                    ChgLvlStatus = clHigh;
-//                    CrystalBacklight.SetColorForAll(HighChargiringClr);
-//                }
+                if (BattPercent < 100 and ChgLvlStatus != clLow) {
+                    ChgLvlStatus = clLow;
+                }
+                else if (BattPercent == 100 and ChgLvlStatus != clHigh) {
+                    ChgLvlStatus = clHigh;
+                    CrystalBacklight.SetColorForAll(HighChargiringClr);
+                }
 //            }
         }
-        if (BattPercent == 1 and !LowPowerMode) { // Low Power Mode
-            LowPowerMode = true;
-            LowBattSignal = true;
-            Printf("Low Power Mode\r");
-//            if (State == asBright)
-//                Lumos.StartOrRestart(lsqBrightLow);
+        else {
+//            Printf("VBat=%u (%u prct)\r", VBat, BattPercent);
+            if (BattPercent <= 1 and !LowPowerMode) { // Low Power Mode
+                LowPowerMode = true;
+                LowBattSignal = true;
+                Printf("Low Power Mode\r");
+    //            if (State == asBright)
+    //                Lumos.StartOrRestart(lsqBrightLow);
+            }
+            if (ANY_OF_2 (State, asWork, asBright)) { // is Working
+                if (BattPercent <= 1 and LowBattSignal)
+                    Vibro.StartOrContinue(vsqBrrBrr);
+    //            else if (BattPercent < 10 and State != asBright)
+    //                    Vibro.StartOrContinue(vsqBrr);
+            }
+            if (BattPercent == 0 and State != asUSB) { // Low batt -> turn off
+                SetState(asFading);
+                Vibro.StartOrContinue(vsqBrrrr);
+            }
         }
-        if (ANY_OF_2 (State, asWork, asBright)) { // is Working
-            if (BattPercent == 1 and LowBattSignal)
-                Vibro.StartOrContinue(vsqBrrBrr);
-//            else if (BattPercent < 10 and State != asBright)
-//                    Vibro.StartOrContinue(vsqBrr);
-        }
-        if (BattPercent == 0 and State != asUSB) { // Low batt -> turn off
-            SetState(asFading);
-            Vibro.StartOrContinue(vsqBrrrr);
-        }
-
-    } else {
+    }
+    else {
         FirstConversion = false;
         Random::Seed(VRand);
         Printf("Rand<-%u\r", VRand);
@@ -522,14 +525,14 @@ void ProcessUsbConnect(PinSnsState_t *PState, uint32_t Len) {
 #endif
 }
 void ProcessCharging(PinSnsState_t *PState, uint32_t Len) {
-    if((*PState == pssFalling or *PState == pssLo) and !IsCharging) {
+    if((*PState == pssRising or *PState == pssHi) and !IsCharging) {
         IsCharging = true;
         Printf("Charging\r");
     }
-    else if((*PState == pssRising or *PState == pssHi) and IsCharging) {
+    else if((*PState == pssFalling or *PState == pssLo) and IsCharging) {
         IsCharging = false;
         ChargeMode = cmNoCharge;
-//        ChgLvlStatus = clFull;
+        ChgLvlStatus = clFull;
         ProcessLed.Stop();
         ProcessLed.On();
         CrystalBacklight.SetColorForAll(FullChargiringClr);

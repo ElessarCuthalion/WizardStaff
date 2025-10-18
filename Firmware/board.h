@@ -74,7 +74,7 @@
 
 // Sensors
 #define USER_PIN        GPIOB, 1, pudNone //pudPullDown
-#define IS_CHARGING_PIN GPIOF, 0, pudPullUp
+#define IS_CHARGING_PIN GPIOF, 0, pudPullDown
 // AT42QT1011
 #define TOUCH1_PIN      GPIOC, 14, pudNone
 #define TOUCH2_PIN      GPIOB, 10, pudNone
