@@ -25,9 +25,9 @@
 
 #define Crystal_BrightClr       ((Color_t){100, 100, 100})
 
-#define FastChargiringClr       ((Color_t){40, 0, 0})
-#define SlowChargiringClr       ((Color_t){30, 20, 0})
-#define HighChargiringClr       ((Color_t){20, 20, 0})
+#define FastChargiringClr       ((Color_t){20, 0, 0})
+#define SlowChargiringClr       ((Color_t){15, 10, 0})
+#define HighChargiringClr       ((Color_t){10, 10, 0})
 #define FullChargiringClr       ((Color_t){0, 40, 0})
 
 #if 0
