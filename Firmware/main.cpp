@@ -144,6 +144,8 @@ int main(void) {
 #endif
     // ==== Init Clock system ====
     Clk.EnablePrefetch();
+    Clk.SetupFlashLatency(48000000);
+    Clk.SwitchTo(csHSI48);
     Clk.UpdateFreqValues();
 
     // === Init OS ===
@@ -294,14 +296,9 @@ void ITask() {
                 break;
             case evtIdUsbConnect:
                 Printf("USB connect\r");
-                LED_Processor.Stop();
-                Clk.SetupFlashLatency(48000000);
-                Clk.SwitchTo(csHSI48);
-                Clk.UpdateFreqValues();
                 Clk.EnableCRS();
                 Clk.SelectUSBClock_HSI48();
                 UsbCDC.Connect();
-                LED_Processor.Reinit();
                 SetState(asUSB);
                 break;
             case evtIdUsbDisconnect:
@@ -464,13 +461,13 @@ void PowerMonitor() {
                 FastChgEnPin.SetHi();
                 ChargeMode = cmFast;
                 ProcessLed.StartOrContinue(lbsqFastCharging);
-//                CrystalBacklight.SetColorForAll(FastChargiringClr);
+                CrystalBacklight.SetColorForAll(FastChargiringClr);
             } else if (VPwr < 6000 and ChargeMode != cmSlow) {
                 Printf("Slow Charging\r");
                 FastChgEnPin.SetLo();
                 ChargeMode = cmSlow;
                 ProcessLed.StartOrContinue(lbsqCharging);
-//                CrystalBacklight.SetColorForAll(SlowChargiringClr);
+                CrystalBacklight.SetColorForAll(SlowChargiringClr);
             }
 //            if (ChargeMode == cmSlow) {
                 if (BattPercent < 100 and ChgLvlStatus != clLow) {
