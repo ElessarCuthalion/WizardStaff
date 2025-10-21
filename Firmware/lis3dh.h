@@ -5,17 +5,18 @@
  *      Author: Kreyl
  */
 
-#pragma once
+#ifndef LIS3DH_H_
+#define LIS3DH_H_
 
 #include "kl_i2c.h"
-#include "uart2.h"
+#include "uart.h"
 #include "board.h"
 
 #ifndef LIS3D_I2C_ADDR
 #define LIS3D_I2C_ADDR      0x19
 #endif
-#ifndef LIS3D_i2C
-#define LIS3D_i2C           i2c1
+#ifndef LIS3D_I2C
+#define LIS3D_I2C           i2c1
 #endif
 
 #define LIS3D_FIFO_LEVELS   30
@@ -82,13 +83,13 @@ class Lis3d_t {
 #endif
 private:
     uint8_t ReadReg(uint8_t RegAddr, uint8_t *Value) {
-        return LIS3D_i2C.WriteRead(LIS3D_I2C_ADDR, &RegAddr, 1, Value, 1);
+        return LIS3D_I2C.WriteRead(LIS3D_I2C_ADDR, &RegAddr, 1, Value, 1);
     }
     uint8_t WriteReg(uint8_t RegAddr, uint8_t Value) {
         uint8_t arr[2];
         arr[0] = RegAddr;
         arr[1] = Value;
-        return LIS3D_i2C.Write(LIS3D_I2C_ADDR, arr, 2);
+        return LIS3D_I2C.Write(LIS3D_I2C_ADDR, arr, 2);
     }
 public:
     Accelerations_t a[LIS3D_FIFO_LEVELS];
@@ -139,12 +140,12 @@ public:
     }
     uint8_t ReadSingle() {
         uint8_t RegAddr = LIS3D_RA_OUT_X_L | 0x80;
-        return LIS3D_i2C.WriteRead(LIS3D_I2C_ADDR, &RegAddr, 1, (uint8_t*)a, 6);
+        return LIS3D_I2C.WriteRead(LIS3D_I2C_ADDR, &RegAddr, 1, (uint8_t*)a, 6);
     }
     uint8_t ReadFIFO() {
         DBG1_SET();
         uint8_t RegAddr = LIS3D_RA_OUT_X_L | 0x80;
-        uint8_t rslt = LIS3D_i2C.WriteRead(LIS3D_I2C_ADDR, &RegAddr, 1, (uint8_t*)a, (6 * LIS3D_FIFO_LEVELS));
+        uint8_t rslt = LIS3D_I2C.WriteRead(LIS3D_I2C_ADDR, &RegAddr, 1, (uint8_t*)a, (6 * LIS3D_FIFO_LEVELS));
         DBG1_CLR();
         return rslt;
     }
@@ -246,3 +247,5 @@ Acc_t Module(Acc_t Acc) {
     return Acc;
 }
 #endif
+
+#endif /* LIS3DH_H_ */

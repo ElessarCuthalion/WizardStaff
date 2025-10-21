@@ -12,7 +12,7 @@
 
 #define DEF_LEDsProf    prColor
 
-#define Crystal_LedCnt  6
+#define Crystal_LedCnt  8
 //#define Head_LedCnt     64 //16*4 = 64
 //#define Staff_LedCnt    1
 #define Tota_LedCnt     Crystal_LedCnt//+Staff_LedCnt+Head_LedCnt

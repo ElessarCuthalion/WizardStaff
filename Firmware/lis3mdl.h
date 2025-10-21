@@ -1,7 +1,7 @@
 /*
  * lis3mdl.h
  *
- *  Created on: 30 окт. 2019 г.
+ *  Created on: 30 пїЅпїЅпїЅ. 2019 пїЅ.
  *      Author: Elessar
  */
 
@@ -14,8 +14,8 @@
 #ifndef LIS3M_I2C_ADDR
 #define LIS3M_I2C_ADDR        0x1E
 #endif
-#ifndef LIS3M_i2C
-#define LIS3M_i2C             i2c1
+#ifndef LIS3M_I2C
+#define LIS3M_I2C             i2c1
 #endif
 
 // Reg addresses (do not change)
@@ -27,7 +27,7 @@
 class Lis3m_t {
 private:
     uint8_t ReadReg(uint8_t RegAddr, uint8_t *Value) {
-        return LIS3M_i2C.WriteRead(LIS3M_I2C_ADDR, &RegAddr, 1, Value, 1);
+        return LIS3M_I2C.WriteRead(LIS3M_I2C_ADDR, &RegAddr, 1, Value, 1);
     }
 public:
     uint8_t Init() {

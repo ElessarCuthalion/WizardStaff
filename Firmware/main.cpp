@@ -15,7 +15,7 @@
 #include "FwUpdateF072.h"
 #include "usb_cdc.h"
 #include "board.h"
-//#include "lis3dh.h"
+#include "lis3dh.h"
 //#include "lis3mdl.h"
 //#include "radio_lvl1.h"
 #include "LED_Processor.h"
@@ -51,10 +51,10 @@ LED_Processor_t LED_Processor;
 Backlight_t CrystalBacklight;
 Vibro_t Vibro{VIBRO_PIN};
 
-//Lis3d_t Acc;
+Lis3d_t Acc;
 //Lis3m_t Magnet;
-void IIrqHandler();
-const PinIrq_t LisIrq(ACC_INT_PIN, IIrqHandler);
+void IAccIrqHandler();
+const PinIrq_t AccIrq(ACC_INT_PIN, IAccIrqHandler);
 
 void OnCmd(Shell_t *PShell);
 void ITask();
@@ -90,10 +90,10 @@ AppState_t PrevState = asInit;
 static void SetState(AppState_t ANewState);
 #endif
 
-void IIrqHandler() {
+void IAccIrqHandler() {
 //void Lis3d_t::IIrqHandler() {
-    PrintfI("AccIRQ\r");
-//    chThdResumeI(&PMainThd, evtIdACC_DREADY);
+//    PrintfI("AccIRQ\r");
+    EvtQMain.SendNowOrExitI(EvtMsg_t(evtIdAccReady));
 }
 
 // === Vector table moving to SRAM ==
@@ -201,6 +201,15 @@ int main(void) {
     PowerEnPin.SetLo();    // Peripheral 3V3 power ON
     chThdSleepMilliseconds(100);    // Let power to stabilize
 
+#if 1 // ACC
+    LIS3D_I2C.Init();
+    if (Acc.Init() == retvOk) {
+        Printf("Acc Ok\r");
+        AccIrq.Init(ttRising);
+        AccIrq.EnableIrq(IRQ_PRIO_LOW);
+    }
+#endif
+
     // LEDs
     Lumos.Init();
     LED_Processor.Init(Tota_LedCnt);
@@ -280,11 +289,38 @@ void ITask() {
             case evtIdShellCmdRcvd:
                 while(((CmdUart_t*)Msg.Ptr)->TryParseRxBuff() == retvOk) OnCmd((Shell_t*)((CmdUart_t*)Msg.Ptr));
                 break;
-
+            case evtIdAccReady: {
+                Acc.ReadFIFO();
+                Accelerations_t a;
+                int16_t Buff[LIS3D_FIFO_LEVELS];
+                for (uint8_t i=0; i<LIS3D_FIFO_LEVELS; i++)
+                    Buff[i] = Acc.a[i].X;
+                a.X = FindMediana(&Buff[0], LIS3D_FIFO_LEVELS);
+                for (uint8_t i=0; i<LIS3D_FIFO_LEVELS; i++)
+                    Buff[i] = Acc.a[i].Y;
+                a.Y = FindMediana(&Buff[0], LIS3D_FIFO_LEVELS);
+                for (uint8_t i=0; i<LIS3D_FIFO_LEVELS; i++)
+                    Buff[i] = Acc.a[i].Z;
+                a.Z = FindMediana(&Buff[0], LIS3D_FIFO_LEVELS);
+                Printf("Acc X %d, Y %d, Z %d\r\n", a.X, a.Y, a.Z);
+//                static Accelerations_t prev_a = a, dA;
+//                dA.X = prev_a.X-a.X;
+//                dA.Y = prev_a.Y-a.Y;
+//                dA.Z = prev_a.Z-a.Z;
+//                if (ABS(dA.X) < 300) dA.X = 0;
+////                else Printf(" dX %d \r\n", dA.X);
+//                if (ABS(dA.Y) < 300) dA.Y = 0;
+////                else Printf(" dY %d \r\n", dA.Y);
+//                if (ABS(dA.Z) < 300) dA.Z = 0;
+////                else Printf(" dZ %d \r\n", dA.Z);
+//                prev_a = a;
+//                Printf("Acc X%u Y%u Z%u\r", a.X, a.Y, a.Z);
+            } break;
             case evtIdButtons:
 //              BtnHandler((BtnsID_t)Msg.BtnEvtInfo.BtnID, Msg.BtnEvtInfo.Type);
                 BtnHandler(Msg.BtnEvtInfo.Type);
                 break;
+
 #if ADC_REQUIRED
             case evtIdAdcRslt: OnMeasurementDone(); break;
 #endif // ADC

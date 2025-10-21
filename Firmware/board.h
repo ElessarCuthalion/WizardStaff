@@ -94,10 +94,10 @@
 //#define CC_Channel      0
 
 // Accelerometer
-#define LIS3D_i2C       i2c1
+#define LIS3D_I2C       i2c1
 #define ACC_INT_PIN     GPIOA, 2, pudPullDown // and ACG_INT
 // Magnetometer
-#define LIS3M_i2C       i2c1
+#define LIS3M_I2C       i2c1
 #define MAGN_INT_PIN    GPIOB, 2, pudPullDown
 // ACG
 #define ACG_IRQ_PIN     ACC_INT_PIN
