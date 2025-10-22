@@ -567,7 +567,7 @@ void PowerMonitor() {
 //            }
         }
         else {
-//            Printf("VBat=%u (%u prct)\r", VBat, BattPercent);
+//            Printf("VBat=%u (%u prcnt)\r", VBat, BattPercent);
             if (BattPercent <= 1 and !LowPowerMode) { // Low Power Mode
                 LowPowerMode = true;
                 LowBattSignal = true;
@@ -677,7 +677,7 @@ void OnCmd(Shell_t *PShell) {
         PShell->Ok();
     }
     else if(PCmd->NameIs("PrintVoltage")) {
-        PShell->Print("VPwr=%u VBat=%u(%up)\r", VPwr, VBat, mV2PercentLiIon(VBat));
+        PShell->Print("VPwr=%umV VBat=%umV(%uPrcnt)\r", VPwr, VBat, mV2PercentLiIon(VBat));
     }
 
     else if(PCmd->NameIs("SetAccFilt")) {
