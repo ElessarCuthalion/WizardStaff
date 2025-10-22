@@ -186,7 +186,7 @@ PinIrq_t LisIrq(ACC_INT_PIN, &Lis);
 LisIrq.EnableIrq(IRQ_PRIO_MEDIUM);
 */
 
-#if 1 // =========================== Vector ====================================
+#if 0 // =========================== Vector ====================================
 #include "math.h"
 class Acc_t {
 public:

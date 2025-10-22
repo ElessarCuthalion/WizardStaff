@@ -16,10 +16,11 @@
 #include "usb_cdc.h"
 #include "board.h"
 #include "lis3dh.h"
-//#include "lis3mdl.h"
-//#include "radio_lvl1.h"
+#include "lis3mdl.h"
+#include "LPF_int.h"
 #include "LED_Processor.h"
 #include "Settings.h"
+//#include "radio_lvl1.h"
 
 #define Debug
 
@@ -52,9 +53,13 @@ Backlight_t CrystalBacklight;
 Vibro_t Vibro{VIBRO_PIN};
 
 Lis3d_t Acc;
-//Lis3m_t Magnet;
 void IAccIrqHandler();
 const PinIrq_t AccIrq(ACC_INT_PIN, IAccIrqHandler);
+LPFs_t LpfAccX(30);
+LPFs_t LpfAccY(30);
+LPFs_t LpfAccZ(30);
+
+Lis3m_t Magn;
 
 void OnCmd(Shell_t *PShell);
 void ITask();
@@ -69,9 +74,11 @@ void Touch1Rst() {
 }
 
 // Variables
+systime_t StartTimePoint;
 static bool IsCharging = false;
 static bool LowPowerMode = false;
 static bool LowBattSignal = false;
+static bool IsTilted = false;
 enum ChargeLevelStatus_t {
     clUnknown, clLow, clHigh, clFull //+clMiddle
 };
@@ -83,7 +90,7 @@ ChargeMode_t ChargeMode = cmNoCharge;
 
 #if 1// State machine
 enum AppState_t {
-    asInit, asFlash, asWork, asBright, asFading, asUSB
+    asInit, asFlash, asWork, asBright, asUvMode, asFading, asUSB
 };
 AppState_t State = asInit;
 AppState_t PrevState = asInit;
@@ -201,12 +208,17 @@ int main(void) {
     PowerEnPin.SetLo();    // Peripheral 3V3 power ON
     chThdSleepMilliseconds(100);    // Let power to stabilize
 
-#if 1 // ACC
     LIS3D_I2C.Init();
+#if 1 // ACC
     if (Acc.Init() == retvOk) {
         Printf("Acc Ok\r");
         AccIrq.Init(ttRising);
         AccIrq.EnableIrq(IRQ_PRIO_LOW);
+    }
+#endif
+#if 1 // Magn
+    if (Magn.Init() == retvOk) {
+        Printf("Magn Ok\r");
     }
 #endif
 
@@ -291,18 +303,40 @@ void ITask() {
                 break;
             case evtIdAccReady: {
                 Acc.ReadFIFO();
-                Accelerations_t a;
+                Accelerations_t ai;
                 int16_t Buff[LIS3D_FIFO_LEVELS];
                 for (uint8_t i=0; i<LIS3D_FIFO_LEVELS; i++)
                     Buff[i] = Acc.a[i].X;
-                a.X = FindMediana(&Buff[0], LIS3D_FIFO_LEVELS);
+                ai.X = FindMediana(&Buff[0], LIS3D_FIFO_LEVELS);
                 for (uint8_t i=0; i<LIS3D_FIFO_LEVELS; i++)
                     Buff[i] = Acc.a[i].Y;
-                a.Y = FindMediana(&Buff[0], LIS3D_FIFO_LEVELS);
+                ai.Y = FindMediana(&Buff[0], LIS3D_FIFO_LEVELS);
                 for (uint8_t i=0; i<LIS3D_FIFO_LEVELS; i++)
                     Buff[i] = Acc.a[i].Z;
-                a.Z = FindMediana(&Buff[0], LIS3D_FIFO_LEVELS);
-                Printf("Acc X %d, Y %d, Z %d\r\n", a.X, a.Y, a.Z);
+                ai.Z = FindMediana(&Buff[0], LIS3D_FIFO_LEVELS);
+//                Printf("Acc X %d, Y %d, Z %d\r\n", a.X, a.Y, a.Z);
+                Accelerations_t af;
+                af.X = LpfAccX.Update(ai.X);
+                af.Y = LpfAccY.Update(ai.Y);
+                af.Z = LpfAccZ.Update(ai.Z);
+//                Printf("%uMS Acc X %d, Y %d, Z %d\r\n", TIME_I2MS(chVTTimeElapsedSinceX(StartTimePoint)), af.X, af.Y, af.Z);
+
+                static bool LpfWasStarted = false;
+                if (TIME_I2MS(chVTTimeElapsedSinceX(StartTimePoint)) > 3500 and !LpfWasStarted)
+                        LpfWasStarted = true;
+                if (LpfWasStarted) {
+                    if (af.X < 2500 and !IsTilted) {
+                        IsTilted = true;
+                        Vibro.StartOrContinue(vsqBrr);
+                    }
+                    else if (af.X > 3000 and IsTilted) {
+                        IsTilted = false;
+                        Printf("Is Normsl\r");
+                        if (State == asUvMode)
+                            SetState(PrevState);
+                    }
+                }
+
 //                static Accelerations_t prev_a = a, dA;
 //                dA.X = prev_a.X-a.X;
 //                dA.Y = prev_a.Y-a.Y;
@@ -360,46 +394,52 @@ void BtnHandler(BtnEvt_t Evt) {
     if(Evt == beClick)      Printf("Btn Click\r");
     if(Evt == beDoubleClick)Printf("Btn DoubleClick\r");
 
-    if (ANY_OF_3(State, asFlash, asWork, asBright)) {
+    if (!ANY_OF_2(State, asInit, asUSB)) {
         if (Evt == beShortPress)
             TmrOFF.StartOrRestart();
         if (Evt == beRelease or Evt == beClick)
             TmrOFF.Stop();
     }
+    else if (State == asInit) {
+        if (Evt == beRelease or Evt == beClick) {
+            TmrON.Stop();
+            ShutDown();
+        }
+    }
 
     switch(State) {
-        case asInit:
-            if (Evt == beRelease or Evt == beClick) {
-                TmrON.Stop();
-                ShutDown();
-            }
-            break;
         case asWork:
-            if (Evt == beClick)
-                SetState(asBright);
-            else if (Evt == beDoubleClick) {
-                if (LowBattSignal)
-                    LowBattSignal = false;
-//                else {
-//                    LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
-//                    LED_Processor.ProfToggle();
-//                }
-            }
+            if (!IsTilted) {
+                if (Evt == beClick)
+                    SetState(asBright);
+                else if (Evt == beDoubleClick) {
+                    if (LowBattSignal)
+                        LowBattSignal = false;
+//                    else {
+//                        LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+//                        LED_Processor.ProfToggle();
+//                        Printf("ProfToggle\r");
+//                    }
+                }
+            } else if (Evt == beShortPress)
+                SetState(asUvMode);
             break;
         case asBright:
-            if (Evt == beClick)
-                SetState(asWork);
-            else if (Evt == beDoubleClick) {
-                if (LowBattSignal)
-                    LowBattSignal = false;
-//                else {
-//                    LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
-//                    LED_Processor.ProfToggle();
-//                    SetState(asWork);
-//                }
-            }
+            if (!IsTilted) {
+                if (Evt == beClick)
+                    SetState(asWork);
+                else if (Evt == beDoubleClick) {
+                    if (LowBattSignal)
+                        LowBattSignal = false;
+    //                else {
+    //                    LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
+    //                    LED_Processor.ProfToggle();
+    //                    SetState(asWork);
+    //                }
+                }
+            } else if (Evt == beShortPress)
+                SetState(asUvMode);
             break;
-
         default: break;
     } // switch
 }
@@ -409,10 +449,14 @@ void SetState(AppState_t ANewState) {
         // execute when exiting previous state:
         switch(State) {
             case asFlash:
+                StartTimePoint = chVTGetSystemTimeX();
                 CrystalBacklight.SetColorForAll(clBlack);
             break;
             case asBright:
 //                Lumos.StartOrRestart(lsqBrightOff);
+            break;
+            case asUvMode:
+                Lumos.StartOrRestart(lsqBrightOff);
             break;
             case asUSB:
                 ProcessLed.Stop();
@@ -448,10 +492,15 @@ void SetState(AppState_t ANewState) {
 //                else
 //                    Lumos.StartOrRestart(lsqBrightHigh);
                 break;
+            case asUvMode:
+                TmrGanariteCrystalClr.Stop();
+                CrystalBacklight.SetColorForAll(Crystal_UvAddtnClr);
+                Lumos.StartOrRestart(lsqUvHigh);
+                break;
             case asFading:
                 LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
-//                Lumos.StartOrRestart(lsqBrightOff);
-//                Lumos.SetupSeqEndEvt(evtIdAllLedsDone);
+                Lumos.StartOrRestart(lsqBrightOff);
+                Lumos.SetupSeqEndEvt(evtIdAllLedsDone);
                 break;
             default: break;
         }
@@ -576,6 +625,7 @@ void ShutDown() {
     Printf("Sleep\r");
 //    if (Touch1_Pin.IsHi())
 //        Touch1Rst();
+    Acc.Standby();
     chThdSleepMilliseconds(100);
     chSysLock();
 //    BackupSpc::WriteRegister(LEDsProf_BKP, LED_Processor.GetProfile());
@@ -616,19 +666,29 @@ void OnCmd(Shell_t *PShell) {
 //        i2c1.ScanBus(PShell);
         PShell->Ok();
     }
-
     else if(PCmd->NameIs("Touch1Rst")) {
         Touch1Rst();
         PShell->Ok();
     }
-
     else if(PCmd->NameIs("VibroTest")) {
         Vibro.StartOrContinue(vsqBrrBrr);
         PShell->Ok();
     }
-
     else if(PCmd->NameIs("PrintVoltage")) {
         PShell->Print("VPwr=%u VBat=%u(%up)\r", VPwr, VBat, mV2PercentLiIon(VBat));
+    }
+
+    else if(PCmd->NameIs("SetAccFilt")) {
+        uint8_t k = 0;
+        if (PCmd->GetNextU8(&k) == retvOk) {
+            LpfAccX.Reset();
+            LpfAccY.Reset();
+            LpfAccZ.Reset();
+            LpfAccX.SetCoeff(k);
+            LpfAccY.SetCoeff(k);
+            LpfAccZ.SetCoeff(k);
+            PShell->Ok();
+        } else PShell->Print("BadParam\r");
     }
 
     else if(PCmd->NameIs("SetLumos")) {

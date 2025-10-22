@@ -24,6 +24,7 @@
 #define Crystal_ProcTimeLim     10000
 
 #define Crystal_BrightClr       ((Color_t){100, 100, 100})
+#define Crystal_UvAddtnClr      ((Color_t){1, 1, 1})
 
 #define FastChargiringClr       ((Color_t){20, 0, 0})
 #define SlowChargiringClr       ((Color_t){15, 10, 0})
