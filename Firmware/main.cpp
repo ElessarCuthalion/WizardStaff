@@ -324,14 +324,13 @@ void ITask() {
                 static bool LpfWasStarted = false;
                 if (TIME_I2MS(chVTTimeElapsedSinceX(StartTimePoint)) > 3500 and !LpfWasStarted)
                         LpfWasStarted = true;
-                if (LpfWasStarted) {
+                if (LpfWasStarted and !ANY_OF_2(PrevState, asInit, asUSB)) {
                     if (af.X < 2500 and !IsTilted) {
                         IsTilted = true;
                         Vibro.StartOrContinue(vsqBrr);
                     }
                     else if (af.X > 3000 and IsTilted) {
                         IsTilted = false;
-                        Printf("Is Normsl\r");
                         if (State == asUvMode)
                             SetState(PrevState);
                     }
@@ -418,7 +417,6 @@ void BtnHandler(BtnEvt_t Evt) {
 //                    else {
 //                        LED_Processor.SetAllWhite(StartIntensity, SwitchProcessTime, SwitchPause);
 //                        LED_Processor.ProfToggle();
-//                        Printf("ProfToggle\r");
 //                    }
                 }
             } else if (Evt == beShortPress)
@@ -440,6 +438,10 @@ void BtnHandler(BtnEvt_t Evt) {
             } else if (Evt == beShortPress)
                 SetState(asUvMode);
             break;
+        case asUvMode:
+            if (Evt == beShortPress and !ANY_OF_2(PrevState, asInit, asUSB))
+                SetState(PrevState);
+            break;
         default: break;
     } // switch
 }
@@ -453,7 +455,7 @@ void SetState(AppState_t ANewState) {
                 CrystalBacklight.SetColorForAll(clBlack);
             break;
             case asBright:
-//                Lumos.StartOrRestart(lsqBrightOff);
+                CrystalBacklight.GenerateMinimumColorForAll();
             break;
             case asUvMode:
                 Lumos.StartOrRestart(lsqBrightOff);
