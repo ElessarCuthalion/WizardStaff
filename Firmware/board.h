@@ -13,9 +13,10 @@
 #define APP_NAME            "Staff v.3"
 
 // Default Settings
-#define ON_delay_MS     2200
-#define OFF_delay_MS    2500
-#define GestureTime_MS  700
+#define ON_DELAY_MS         2200
+#define OFF_DELAY_MS        2500
+#define AUTO_OFF_DELAY_S    300 // 5 min
+//#define GestureTime_MS  700
 
 // Backup Registers
 #define CurrSetupNum_BKP    0

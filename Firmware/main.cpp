@@ -41,8 +41,9 @@ PinOutput_t FastChgEnPin {FAST_CHG_EN_PIN};
 PinOutput_t Touch1RstPin {TOUCH1_RST_PIN};
 
 TmrKL_t TmrOneS {TIME_MS2I(1000), evtIdEverySecond, tktPeriodic};
-TmrKL_t TmrON {TIME_MS2I(ON_delay_MS), evtIdOnTimeOut, tktOneShot};
-TmrKL_t TmrOFF {TIME_MS2I(OFF_delay_MS), evtIdOffTimeOut, tktOneShot};
+TmrKL_t TmrON {TIME_MS2I(ON_DELAY_MS), evtIdOnTimeOut, tktOneShot};
+TmrKL_t TmrOFF {TIME_MS2I(OFF_DELAY_MS), evtIdOffTimeOut, tktOneShot};
+TmrKL_t TmrAutoOff {TIME_S2I(AUTO_OFF_DELAY_S), evtIdOffTimeOut, tktOneShot};
 TmrKL_t TmrGanariteCrystalClr   {evtIdCrystalDone, tktOneShot};
 
 Settings_t Settings;
@@ -63,8 +64,8 @@ Lis3m_t Magn;
 
 void OnCmd(Shell_t *PShell);
 void ITask();
-static void BtnHandler(BtnEvt_t Evt);
-//static void BtnHandler(BtnsID_t Btn, BtnEvt_t Evt);
+static void Touch1Handler(BtnEvt_t Evt);
+static void Touch2Handler(BtnEvt_t Evt);
 void ShutDown();
 void PowerMonitor();
 void Touch1Rst() {
@@ -90,7 +91,7 @@ ChargeMode_t ChargeMode = cmNoCharge;
 
 #if 1// State machine
 enum AppState_t {
-    asInit, asFlash, asWork, asBright, asUvMode, asFading, asUSB
+    asInit, asFlash, asWork, asBright, asUvMode, asMute, asFading, asUSB
 };
 AppState_t State = asInit;
 AppState_t PrevState = asInit;
@@ -259,7 +260,10 @@ void ITask() {
                 TmrOFF.StartOrRestart(); // in case of accidentally turned on
                 break;
             case evtIdOffTimeOut:
-                SetState(asFading);
+                if (State != asMute)
+                    SetState(asFading);
+                else
+                    ShutDown();
                 break;
             case evtIdCrystalDone: {
 //                Printf("Crystal Done\r");
@@ -324,7 +328,7 @@ void ITask() {
                 static bool LpfWasStarted = false;
                 if (TIME_I2MS(chVTTimeElapsedSinceX(StartTimePoint)) > 3500 and !LpfWasStarted)
                         LpfWasStarted = true;
-                if (LpfWasStarted and !ANY_OF_2(PrevState, asInit, asUSB)) {
+                if (LpfWasStarted and !ANY_OF_3(PrevState, asInit, asUSB, asMute)) {
                     if (af.X < 2500 and !IsTilted) {
                         IsTilted = true;
                         Vibro.StartOrContinue(vsqBrr);
@@ -350,8 +354,14 @@ void ITask() {
 //                Printf("Acc X%u Y%u Z%u\r", a.X, a.Y, a.Z);
             } break;
             case evtIdButtons:
-//              BtnHandler((BtnsID_t)Msg.BtnEvtInfo.BtnID, Msg.BtnEvtInfo.Type);
-                BtnHandler(Msg.BtnEvtInfo.Type);
+                switch(Msg.BtnEvtInfo.BtnID) {
+                    case Touch1:
+                        Touch1Handler(Msg.BtnEvtInfo.Type);
+                        break;
+                    case Touch2:
+                        Touch2Handler(Msg.BtnEvtInfo.Type);
+                        break;
+                }
                 break;
 
 #if ADC_REQUIRED
@@ -385,15 +395,14 @@ void ITask() {
     } // while true
 }
 
-//void BtnHandler(BtnsID_t Btn, BtnEvt_t Evt) {
-void BtnHandler(BtnEvt_t Evt) {
-    if(Evt == beShortPress) Printf("Btn Short\r");
-    if(Evt == beLongPress)  Printf("Btn Long\r");
-    if(Evt == beRelease)    Printf("Btn Release\r");
-    if(Evt == beClick)      Printf("Btn Click\r");
-    if(Evt == beDoubleClick)Printf("Btn DoubleClick\r");
+void Touch1Handler(BtnEvt_t Evt) {
+    if(Evt == beShortPress) Printf("Tch1 Short\r");
+    if(Evt == beLongPress)  Printf("Tch1 Long\r");
+    if(Evt == beRelease)    Printf("Tch1 Release\r");
+    if(Evt == beClick)      Printf("Tch1 Click\r");
+    if(Evt == beDoubleClick)Printf("Tch1 DoubleClick\r");
 
-    if (!ANY_OF_2(State, asInit, asUSB)) {
+    if (!ANY_OF_3(State, asInit, asUSB, asMute)) {
         if (Evt == beShortPress)
             TmrOFF.StartOrRestart();
         if (Evt == beRelease or Evt == beClick)
@@ -445,6 +454,25 @@ void BtnHandler(BtnEvt_t Evt) {
         default: break;
     } // switch
 }
+void Touch2Handler(BtnEvt_t Evt) {
+    if(Evt == beShortPress) Printf("Tch2 Short\r");
+//    if(Evt == beLongPress)  Printf("Tch2 Long\r");
+//    if(Evt == beRelease)    Printf("Tch2 Release\r");
+//    if(Evt == beClick)      Printf("Tch2 Click\r");
+//    if(Evt == beDoubleClick)Printf("Tch2 DoubleClick\r");
+
+    if (Evt == beShortPress) {
+        if (!ANY_OF_2(PrevState, asInit, asUSB)) {
+            if (State != asMute)
+                SetState(asMute);
+            else {
+                if (!IsTilted and PrevState == asUvMode)
+                    PrevState = asWork;
+                SetState(PrevState);
+            }
+        }
+    }
+}
 #if 1
 void SetState(AppState_t ANewState) {
     if (State != ANewState) {
@@ -460,6 +488,9 @@ void SetState(AppState_t ANewState) {
             case asUvMode:
                 Lumos.StartOrRestart(lsqBrightOff);
             break;
+            case asMute:
+                TmrAutoOff.Stop();
+                break;
             case asUSB:
                 ProcessLed.Stop();
                 ProcessLed.Off();
@@ -499,9 +530,13 @@ void SetState(AppState_t ANewState) {
                 CrystalBacklight.SetColorForAll(Crystal_UvAddtnClr);
                 Lumos.StartOrRestart(lsqUvHigh);
                 break;
+            case asMute:
+                TmrGanariteCrystalClr.Stop();
+                LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
+                TmrAutoOff.StartOrRestart();
+                break;
             case asFading:
                 LED_Processor.SetAllWhite(FadingIntensity, FadingProcessTime, FadingPause);
-                Lumos.StartOrRestart(lsqBrightOff);
                 Lumos.SetupSeqEndEvt(evtIdAllLedsDone);
                 break;
             default: break;

@@ -28,17 +28,17 @@ extern void ProcessButtons(PinSnsState_t *PState, uint32_t Len);
 extern void ProcessUsbConnect(PinSnsState_t *PState, uint32_t Len);
 extern void ProcessCharging(PinSnsState_t *PState, uint32_t Len);
 
-#define BUTTONS_CNT     1
+#define BUTTONS_CNT     2
 
 typedef enum {
     Touch1 = 0,
-//    Touch2,
+    Touch2,
 } BtnsID_t;
 
 const PinSns_t PinSns[] = {
         // Buttons
         {TOUCH1_PIN, ProcessButtons},
-//        {TOUCH2_PIN, ProcessButtons},
+        {TOUCH2_PIN, ProcessButtons},
         // USB
         {USB_CONN_PIN, ProcessUsbConnect},
         // Charging
