@@ -820,9 +820,8 @@ void OnCmd(Shell_t *PShell) {
         PShell->Print("Total LEDs Cnt %u\r", Tota_LedCnt);
     }
 
-#if 0 // ==== FW Update ====
+#if 1 // ==== FW Update ====
     else if(PCmd->NameIs("UpdateFwRestart")) {
-        Flames.StopNow();
         FwUpdater.Restart();
         PShell->Ok();
     }
