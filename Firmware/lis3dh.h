@@ -170,8 +170,12 @@ public:
         return rslt;
     }
     uint8_t Standby() {
+        uint8_t rslt = retvOk;
+        // Disable interrupts
+        rslt |= WriteReg(LIS3D_RA_CTRL_REG3, 0x0);
         // CFG1: Power-down mode
-        return WriteReg(LIS3D_RA_CTRL_REG1, 0x0);
+        rslt |= WriteReg(LIS3D_RA_CTRL_REG1, 0x0);
+        return rslt;
     }
 #if LIS3D_IRQ_EN
     void IIrqHandler();

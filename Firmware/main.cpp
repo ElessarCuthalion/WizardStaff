@@ -22,7 +22,7 @@
 #include "Settings.h"
 //#include "radio_lvl1.h"
 
-#define Debug
+//#define Debug
 
 
 #if 1 // ======================== Variables and defines ========================
@@ -144,9 +144,6 @@ PinOutput_t BattMeasEnPin {BATT_MEAS_EN_PIN};
 
 
 int main(void) {
-    // Start Watchdog
-//    Iwdg::InitAndStart(4500);
-//    Iwdg::DisableInDebug();
 #if FROM_BOOT
     MoveVectorTable();
 #endif
@@ -187,8 +184,8 @@ int main(void) {
 #ifndef Debug
     if (Touch1_Pin.IsHi())
         TmrON.StartOrRestart();
-    else if (!UsbConn_Pin.IsHi())
-        ShutDown();
+//    else if (!UsbConn_Pin.IsHi())
+//        ShutDown();
 #endif
     TmrOneS.StartOrRestart();
 
@@ -256,6 +253,9 @@ void ITask() {
 			} break;
 
             case evtIdOnTimeOut:
+                // Start Watchdog
+//                Iwdg::InitAndStart(4500);
+//                Iwdg::DisableInDebug();
                 SetState(asFlash);
                 TmrOFF.StartOrRestart(); // in case of accidentally turned on
                 break;
@@ -384,7 +384,7 @@ void ITask() {
                 Printf("USB disconnect\r");
                 UsbCDC.Disconnect();
                 Clk.DisableCRS();
-                ShutDown();
+                SetState(asFading);
                 break;
             case evtIdUsbReady:
                 Printf("USB ready\r");
