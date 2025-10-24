@@ -1,6 +1,6 @@
 {
   "board": {
-    "active_layer": 36,
+    "active_layer": 37,
     "active_layer_preset": "",
     "auto_track_width": true,
     "hidden_netclasses": [],
@@ -15,16 +15,16 @@
       "zones": 0.6
     },
     "selection_filter": {
-      "dimensions": true,
-      "footprints": true,
-      "graphics": true,
-      "keepouts": true,
-      "lockedItems": false,
-      "otherItems": true,
-      "pads": true,
-      "text": true,
-      "tracks": true,
-      "vias": true,
+      "dimensions": false,
+      "footprints": false,
+      "graphics": false,
+      "keepouts": false,
+      "lockedItems": true,
+      "otherItems": false,
+      "pads": false,
+      "text": false,
+      "tracks": false,
+      "vias": false,
       "zones": true
     },
     "visible_items": [
@@ -38,7 +38,6 @@
       8,
       9,
       10,
-      11,
       12,
       13,
       14,
@@ -65,7 +64,7 @@
       36,
       40
     ],
-    "visible_layers": "0001120_80000001",
+    "visible_layers": "0001160_00000001",
     "zone_display_mode": 0
   },
   "meta": {
@@ -74,6 +73,18 @@
   },
   "project": {
     "files": [
+      {
+        "name": "WizardStaff.kicad_pcb",
+        "open": false,
+        "window": {
+          "display": 0,
+          "maximized": true,
+          "pos_x": -8,
+          "pos_y": -8,
+          "size_x": 1616,
+          "size_y": 876
+        }
+      },
       {
         "name": "WizardStaff.kicad_sch",
         "open": false,
@@ -84,18 +95,6 @@
           "pos_y": -8,
           "size_x": 1936,
           "size_y": 1056
-        }
-      },
-      {
-        "name": "WizardStaff.kicad_pcb",
-        "open": false,
-        "window": {
-          "display": 1,
-          "maximized": true,
-          "pos_x": 1592,
-          "pos_y": -8,
-          "size_x": 1600,
-          "size_y": 794
         }
       }
     ]

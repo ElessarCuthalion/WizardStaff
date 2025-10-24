@@ -12,20 +12,23 @@
 
 #define DEF_LEDsProf    prColor
 
-#define Crystal_LedCnt  16
-#define Head_LedCnt     64 //16*4 = 64
-#define Staff_LedCnt    1
+#define Crystal_LedCnt  8
+//#define Head_LedCnt     64 //16*4 = 64
+//#define Staff_LedCnt    1
 #define Tota_LedCnt     Crystal_LedCnt//+Staff_LedCnt+Head_LedCnt
 
-#define Crystal_ColorMin_def    100, 100, 100
+#define Crystal_ColorMin_def    50, 50, 50
 #define Crystal_ColorMax_def    255, 255, 255
 #define Crystal_ProcTimeMin_def 700
 #define Crystal_ProcTimeMax_def 2500
 #define Crystal_ProcTimeLim     10000
 
-#define FastChargiringClr       ((Color_t){40, 0, 0})
-#define SlowChargiringClr       ((Color_t){30, 20, 0})
-#define HighChargiringClr       ((Color_t){20, 20, 0})
+#define Crystal_BrightClr       ((Color_t){100, 100, 100})
+#define Crystal_UvAddtnClr      ((Color_t){1, 1, 1})
+
+#define FastChargiringClr       ((Color_t){20, 0, 0})
+#define SlowChargiringClr       ((Color_t){15, 10, 0})
+#define HighChargiringClr       ((Color_t){10, 10, 0})
 #define FullChargiringClr       ((Color_t){0, 40, 0})
 
 #if 0
@@ -44,7 +47,7 @@
 #define ProcessTime_min_def 500
 #define ProcessTime_max_def 1600
 // начльная вспышка
-#define FlashIntensity      100//255
+#define FlashIntensity      200
 #define FlashProcessTime    1000
 #define FlashPause          100
 // затухание вспышки, переход в рабочий режим

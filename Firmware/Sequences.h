@@ -298,24 +298,32 @@ const BaseChunk_t lbsqProcessEnd[] = {
 #if 1 // =========================== LED Smooth ================================
 #define LED_TOP_BRIGHTNESS  255
 
-const LedSmoothChunk_t lsqBrightHigh[] = {
-        {csSetup, 800, 200},
-        {csEnd}
-};
-const LedSmoothChunk_t lsqBrightLow[] = {
-        {csSetup, 800, 100},
-        {csEnd}
-};
+//const LedSmoothChunk_t lsqBrightHigh[] = {
+//        {csSetup, 800, 200},
+//        {csEnd}
+//};
+//const LedSmoothChunk_t lsqBrightLow[] = {
+//        {csSetup, 800, 100},
+//        {csEnd}
+//};
 const LedSmoothChunk_t lsqBrightOff[] = {
         {csSetup, 500, 0},
         {csEnd}
 };
-
-const LedSmoothChunk_t lsqStartFlash[] = {
-        {csSetup, 600, 150},
-        {csSetup, 1000, 0},
+const LedSmoothChunk_t lsqUvHigh[] = {
+        {csSetup, 800, 130},
         {csEnd}
 };
+const LedSmoothChunk_t lsqUvLow[] = {
+        {csSetup, 800, 85},
+        {csEnd}
+};
+
+//const LedSmoothChunk_t lsqStartFlash[] = {
+//        {csSetup, 600, 150},
+//        {csSetup, 1000, 0},
+//        {csEnd}
+//};
 
 const LedSmoothChunk_t lsqStart[] = {
         {csSetup, 207, LED_TOP_BRIGHTNESS},

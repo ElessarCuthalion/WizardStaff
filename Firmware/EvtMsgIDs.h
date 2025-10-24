@@ -26,6 +26,8 @@ enum EvtMsgId_t {
     evtIdUsbCmdRcvd,
     // Radio
     evtIdRadioCmd,
+    // ACC
+    evtIdAccReady,
 
 	// App specific
     evtIdOnTimeOut,
@@ -36,7 +38,5 @@ enum EvtMsgId_t {
     evtIdCrystalDone,
 //    evtIdHeadDone,
 //    evtIdStaffDone,
-
-    evtIdACC_DREADY,
 
 };
