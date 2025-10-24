@@ -181,13 +181,6 @@ int main(void) {
 //        BackupSpc::DisableAccess();
     }
     else Printf("PowerON\r");
-#ifndef Debug
-    if (Touch1_Pin.IsHi())
-        TmrON.StartOrRestart();
-//    else if (!UsbConn_Pin.IsHi())
-//        ShutDown();
-#endif
-    TmrOneS.StartOrRestart();
 
     // Init ADC and start battery measurement
 #if ADC_REQUIRED
@@ -235,9 +228,16 @@ int main(void) {
 #if USB_REQUIRED
     UsbCDC.Init();
 #endif
-#ifdef Debug
+#ifndef Debug
+    if (Touch1_Pin.IsHi())
+        TmrON.StartOrRestart();
+    else
+        TmrOFF.StartOrRestart();
+#else
     SetState(asFlash); // WakeUp
 #endif
+    TmrOneS.StartOrRestart();
+
     ITask(); // Main cycle
 }
 
@@ -253,6 +253,7 @@ void ITask() {
 			} break;
 
             case evtIdOnTimeOut:
+//                Printf("On TimeOut\r");
                 // Start Watchdog
 //                Iwdg::InitAndStart(4500);
 //                Iwdg::DisableInDebug();
@@ -260,10 +261,11 @@ void ITask() {
                 TmrOFF.StartOrRestart(); // in case of accidentally turned on
                 break;
             case evtIdOffTimeOut:
-                if (State != asMute)
-                    SetState(asFading);
-                else
+                Printf("Off TimeOut\r");
+                if (ANY_OF_2(State, asInit, asMute))
                     ShutDown();
+                else
+                    SetState(asFading);
                 break;
             case evtIdCrystalDone: {
 //                Printf("Crystal Done\r");
