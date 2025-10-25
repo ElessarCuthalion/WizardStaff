@@ -544,6 +544,7 @@ void SetState(AppState_t ANewState) {
             default: break;
         }
         State = ANewState;
+//        Printf("NewState=%u (Prev=%u)\r", State, PrevState);
     }
 }
 #endif
@@ -619,8 +620,9 @@ void PowerMonitor() {
     //                    Vibro.StartOrContinue(vsqBrr);
             }
             if (BattPercent == 0 and State != asUSB) { // Low batt -> turn off
-                SetState(asFading);
                 Vibro.StartOrContinue(vsqBrrrr);
+                chThdSleepMilliseconds(2000);
+                ShutDown();
             }
         }
     }
@@ -715,6 +717,9 @@ void OnCmd(Shell_t *PShell) {
     }
     else if(PCmd->NameIs("PrintVoltage")) {
         PShell->Print("VPwr=%umV VBat=%umV(%uPrcnt)\r", VPwr, VBat, mV2PercentLiIon(VBat));
+    }
+    else if(PCmd->NameIs("GetState")) {
+        PShell->Print("AppState=%u\r", State);
     }
 
     else if(PCmd->NameIs("SetAccFilt")) {
