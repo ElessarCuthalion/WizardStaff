@@ -311,7 +311,7 @@ const LedSmoothChunk_t lsqBrightOff[] = {
         {csEnd}
 };
 const LedSmoothChunk_t lsqUvHigh[] = {
-        {csSetup, 800, 130},
+        {csSetup, 800, 120},
         {csEnd}
 };
 const LedSmoothChunk_t lsqUvLow[] = {
