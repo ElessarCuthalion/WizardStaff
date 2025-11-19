@@ -1,0 +1,703 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>Elessar Cuthalion</LastAuthor>
+  <Created>2018-01-18T18:57:57Z</Created>
+  <LastSaved>2025-11-19T14:06:16Z</LastSaved>
+  <Version>11.9999</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>13875</WindowHeight>
+  <WindowWidth>12390</WindowWidth>
+  <WindowTopX>585</WindowTopX>
+  <WindowTopY>240</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s21" ss:Name="Гиперссылка">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" ss:Color="#0000FF"
+    ss:Underline="Single"/>
+  </Style>
+  <Style ss:ID="s22">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+  </Style>
+  <Style ss:ID="s23">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s24">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s25">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s26">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s27">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss" ss:Bold="1"/>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s28">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s29">
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s30">
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss" ss:Bold="1"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s31">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders/>
+  </Style>
+  <Style ss:ID="s32">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s33">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s34">
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss" ss:Italic="1"/>
+  </Style>
+  <Style ss:ID="s35">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s36">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s37">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss" ss:Italic="1"/>
+  </Style>
+  <Style ss:ID="s38">
+   <Borders/>
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s39">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s40">
+   <Interior/>
+  </Style>
+  <Style ss:ID="s41">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s42">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s43">
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s44">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s45">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s46">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s47">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s48">
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s50">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s51">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s52">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s53">
+   <Borders/>
+  </Style>
+  <Style ss:ID="s54">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s55">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+  </Style>
+  <Style ss:ID="s56">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s57">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s58">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s61">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders/>
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s64">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;;\-#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;;\-#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Interior/>
+   <NumberFormat ss:Format="#,##0.00\ &quot;₽&quot;"/>
+  </Style>
+  <Style ss:ID="s68">
+   <Borders/>
+   <Font x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s69">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s71">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Bottom"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Лист">
+  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="59" x:FullColumns="1"
+   x:FullRows="1" ss:DefaultColumnWidth="45.75">
+   <Column ss:StyleID="s22" ss:AutoFitWidth="0" ss:Width="72"/>
+   <Column ss:StyleID="s23" ss:AutoFitWidth="0" ss:Width="62.25"/>
+   <Column ss:StyleID="s24" ss:AutoFitWidth="0" ss:Width="54.75"/>
+   <Column ss:AutoFitWidth="0" ss:Width="257.25"/>
+   <Column ss:AutoFitWidth="0" ss:Width="195.75"/>
+   <Column ss:StyleID="s25" ss:AutoFitWidth="0" ss:Width="166.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="36"/>
+   <Row ss:AutoFitHeight="0" ss:Height="24.75">
+    <Cell ss:StyleID="s26"><Data ss:Type="String">Затраченное&#10;время, мин</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="String">Кол-во,&#10;шт</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">Оценка,&#10;руб</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">Описание</Data></Cell>
+    <Cell ss:StyleID="s29"/>
+    <Cell ss:StyleID="s29"><Data ss:Type="String">Стоимость рабочего времени:</Data></Cell>
+    <Cell ss:StyleID="s29" ss:Formula="=2000/60"><Data ss:Type="Number">33.333333333333336</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">руб/мин</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s31"/>
+    <Cell ss:StyleID="s32"/>
+    <Cell ss:StyleID="s33"/>
+    <Cell ss:StyleID="s34"/>
+    <Cell ss:StyleID="s25"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s35"><Data ss:Type="String">(стоимость)</Data></Cell>
+    <Cell ss:StyleID="s35"/>
+    <Cell ss:StyleID="s36"/>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">Компоненты</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s38"><Data ss:Type="String">Примерная цена</Data></Cell>
+    <Cell ss:StyleID="s25"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s32"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s39"><Data ss:Type="Number">500</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">стебель бамбука</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="s40"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s41"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s42"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">Переход D20-М18</Data></Cell>
+    <Cell ss:Index="6"><Data ss:Type="String">Пластик PLA</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="Number">1300</Data></Cell>
+    <Cell><Data ss:Type="String">за 1кг</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s41"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s42"><Data ss:Type="Number">700</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">Хвостовик D20-М18</Data></Cell>
+    <Cell ss:Index="6"><Data ss:Type="String">Машинное время 3D-принтера</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="s43"><Data ss:Type="String">руб/час</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s44"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s39"><Data ss:Type="Number">150</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">Наконечник плоский</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s44"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">526</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">Набалдашник &quot;Ажур&quot; D25/28мм Olexdeco (&quot;завитки&quot;)</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s45"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:StyleID="s46"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">360</Data></Cell>
+    <Cell><Data ss:Type="String">длинный кристалл (цена за грамм)</Data></Cell>
+    <Cell ss:StyleID="s47"/>
+    <Cell ss:StyleID="s48"/>
+    <Cell ss:StyleID="s25"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s44"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="Number">2964</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">плата посоха (призводство, сборка, пересылка)</Data></Cell>
+    <Cell ss:StyleID="s47"/>
+    <Cell ss:Index="7" ss:StyleID="s25"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s44"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="Number">208</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">аккумулятор 3000мА/ч</Data></Cell>
+    <Cell ss:StyleID="s47"/>
+    <Cell ss:Index="7" ss:StyleID="s25"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s44"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="Number">168</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">Вибромотор D15x30мм в корпусе</Data></Cell>
+    <Cell ss:StyleID="s47"/>
+    <Cell ss:Index="7" ss:StyleID="s25"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s35"/>
+    <Cell ss:StyleID="s50"/>
+    <Cell ss:StyleID="s51"/>
+    <Cell ss:StyleID="s52"/>
+    <Cell ss:StyleID="s47"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2"><Data ss:Type="String">Итого:</Data></Cell>
+    <Cell ss:StyleID="s42" ss:Formula="=SUM(R[-10]C:R[-1]C)"><Data ss:Type="Number">6176</Data></Cell>
+    <Cell ss:StyleID="s25"/>
+    <Cell ss:StyleID="s47"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="3" ss:StyleID="s42"/>
+    <Cell ss:StyleID="s25"/>
+    <Cell ss:StyleID="s47"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s35"><Data ss:Type="String">(стоимость)</Data></Cell>
+    <Cell ss:StyleID="s35"/>
+    <Cell ss:StyleID="s36"/>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">Материалы</Data></Cell>
+    <Cell ss:StyleID="s47"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s23"><Data ss:Type="Number">2.31</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">34.65</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Заливка кристалла - быстрая эпоксидная смола «iCreation»</Data></Cell>
+    <Cell ss:StyleID="s47"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s23"><Data ss:Type="Number">2.31</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">34</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">78.54</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Заливка аккумулятора - быстрая эпоксидная смола «iCreation»</Data></Cell>
+    <Cell ss:StyleID="s47"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s55"/>
+    <Cell ss:StyleID="s50"/>
+    <Cell ss:StyleID="s51"/>
+    <Cell ss:StyleID="s56"/>
+    <Cell ss:StyleID="s47"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2"><Data ss:Type="String">Итого:</Data></Cell>
+    <Cell ss:StyleID="s42" ss:Formula="=SUM(R[-3]C:R[-1]C)"><Data ss:Type="Number">113.19</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="s47"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s31"/>
+    <Cell ss:StyleID="s42"/>
+    <Cell ss:StyleID="s25"/>
+    <Cell ss:StyleID="s47"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s35"><Data ss:Type="String">(стоимость)</Data></Cell>
+    <Cell ss:StyleID="s35"/>
+    <Cell ss:StyleID="s36"/>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">3D пчать</Data></Cell>
+    <Cell ss:StyleID="s53"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s23" ss:Formula="=R6C7"><Data ss:Type="Number">50</Data></Cell>
+    <Cell><Data ss:Type="Number">0.4</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s43"><Data ss:Type="String">держатель USB, машинное время</Data></Cell>
+    <Cell ss:StyleID="s53"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s23" ss:Formula="=R5C7/1000"><Data ss:Type="Number">1.3</Data></Cell>
+    <Cell ss:StyleID="s54"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">3.9000000000000004</Data></Cell>
+    <Cell ss:StyleID="s43"><Data ss:Type="String">себестоимость пластика PLA (расчёт за грамм)</Data></Cell>
+    <Cell ss:StyleID="s53"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s55"/>
+    <Cell ss:StyleID="s50"/>
+    <Cell ss:StyleID="s51"/>
+    <Cell ss:StyleID="s56"/>
+    <Cell ss:StyleID="s47"/>
+    <Cell ss:StyleID="s43"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2"><Data ss:Type="String">Итого:</Data></Cell>
+    <Cell ss:StyleID="s42" ss:Formula="=SUM(R[-3]C:R[-1]C)"><Data ss:Type="Number">23.9</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="s47"/>
+    <Cell ss:StyleID="s43"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s57"/>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s35"/>
+    <Cell ss:StyleID="s50"/>
+    <Cell ss:StyleID="s36"/>
+    <Cell ss:StyleID="s37"><Data ss:Type="String">Сборка</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">333.33333333333337</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">выбор ствола и кристалла</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="Number">28</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">933.33333333333337</Data></Cell>
+    <Cell><Data ss:Type="String">обработка ствола 1: разметка, распил, выравнивание граней</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s43"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">666.66666666666674</Data></Cell>
+    <Cell><Data ss:Type="String">обработка ствола 2: пробить перепонки, расточить под переходники</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s43"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell><Data ss:Type="Number">45</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">375</Data></Cell>
+    <Cell><Data ss:Type="String">фрезерование конавки на торцах под проволоку</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s43"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s58"><Data ss:Type="Number">78</Data></Cell>
+    <Cell ss:StyleID="s57"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">650</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">намотка и пайка проволочных колец (у хвостовика и в центре)</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s58"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="s57"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">133.33333333333334</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">промывка пайки колец</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s58"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s57"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">366.66666666666669</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">шпаклёвка проволочных колец и неровнойтей стволов</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">533.33333333333337</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">шлифовка шпаклёвки</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+    <Cell ss:StyleID="s21"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s62"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">500.00000000000006</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">грунтовка, покраска</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"/>
+    <Cell ss:StyleID="s61"/>
+    <Cell ss:StyleID="s33"/>
+    <Cell ss:StyleID="s48"/>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"><Data ss:Type="Number">29</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">322.22222222222223</Data></Cell>
+    <Cell ss:StyleID="s43"><Data ss:Type="String">подготовка набалдашника: фрезерование, пайка электрода</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"><Data ss:Type="Number">45</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">500</Data></Cell>
+    <Cell ss:StyleID="s43"><Data ss:Type="String">Шлифовка кристалла (сточить грани под набалдашник)</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">166.66666666666669</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">фиксакия платы подсветки к кристаллу</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">233.33333333333334</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">установка и выравниваний кристалла в набалдашнике</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">666.66666666666674</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">заливка кристалла в набалдашнике</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"/>
+    <Cell ss:StyleID="s61"/>
+    <Cell ss:StyleID="s33"/>
+    <Cell ss:StyleID="s48"/>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"><Data ss:Type="Number">45</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">подключение платы USB, аккумуляира, вибро, протяжка проводов, вставка в посох</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s62"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">500.00000000000006</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">заливка аккумулятора</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s62"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">333.33333333333337</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">приклеить хвостовик</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s62"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">333.33333333333337</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">финишная сборка посоха</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s62"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">666.66666666666674</Data></Cell>
+    <Cell ss:StyleID="s43"><Data ss:Type="String">нанесение блёсток</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s41"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s61"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s33" ss:Formula="=RC[-2]*R1C7/RC[-1]"><Data ss:Type="Number">500.00000000000006</Data></Cell>
+    <Cell ss:StyleID="s48"><Data ss:Type="String">лакировка</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s35"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s51"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2"><Data ss:Type="String">Итого:</Data></Cell>
+    <Cell ss:StyleID="s42" ss:Formula="=SUM(R[-23]C:R[-1]C)"><Data ss:Type="Number">10213.888888888891</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s71"><Data ss:Type="String">x</Data></Cell>
+    <Cell ss:StyleID="s47"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s42" ss:Formula="=R[-1]C*RC[-1]"><Data ss:Type="Number">10213.888888888891</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s57"/>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s61"/>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s32"><Data ss:Type="String">Общий итог:</Data></Cell>
+    <Cell ss:StyleID="s24" ss:Formula="=R[-3]C[1]+R[-30]C[1]+R[-36]C[1]+R[-42]C[1]"><Data
+      ss:Type="Number">16526.978888888891</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="s65"/>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s33"/>
+    <Cell ss:Index="4" ss:StyleID="s66"/>
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="6" ss:StyleID="s48"/>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+   </Print>
+   <Selected/>
+   <TopRowVisible>12</TopRowVisible>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>42</ActiveRow>
+     <ActiveCol>3</ActiveCol>
+     <RangeSelection>R43C1:R43C4</RangeSelection>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>
