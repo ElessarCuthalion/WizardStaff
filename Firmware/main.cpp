@@ -475,7 +475,7 @@ void Touch2Handler(BtnEvt_t Evt) {
         }
     }
 }
-#if 1
+#if 1 // ======= State machine =======
 void SetState(AppState_t ANewState) {
     if (State != ANewState) {
         // execute when exiting previous state:

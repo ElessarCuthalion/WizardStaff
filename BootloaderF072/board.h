@@ -8,7 +8,7 @@
 #pragma once
 
 // ==== General ====
-#define BOARD_NAME          "Silmire1"
+#define BOARD_NAME          "WizardStaff"
 #define APP_NAME            "F072Boot"
 
 // MCU type as defined in the ST header.
