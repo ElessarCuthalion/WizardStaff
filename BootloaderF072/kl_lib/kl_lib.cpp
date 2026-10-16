@@ -70,8 +70,8 @@ int _write(int file, char *ptr, int len) { // XXX Make it good
     int count = len;
     if (file == 1) { // stdout
         while (count > 0) {
-            while(!(USART1->ISR & USART_ISR_TXE));
-            USART1->TDR = *ptr;
+            while(!(CMD_UART->ISR & USART_ISR_TXE));
+            CMD_UART->TDR = *ptr;
             ++ptr;
             --count;
         }
@@ -1689,7 +1689,7 @@ void Clk_t::SwitchToHsi() {
 void __early_init(void) {
     // Enable HSI. It is enabled by default, but who knows.
     RCC->CR |= RCC_CR_HSION;
-    while(!(RCC->CR & RCC_CR_HSIRDY));
+    while(!(RCC->CR & RCC_CR_HSIRDY)){};
     // SYSCFG clock enabled here because it is a multi-functional unit
     // shared among multiple drivers using external IRQs
     // DMA depends on it, too

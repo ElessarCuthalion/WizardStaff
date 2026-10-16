@@ -12,15 +12,34 @@
 #include "kl_string.h"
 
 void UartInit() {
-    PinSetupAlterFunc(UART_GPIO, UART_TX_PIN, omPushPull, pudNone, AF1);
-    rccEnableUSART1(FALSE);
-    USART1->BRR = Clk.APBFreqHz / 115200UL;
-    USART1->CR1 = USART_CR1_TE | USART_CR1_UE;
+    PinSetupAlterFunc(UART_GPIO, UART_TX_PIN, omPushPull, pudNone, UART_AF);
+    if     (CMD_UART == USART1) { rccEnableUSART1(FALSE); }
+    else if(CMD_UART == USART2) { rccEnableUSART2(FALSE); }
+#if defined USART3
+    else if(CMD_UART == USART3) { rccEnableUSART3(FALSE); }
+#endif
+#if defined UART4
+    else if(CMD_UART == UART4) { rccEnableUART4(FALSE); }
+#endif
+#if defined UART5
+    else if(CMD_UART == UART5) { rccEnableUART5(FALSE); }
+#endif
+#if defined USART6
+    else if(CMD_UART == USART6) { rccEnableUSART6(FALSE); }
+#endif
+#if defined UART7
+    else if(CMD_UART == UART7) { rccEnableUART7(FALSE); }
+#endif
+#if defined UART8
+    else if(CMD_UART == UART8) { rccEnableUART8(FALSE); }
+#endif
+    CMD_UART->BRR = Clk.APBFreqHz / 115200UL;
+    CMD_UART->CR1 = USART_CR1_TE | USART_CR1_UE;
 }
 
 uint8_t IPutChar(char c) {
     while(!(CMD_UART->ISR & USART_ISR_TXE));
-    USART1->TDR = c;
+    CMD_UART->TDR = c;
     return retvOk;
 }
 

@@ -1,8 +1,21 @@
 #include "board.h"
-#include "stm32f0xx.h"
+#include <stm32f0xx.h> // angle brackets: in host tests, replaced by a stub (-Istubs)
 #include "kl_lib.h"
 #include "SimpleUart.h"
 #include "kl_crc.h"
+
+// Redefining FW_VERSION and BUILD_TIME (in CI, these are supplied from mk/makefile, with the version taken from the tag)
+#ifndef FW_VERSION
+#define FW_VERSION 0.0.0-dev
+#endif
+#ifndef BUILD_TIME
+#define BUILD_TIME 19700101_0000
+#endif
+
+// Bootloader version block: the linker places it at a fixed address, FW_BOOT_INFO_ADDR (in the .boot_info section; see rules.ld);
+// the application reads the bootloader version and build timestamp from this location.
+__attribute__((section(".boot_info"), used))
+static const BootInfo_t BootInfo = { BOOT_INFO_KEY, XSTRINGIFY(FW_VERSION), XSTRINGIFY(BUILD_TIME) };
 
 void LedOn() { PinSetHi(LUMOS_PIN); }
 void LedOff() { PinSetLo(LUMOS_PIN); }
@@ -12,7 +25,7 @@ uint32_t Buf[BUF_SZ];
 
 void JumpToApp() {
     uint32_t JumpAddress = *(volatile uint32_t*)(FW_START_ADDR + 4);
-    ftVoidVoid JumToAppFunc = (ftVoidVoid)JumpAddress;
+    ftVoidVoid JumToAppFunc = (ftVoidVoid)(uintptr_t)JumpAddress;
     // Init App's stack pointer
     __set_MSP(*(volatile uint32_t*)FW_START_ADDR);
     JumToAppFunc();
@@ -30,7 +43,7 @@ int main(void) {
     Clk.UpdateFreqValues();
 
     UartInit();
-    Printf("\r%S %S\r", APP_NAME, XSTRINGIFY(BUILD_TIME));
+    Printf("\r%S %S %S\r", APP_NAME, XSTRINGIFY(FW_VERSION), XSTRINGIFY(BUILD_TIME));
     Printf("AHBFreq=%uMHz; APBFreq=%uMHz\r", Clk.AHBFreqHz/1000000, Clk.APBFreqHz/1000000);
 
     PinSetupOut(LUMOS_PIN, omPushPull);
@@ -55,6 +68,8 @@ int main(void) {
     uint32_t Dst = FW_START_ADDR;
     uint8_t Rslt;
     while(FwSz32) {
+        // Application-triggered IWDG reset (copying ~53 KB takes ~3 s)
+        Iwdg::Reload();
         // Fill RAM buf
         uint32_t Cnt32 = (FwSz32 > BUF_SZ)? BUF_SZ : FwSz32;
         for(uint32_t i=0; i<Cnt32; i++) Buf[i] = PFData[i];

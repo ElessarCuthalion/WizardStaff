@@ -45,9 +45,10 @@ uint16_t CalculateCRC16HW(uint8_t *Buf, uint32_t Len, const uint32_t Init) {
 #else
     RCC->AHBENR |= RCC_AHBENR_CRCEN;
 #endif
-    CRC->CR = (0b01 << 3); // poly sz = 16
     CRC->INIT = Init;
     CRC->POL = CRC_POLY;
+    // poly sz = 16; RESET loads the DR from INIT; otherwise, the CRC accumulates based on the previous DR.
+    CRC->CR = (0b01 << 3) | CRC_CR_RESET;
     // Calculate
     while(Len--) *(volatile uint8_t*)&CRC->DR = *Buf++;
     return CRC->DR;
@@ -60,9 +61,10 @@ void StartHW() {
 #else
     RCC->AHBENR |= RCC_AHBENR_CRCEN;
 #endif
-    CRC->CR = (0b01 << 3); // poly sz = 16
     CRC->INIT = CRC_INITVALUE;
     CRC->POL = CRC_POLY;
+    // poly sz = 16; RESET loads the DR from INIT; otherwise, the CRC accumulates based on the previous DR.
+    CRC->CR = (0b01 << 3) | CRC_CR_RESET;
 }
 
 void AppendHW(uint8_t b) {

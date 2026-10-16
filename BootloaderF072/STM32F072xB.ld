@@ -23,7 +23,7 @@ __process_stack_size__  = 0x0400;
  */
 MEMORY
 {
-    flash0  : org = 0x08000000, len = 126k /* Top 2k is utilized as MSD Flash Storage */  
+    flash0  : org = 0x08000000, len = 8k /* Bootloader region (FW_BOOT_SZ, see board.h); .boot_info sits at its last 64 bytes */
     flash1  : org = 0x00000000, len = 0
     flash2  : org = 0x00000000, len = 0
     flash3  : org = 0x00000000, len = 0
